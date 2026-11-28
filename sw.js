@@ -4,9 +4,10 @@
  * - Jamais de cache pour les API (Workers, ESPN, 365Scores, YouTube), les flux radio ni les requêtes non GET.
  * Pour forcer une mise à jour chez tous les visiteurs, changer VERSION.
  */
-const VERSION = "2026-11-19-2";
+const VERSION = "2026-11-28-1";
 const STATIC_CACHE = "flp-static-" + VERSION;
 const PAGE_CACHE = "flp-pages-" + VERSION;
+const MAX_PAGES = 40;   // le cache des pages visitées ne grossit pas sans limite
 const PRECACHE = ["/favicon-192x192.png", "/competition.css", "/competition.js", "/i18n.js", "/install-app.js", "/404.html"];
 
 self.addEventListener("install", function (event) {
@@ -28,6 +29,12 @@ self.addEventListener("activate", function (event) {
   );
 });
 
+function trimPages(cache) {
+  return cache.keys().then(function (keys) {
+    return Promise.all(keys.slice(0, Math.max(0, keys.length - MAX_PAGES)).map(function (k) { return cache.delete(k); }));
+  });
+}
+
 function isStatic(url) {
   return /\.(?:css|js|png|jpg|jpeg|webp|svg|ico|woff2?)$/i.test(url.pathname);
 }
@@ -42,7 +49,7 @@ self.addEventListener("fetch", function (event) {
   if (req.mode === "navigate" || (req.headers.get("accept") || "").indexOf("text/html") !== -1) {
     event.respondWith(
       fetch(req).then(function (res) {
-        if (res && res.ok) { var copy = res.clone(); caches.open(PAGE_CACHE).then(function (c) { c.put(req, copy); }); }
+        if (res && res.ok) { var copy = res.clone(); caches.open(PAGE_CACHE).then(function (c) { return c.put(req, copy).then(function () { return trimPages(c); }); }).catch(function () {}); }
         return res;
       }).catch(function () {
         return caches.match(req).then(function (hit) { return hit || caches.match("/404.html"); });

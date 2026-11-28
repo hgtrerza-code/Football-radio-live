@@ -2916,7 +2916,7 @@ html[dir=rtl] .lf-ch svg{transform:none}
     const title = "⚽ BUT ! " + m.home + " " + (m.h ?? 0) + "-" + (m.a ?? 0) + " " + m.away;
     const osNotif = w => { try {
       if (cfg.notif && document.hidden && "Notification" in window && Notification.permission === "granted")
-        new Notification(title, { body: (w ? whoTxt(w) + "\n" : "") + team + " · " + (m.label || ""), icon: "icon-192.png", tag: "goal-" + m.id + "-" + (m.h ?? 0) + "-" + (m.a ?? 0) });
+        new Notification(title, { body: (w ? whoTxt(w) + "\n" : "") + team + " · " + (m.label || ""), icon: "/favicon-192x192.png", tag: "goal-" + m.id + "-" + (m.h ?? 0) + "-" + (m.a ?? 0) });
     } catch (e) { } };
     osNotif(null);
     if (m.tsdb) return;   // pas de détail buteur pour les sources complémentaires
