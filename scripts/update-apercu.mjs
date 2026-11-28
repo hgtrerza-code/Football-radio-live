@@ -17,7 +17,7 @@ const LOGO = "https://www.footlivepro.com/og-image.png"; // image de partage du 
 // Compétitions principales : interrogées une par une, donc leur nom est toujours connu. L'ordre = l'ordre d'affichage.
 const TOP = [
   ["uefa.champions", "Ligue des champions"], ["uefa.europa", "Ligue Europa"], ["uefa.europa.conf", "Ligue Conférence"],
-  ["eng.1", "Premier League"], ["esp.1", "LaLiga"], ["ita.1", "Serie A"], ["ger.1", "Bundesliga"], ["fra.1", "Ligue 1"],
+  ["eng.1", "Premier League"], ["esp.1", "LaLiga"], ["ita.1", "Serie A"], ["ger.1", "Bundesliga"], ["fra.1", "Ligue 1"], ["mar.1", "Botola Pro"],
   ["por.1", "Liga Portugal"], ["ned.1", "Eredivisie"], ["bel.1", "Jupiler Pro League"], ["tur.1", "Süper Lig"],
   ["usa.1", "MLS"], ["bra.1", "Brasileirão"], ["arg.1", "Liga argentine"], ["mex.1", "Liga MX"], ["jpn.1", "J1 League"],
   ["eng.2", "Championship"], ["fra.2", "Ligue 2"], ["esp.2", "LaLiga 2"], ["ita.2", "Serie B"], ["ger.2", "2. Bundesliga"],

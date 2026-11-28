@@ -68,6 +68,23 @@ def hhmm(d):
     return d.strftime("%H:%M")
 
 
+# Ordre d'affichage des compétitions sur le hub (importance décroissante). Même ordre que TOP dans update-apercu.mjs.
+LG_PRIORITY = ["Ligue des champions", "Ligue Europa", "Ligue Conférence", "Premier League", "LaLiga", "Serie A", "Bundesliga",
+               "Ligue 1", "Botola Pro", "Liga Portugal", "Eredivisie", "Jupiler Pro League", "Süper Lig", "MLS", "Brasileirão",
+               "Liga argentine", "Liga MX", "J1 League", "Championship", "Ligue 2", "LaLiga 2", "Serie B", "2. Bundesliga",
+               "FA Cup", "Coupe de la Ligue anglaise", "Coupe du Roi", "Coupe de France", "Coupe d’Allemagne", "Coupe d’Italie",
+               "Copa Libertadores", "Copa Sudamericana", "Coupe du monde"]
+
+
+def lg_rank(lg):
+    return LG_PRIORITY.index(lg) if lg in LG_PRIORITY else len(LG_PRIORITY)
+
+
+def match_order(m):
+    """Compétition importante d'abord ; dans une compétition : en direct, puis à venir, puis terminés ; puis par heure."""
+    return (lg_rank(m.get("lg") or ""), {"in": 0, "pre": 1, "off": 2, "post": 3}.get(m.get("state"), 1), m["start"])
+
+
 def comp_page(lg):
     for rx, p in COMP_PAGES:
         if re.search(rx, lg or "", re.I):
@@ -522,18 +539,29 @@ def upcoming_html(upcoming, today, lang):
 
 
 HUB_JS = r"""<script>
-(function(){var L=__L__,list=document.querySelectorAll('.mm li[data-id]');if(!list.length||!window.fetch)return;
+(function(){var L=__L__,DAY="__D__",WK="__W__",list=document.querySelectorAll('.mm li[data-id]');if(!list.length||!window.fetch)return;
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ymd(n){var d=new Date(DAY+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10).replace(/-/g,'')}
 function paint(li,m){var live=m.state==='in',post=m.state==='post',show=(live||post)&&m.h!=null&&m.a!=null,hh=li.dataset.hh,iso=li.dataset.iso;
-var st=live?'s_in':post?'s_post':m.state==='off'?'s_off':'s_pre',left;
-if(live)left='<time datetime="'+iso+'">'+hh+'</time><span class="bd">'+esc(L.s_in).toUpperCase()+'</span>';
-else left='<time datetime="'+iso+'">'+hh+'</time><small>'+esc(L[st])+'</small>';
-var mt=li.querySelector('.mt'),sh=li.querySelector('.sh'),sa=li.querySelector('.sa');if(!mt||!sh||!sa)return;
-var sig=m.state+'|'+m.h+'|'+m.a;if(li.dataset.sig===sig)return;li.dataset.sig=sig;
-mt.innerHTML=left;sh.textContent=show?m.h:'–';sa.textContent=show?m.a:'–';
-li.className=live?'lv':show?'':'pre'}
-function run(){if(document.hidden)return;fetch('/matchs-du-jour.json?t='+(Date.now()/60000|0),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.matches)return;var by={};d.matches.forEach(function(m){by[m.id]=m});list.forEach(function(li){var m=by[li.dataset.id];if(m)paint(li,m)})}).catch(function(){})}
-setInterval(run,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)run()});run();
+var sig=m.state+'|'+m.h+'|'+m.a+'|'+(live?m.label:'');if(li.dataset.sig===sig)return false;li.dataset.sig=sig;
+var mt=li.querySelector('.mt'),sh=li.querySelector('.sh'),sa=li.querySelector('.sa');if(!mt||!sh||!sa)return false;
+var st=live?'s_in':post?'s_post':m.state==='off'?'s_off':'s_pre';
+mt.innerHTML=live?'<time datetime="'+iso+'">'+hh+'</time><span class="bd">'+esc(L.s_in).toUpperCase()+'</span>'+(m.label?'<small>'+esc(m.label)+'</small>':''):'<time datetime="'+iso+'">'+hh+'</time><small>'+esc(L[st])+'</small>';
+sh.textContent=show?m.h:'\u2013';sa.textContent=show?m.a:'\u2013';
+li.dataset.st=m.state;li.className=live?'lv':show?'':'pre';return true}
+var RK={in:0,pre:1,off:2,post:3};
+function sortUl(ul){var a=[].slice.call(ul.children);a.sort(function(x,y){return(RK[x.dataset.st]||0)-(RK[y.dataset.st]||0)||(x.dataset.iso<y.dataset.iso?-1:1)});a.forEach(function(n){ul.appendChild(n)})}
+function fromWorker(ev){var c=(ev.competitions&&ev.competitions[0]||{}).competitors||[],h=c.filter(function(x){return x.homeAway==='home'})[0]||c[0],a=c.filter(function(x){return x.homeAway==='away'})[0]||c[1];
+var s=(ev.status&&ev.status.type)||{},off=/postponed|cancel|suspend|abandon/i.test((s.name||'')+' '+(s.description||''));
+return{id:String(ev.id),state:off?'off':(s.state||'pre'),label:(ev.status&&ev.status.displayClock)||'',h:h&&h.score!==''?Number(h.score):null,a:a&&a.score!==''?Number(a.score):null}}
+function get(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function live(){return Promise.all([ymd(0),ymd(-1)].map(function(d){return get(WK+'all/scoreboard?dates='+d+'&limit=1000').catch(function(){return null})})).then(function(r){
+var out=[];r.forEach(function(j){if(j&&j.events)j.events.forEach(function(e){out.push(fromWorker(e))})});if(!out.length)throw 0;return out})}
+function stat(){return get('/matchs-du-jour.json?t='+(Date.now()/60000|0)).then(function(d){return d.matches||[]})}
+function run(){if(document.hidden)return;live().catch(stat).then(function(ms){var by={},ch={};ms.forEach(function(m){by[m.id]=m});
+list.forEach(function(li){var m=by[li.dataset.id];if(m&&paint(li,m))ch[li.parentNode.dataset.k||(li.parentNode.dataset.k=Math.random())]=li.parentNode});
+for(var k in ch)sortUl(ch[k])}).catch(function(){})}
+setInterval(run,30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)run()});run();
 })();
 </script>"""
 
@@ -552,7 +580,7 @@ def hub_row(m, lang, today, t):
     sh, sa = (str(m["h"]), str(m["a"])) if show else ("–", "–")
     ini = lambda n: esc((n or "?").strip()[:1].upper())
     cls = "lv" if live else ("" if show else "pre")
-    return (f'<li class="{cls}" data-id="{esc(m["id"])}" data-hh="{hh}" data-iso="{esc(m["start"])}"><a class="mc" href="{match_href(m, lang, today)}">'
+    return (f'<li class="{cls}" data-st="{esc(m["state"])}" data-id="{esc(m["id"])}" data-hh="{hh}" data-iso="{esc(m["start"])}"><a class="mc" href="{match_href(m, lang, today)}">'
             f'<div class="mt">{left}</div>'
             f'<span class="th"><i>{ini(m["home"])}</i><b>{esc(m["home"])}</b></span>'
             f'<span class="sh">{sh}</span><span class="sd">–</span><span class="sa">{sa}</span>'
@@ -570,11 +598,11 @@ def build_hub(items, today, upcoming, lang):
     lang_urls = {l: f"{SITE}{prefix(l)}/matchs-du-jour.html" for l in LANG_ORDER}
     alt_urls = {l: f"{prefix(l)}/matchs-du-jour.html" for l in LANG_ORDER}
     by = {}
-    for m in items:
+    for m in sorted(items, key=match_order):          # compétitions par importance, pas par heure du premier match
         by.setdefault(m.get("lg") or "Football", []).append(m)
     secs = ""
     for lgfr, ms in by.items():
-        li = "".join(hub_row(m, lang, today, t) for m in sorted(ms, key=lambda x: x["start"]))
+        li = "".join(hub_row(m, lang, today, t) for m in ms)
         secs += f"<h2>{esc(lg_name(lgfr, t))}</h2><ul class=\"mm\">{li}</ul>"
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": t["home"], "item": SITE + (pre or "") + "/"},
@@ -591,7 +619,7 @@ def build_hub(items, today, upcoming, lang):
 {seo}
 </main>
 """
-    hub_js = HUB_JS.replace("__L__", json.dumps({k: t[k] for k in ("s_pre", "s_in", "s_post", "s_off")}, ensure_ascii=False))
+    hub_js = HUB_JS.replace("__D__", today).replace("__W__", WORKER).replace("__L__", json.dumps({k: t[k] for k in ("s_pre", "s_in", "s_post", "s_off")}, ensure_ascii=False))
     return head(lang, title, desc, url, ld_script([crumbs]), lang_urls, alt_urls) + body + footer_html(lang, alt_urls) + hub_js
 
 
@@ -658,7 +686,7 @@ def main():
                 os.remove(os.path.join(match_dir(l), f))
     json.dump(reg, open(REG, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
-    hub_items = sorted(src["matches"], key=lambda m: m["start"])
+    hub_items = sorted(src["matches"], key=match_order)
     # matchs des prochains jours (jour de Paris > aujourd'hui) : listés sur le hub pour que chaque page soit liée et explorable
     upcoming = [m for m in reg.values() if paris_day(m) > datetime.fromisoformat(today).date() and m["state"] in ("pre", "off")]
     for l in LANG_ORDER:
