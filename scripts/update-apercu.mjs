@@ -71,6 +71,14 @@ function rawLeague(ev, top) {
   const fromTop = (top.leagues || []).find(l => String(l.id) === lid);
   return { lid, raw: ((ev.league && ev.league.name) || (c.league && c.league.name) || (fromTop && fromTop.name) || "").trim() };
 }
+// Logo de la compétition (ESPN : top.leagues[].logos). On préfère la variante "dark", le site étant sombre.
+function leagueLogo(top, lid) {
+  const ls = (top && top.leagues) || [];
+  const l = ls.find(x => String(x.id) === String(lid)) || (ls.length === 1 ? ls[0] : null);
+  const lg = (l && l.logos) || [];
+  const d = lg.find(x => (x.rel || []).includes("dark")) || lg[0];
+  return d && d.href ? d.href : "";
+}
 function normalize(ev, top) {
   const c = (ev.competitions && ev.competitions[0]) || {}, cp = c.competitors || [];
   const home = cp.find(x => x.homeAway === "home") || cp[0], away = cp.find(x => x.homeAway === "away") || cp[1];
@@ -81,6 +89,8 @@ function normalize(ev, top) {
   const v = c.venue || {};
   return {
     id: String(ev.id), ...rawLeague(ev, top), lg: "", known: false, start: ev.date,
+    ...(home.team.logo ? { hl: home.team.logo } : {}), ...(away.team.logo ? { al: away.team.logo } : {}),
+    ...(leagueLogo(top, rawLeague(ev, top).lid) ? { ll: leagueLogo(top, rawLeague(ev, top).lid) } : {}),
     state: off ? "off" : (st.state || "pre"),
     label: (ev.status && ev.status.displayClock) || st.shortDetail || "",
     home: home.team.displayName || home.team.name, away: away.team.displayName || away.team.name,
@@ -113,9 +123,15 @@ function statusText(m) {
 // Même algorithme que slugify() dans scripts/generate_match_pages.py : le lien pointe vers la page indexable du match.
 const slug = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const matchUrl = m => "/matchs/" + slug(m.home) + "-" + slug(m.away) + "-" + m.id + ".html";
+// Petit logo inline (style en ligne : index.html n'a pas besoin d'être modifié). Miniature ESPN, retiré si l'image ne charge pas.
+function tl(u, px) {
+  if (!u || !/^https:\/\//.test(u)) return "";
+  const src = u.startsWith("https://a.espncdn.com/i/") ? "https://a.espncdn.com/combiner/i?img=" + u.slice("https://a.espncdn.com".length) + "&w=" + px * 3 + "&h=" + px * 3 : u;
+  return '<img src="' + esc(src) + '" alt="" width="' + px + '" height="' + px + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="vertical-align:-3px;margin-inline-end:5px;object-fit:contain" onerror="this.remove()">';
+}
 function line(m) {
   const score = m.state === "pre" || m.state === "off" || m.h === null || m.a === null ? " – " : " " + m.h + "–" + m.a + " ";
-  return '<li><time datetime="' + esc(m.start) + '">' + hhmm(m.start) + "</time> — <a href=\"" + matchUrl(m) + "\">" + esc(m.home) + score + esc(m.away) + "</a> <small>(" + esc(statusText(m)) + ")</small></li>";
+  return '<li><time datetime="' + esc(m.start) + '">' + hhmm(m.start) + "</time> — <a href=\"" + matchUrl(m) + "\">" + tl(m.hl, 16) + esc(m.home) + score + tl(m.al, 16) + esc(m.away) + "</a> <small>(" + esc(statusText(m)) + ")</small></li>";
 }
 
 async function main() {
@@ -184,7 +200,7 @@ async function main() {
   let body = "";
   if (!matches.length) body = "<p>Aucun match des principales compétitions n’est programmé aujourd’hui.</p>";
   else {
-    for (const [lg, ms] of groups) body += "<h3>" + esc(lg) + "</h3><ul>" + ms.map(line).join("") + "</ul>";
+    for (const [lg, ms] of groups) body += "<h3>" + tl((ms.find(x => x.ll) || {}).ll, 18) + esc(lg) + "</h3><ul>" + ms.map(line).join("") + "</ul>";
   }
   if (extra > 0) body += "<p>… et " + extra + " autres matchs à retrouver dans l’application ci-dessus.</p>";
   const section = '<!--APERCU-START--><section id="apercu-matchs" aria-label="Aperçu des matchs du jour">' +

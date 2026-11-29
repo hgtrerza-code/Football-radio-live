@@ -172,6 +172,9 @@ th,td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--bd)}th{col
 .mm .th{grid-column:2;grid-row:1;flex-direction:row-reverse;justify-content:flex-start;text-align:end}.mm .th b{text-align:end}
 .mm .sh{grid-column:3;grid-row:1}.mm .sd{display:block;grid-column:4;grid-row:1;text-align:center;color:var(--mu);font-weight:800}.mm .sa{grid-column:5;grid-row:1}
 .mm .ta{grid-column:6;grid-row:1}}
+.mm .th i.lg,.mm .ta i.lg{background:none;border-radius:0}.mm i.lg img{display:block;width:20px;height:20px;object-fit:contain}
+.hero .lg img{height:16px;width:auto;max-width:22px;vertical-align:-4px;margin-inline-end:6px;object-fit:contain}.hero .t img{display:block;width:44px;height:44px;object-fit:contain;margin:0 auto 6px}
+h2.lgh{display:flex;align-items:center;gap:8px}h2.lgh img{flex:none;display:block;height:22px;width:auto;max-width:30px;object-fit:contain}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips a{border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;font-size:.82rem;padding:7px 12px;border-radius:999px}
 .cb-seo{margin:2rem 0 1rem;padding:1rem 4px 0;color:var(--mu);font-size:.85rem;line-height:1.7;border-top:1px solid var(--bd)}
 .cb-seo h2{font-size:1rem;font-weight:700;color:var(--tx);margin:0 0 .5rem}.cb-seo h3{font-size:.9rem;font-weight:600;color:var(--tx);margin:.9rem 0 .2rem}
@@ -484,8 +487,8 @@ def build_match(m, siblings, lang, today):
 <h1>{esc(t['m_h1'].format(**kwb))}</h1>
 <p>{esc(t['m_sub'].format(**kw))}</p>
 <section class="hero" id="match" data-id="{esc(m['id'])}" aria-label="{esc(t['hero_aria'])}">
-<div class="lg">{esc(lg)}</div>
-<div class="row"><div class="t">{esc(home)}</div><div class="sc" id="sc">{score_txt(m)}</div><div class="t">{esc(away)}</div></div>
+<div class="lg">{hero_img(m.get("ll"), 16, 48)}{esc(lg)}</div>
+<div class="row"><div class="t">{hero_img(m.get("hl"), 44, 96)}{esc(home)}</div><div class="sc" id="sc">{score_txt(m)}</div><div class="t">{hero_img(m.get("al"), 44, 96)}{esc(away)}</div></div>
 <div class="{stc}" id="st">{status_label(m, t)}</div>
 <a class="cta" href="{live_q}">{esc(t['cta1'])}</a><a class="cta alt" href="{pre}/radio.html">{esc(t['cta2'])}</a>
 </section>
@@ -566,6 +569,35 @@ setInterval(run,30000);document.addEventListener('visibilitychange',function(){i
 </script>"""
 
 
+def logo_url(u, size=48):
+    """URL de logo sûre (https). Les logos ESPN sont servis en miniature via le redimensionneur ESPN (20 px affichés, 48 px chargés)."""
+    u = (u or "").strip()
+    if not u.startswith("https://"):
+        return ""
+    if u.startswith("https://a.espncdn.com/i/"):
+        u = f"https://a.espncdn.com/combiner/i?img={u[len('https://a.espncdn.com'):]}&w={size}&h={size}"
+    return esc(u)
+
+
+def hero_img(u, px, size):
+    """Logo de la page d'un match (carré px × px, miniature chargée en `size` px). Rien si pas de logo ; retiré si l'image ne charge pas."""
+    src = logo_url(u, size)
+    if not src:
+        return ""
+    h = f' height="{px}"' if px else ""
+    return f'<img src="{src}" alt="" width="{px}"{h} decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'
+
+
+def team_badge(name, logo):
+    """Pastille d'équipe : logo si disponible, sinon l'initiale (comportement d'origine, aussi si l'image ne charge pas)."""
+    ini = esc((name or "?").strip()[:1].upper())
+    src = logo_url(logo)
+    if not src:
+        return f"<i>{ini}</i>"
+    return (f'<i class="lg" data-i="{ini}"><img src="{src}" alt="" width="20" height="20" loading="lazy" decoding="async" '
+            f'referrerpolicy="no-referrer" onerror="var p=this.parentNode;p.className=\'\';p.textContent=p.dataset.i"></i>')
+
+
 def hub_row(m, lang, today, t):
     """Une carte de match du hub (mobile : heure/statut à gauche, une équipe par ligne, score à droite)."""
     hh = hhmm(datetime.fromisoformat(m["start"].replace("Z", "+00:00")).astimezone(PARIS))
@@ -582,9 +614,9 @@ def hub_row(m, lang, today, t):
     cls = "lv" if live else ("" if show else "pre")
     return (f'<li class="{cls}" data-st="{esc(m["state"])}" data-id="{esc(m["id"])}" data-hh="{hh}" data-iso="{esc(m["start"])}"><a class="mc" href="{match_href(m, lang, today)}">'
             f'<div class="mt">{left}</div>'
-            f'<span class="th"><i>{ini(m["home"])}</i><b>{esc(m["home"])}</b></span>'
+            f'<span class="th">{team_badge(m["home"], m.get("hl"))}<b>{esc(m["home"])}</b></span>'
             f'<span class="sh">{sh}</span><span class="sd">–</span><span class="sa">{sa}</span>'
-            f'<span class="ta"><i>{ini(m["away"])}</i><b>{esc(m["away"])}</b></span></a></li>')
+            f'<span class="ta">{team_badge(m["away"], m.get("al"))}<b>{esc(m["away"])}</b></span></a></li>')
 
 
 def build_hub(items, today, upcoming, lang):
@@ -603,7 +635,12 @@ def build_hub(items, today, upcoming, lang):
     secs = ""
     for lgfr, ms in by.items():
         li = "".join(hub_row(m, lang, today, t) for m in ms)
-        secs += f"<h2>{esc(lg_name(lgfr, t))}</h2><ul class=\"mm\">{li}</ul>"
+        lgl = logo_url(next((x.get("ll") for x in ms if x.get("ll")), ""), 52)
+        if lgl:
+            secs += (f'<h2 class="lgh"><img src="{lgl}" alt="" width="22" height="22" loading="lazy" decoding="async" '
+                     f'referrerpolicy="no-referrer" onerror="this.remove()">{esc(lg_name(lgfr, t))}</h2><ul class=\"mm\">{li}</ul>')
+        else:
+            secs += f"<h2>{esc(lg_name(lgfr, t))}</h2><ul class=\"mm\">{li}</ul>"
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": t["home"], "item": SITE + (pre or "") + "/"},
         {"@type": "ListItem", "position": 2, "name": t["mj"], "item": url}]}
