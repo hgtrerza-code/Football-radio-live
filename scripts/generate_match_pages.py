@@ -557,16 +557,21 @@ sh.textContent=show?m.h:'\u2013';sa.textContent=show?m.a:'\u2013';
 li.dataset.st=m.state;li.className=live?'lv':show?'':'pre';return true}
 var RK={in:0,pre:1,off:2,post:3};
 function sortUl(ul){var a=[].slice.call(ul.children);a.sort(function(x,y){return(RK[x.dataset.st]||0)-(RK[y.dataset.st]||0)||(x.dataset.iso<y.dataset.iso?-1:1)});a.forEach(function(n){ul.appendChild(n)})}
-function fromWorker(ev){var c=(ev.competitions&&ev.competitions[0]||{}).competitors||[],h=c.filter(function(x){return x.homeAway==='home'})[0]||c[0],a=c.filter(function(x){return x.homeAway==='away'})[0]||c[1];
+function fromWorker(ev,LG){var c=(ev.competitions&&ev.competitions[0]||{}).competitors||[],h=c.filter(function(x){return x.homeAway==='home'})[0]||c[0],a=c.filter(function(x){return x.homeAway==='away'})[0]||c[1];
 var s=(ev.status&&ev.status.type)||{},off=/postponed|cancel|suspend|abandon/i.test((s.name||'')+' '+(s.description||''));
-return{id:String(ev.id),state:off?'off':(s.state||'pre'),label:(ev.status&&ev.status.displayClock)||'',h:h&&h.score!==''?Number(h.score):null,a:a&&a.score!==''?Number(a.score):null}}
+return{id:String(ev.id),state:off?'off':(s.state||'pre'),label:(ev.status&&ev.status.displayClock)||'',h:h&&h.score!==''?Number(h.score):null,a:a&&a.score!==''?Number(a.score):null,hl:h&&h.team&&h.team.logo,al:a&&a.team&&a.team.logo,ll:(LG||{})[((ev.uid||'').match(/l:(\d+)/)||[])[1]]}}
 function get(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function live(){return Promise.all([ymd(0),ymd(-1)].map(function(d){return get(WK+'all/scoreboard?dates='+d+'&limit=1000').catch(function(){return null})})).then(function(r){
-var out=[];r.forEach(function(j){if(j&&j.events)j.events.forEach(function(e){out.push(fromWorker(e))})});if(!out.length)throw 0;return out})}
+var out=[];r.forEach(function(j){var LG=lgl(j);if(j&&j.events)j.events.forEach(function(e){out.push(fromWorker(e,LG))})});if(!out.length)throw 0;return out})}
 function stat(){return get('/matchs-du-jour.json?t='+(Date.now()/60000|0)).then(function(d){return d.matches||[]})}
+function lgl(j){var o={};(j&&j.leagues||[]).forEach(function(l){var a=l.logos||[],d=a.filter(function(x){return(x.rel||[]).indexOf('dark')>-1})[0]||a[0];if(d&&d.href)o[String(l.id)]=d.href});return o}
+function th(u,s){return u&&u.indexOf('https://')===0?(u.indexOf('https://a.espncdn.com/i/')===0?'https://a.espncdn.com/combiner/i?img='+u.slice(21)+'&w='+s+'&h='+s:u):''}
+function badge(i,u){if(!i||!u||i.className==='lg')return;var s=th(u,48);if(!s)return;var ini=i.textContent,im=new Image();im.width=20;im.height=20;im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';im.onerror=function(){i.className='';i.textContent=ini};im.src=s;i.className='lg';i.textContent='';i.appendChild(im)}
+function lgh(li,u){var h=li.parentNode.previousElementSibling;if(!h||h.tagName!=='H2'||h.className==='lgh'||!u)return;var s=th(u,52);if(!s)return;var im=new Image();im.width=22;im.height=22;im.alt='';im.referrerPolicy='no-referrer';im.onerror=function(){im.remove()};im.src=s;h.className='lgh';h.insertBefore(im,h.firstChild)}
+function logos(li,m){badge(li.querySelector('.th i'),m.hl);badge(li.querySelector('.ta i'),m.al);lgh(li,m.ll)}
 function flag(){var e=document.querySelector('.lvd');if(e)e.hidden=!document.querySelector('.mm li[data-st="in"]')}
 function run(){if(document.hidden)return;live().catch(stat).then(function(ms){var by={},ch={};ms.forEach(function(m){by[m.id]=m});
-list.forEach(function(li){var m=by[li.dataset.id];if(m&&paint(li,m))ch[li.parentNode.dataset.k||(li.parentNode.dataset.k=Math.random())]=li.parentNode});
+list.forEach(function(li){var m=by[li.dataset.id];if(m)logos(li,m);if(m&&paint(li,m))ch[li.parentNode.dataset.k||(li.parentNode.dataset.k=Math.random())]=li.parentNode});
 for(var k in ch)sortUl(ch[k]);flag()}).catch(function(){})}
 setInterval(run,30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)run()});run();
 })();
