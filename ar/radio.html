@@ -800,7 +800,6 @@ h1{will-change:opacity}
 #tv-days button b{font-size:.95rem}
 .tv-card{margin-bottom:6px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:0 .7rem}
 .tv-card.done{opacity:.7}
-.tv-card.done .tv-t{color:#fff}
 .tv-line{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 0}
 .tv-line[data-id]{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tv-t{flex:none;min-width:44px;font-size:.95rem;font-weight:800;color:var(--accent)}
@@ -4587,7 +4586,7 @@ document.addEventListener("click", function (e) { var s = e.target.closest && e.
 (function(){
   var bar=document.getElementById('tabbar'); if(!bar) return;
   var box=bar.querySelector('.container'); if(!box||box.querySelector('.more-btn')) return;
-  var LB=({fr:['Scores','Classements','Guide TV','Radio','Plus','Plus de sections'],en:['Scores','Standings','TV guide','Radio','More','More sections'],es:['Resultados','Tablas','Guía TV','Radio','Más','Más secciones'],it:['Risultati','Classifica','Guida TV','Radio','Altro','Altre sezioni'],nl:['Uitslagen','Standen','TV-gids','Radio','Meer','Meer secties'],de:['Ergebnisse','Tabellen','TV-Guide','Radio','Mehr','Mehr Bereiche'],ar:['النتائج','الترتيب','التلفاز','الراديو','المزيد','المزيد من الأقسام']})[(document.documentElement.lang||'fr').slice(0,2)]||['Scores','Classements','Guide TV','Radio','Plus','Plus de sections'];
+  var LB=({fr:['Scores','Classements','Guide TV','Radio','Plus','Plus de sections'],en:['Scores','Standings','TV guide','Radio','More','More sections'],es:['Resultados','Tablas','Guía TV','Radio','Más','Más secciones'],it:['Risultati','Classifica','Guida TV','Radio','Altro','Altre sezioni'],nl:['Uitslagen','Standen','TV-gids','Radio','Meer','Meer secties'],de:['Ergebnisse','Tabellen','TV-Guide','Radio','Mehr','Mehr Bereiche'],ar:['النتائج','الترتيب','التلفزيون','الراديو','المزيد','المزيد من الأقسام']})[(document.documentElement.lang||'fr').slice(0,2)]||['Scores','Classements','Guide TV','Radio','Plus','Plus de sections'];
   var SHORT={scores:LB[0],table:LB[1],tv:LB[2],radio:LB[3]};
   box.querySelectorAll('a[data-go]').forEach(function(a){ if(SHORT[a.dataset.go]) a.setAttribute('data-short',SHORT[a.dataset.go]); });
   var btn=document.createElement('button'); btn.type='button'; btn.className='more-btn'; btn.setAttribute('data-short',LB[4]); btn.setAttribute('aria-label',LB[5]); btn.setAttribute('aria-haspopup','true'); btn.setAttribute('aria-expanded','false');
