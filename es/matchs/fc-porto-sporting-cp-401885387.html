@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="preload" as="style" onload="this.onload=null;if(matchMedia('(min-width:700px)').matches)this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/site-shell.css?v=4">
+<link rel="stylesheet" href="/site-shell.css?v=6">
 <style>:root{--bg:#070b16;--card:#111a2b;--bd:#1f2c47;--tx:#e8edf7;--mu:#93a1bd;--ac:#22c55e;--rd:#ef4444}
 main{line-height:1.6}
 a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
@@ -58,6 +58,7 @@ th,td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--bd)}th{col
 .mm{list-style:none;padding:0;margin:0}.mm li{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:6px 0}.mm li.lv{border-color:var(--ac);box-shadow:inset 3px 0 0 var(--ac)}
 .mm a.mc{display:grid;grid-template-columns:56px minmax(0,1fr) auto;column-gap:12px;row-gap:6px;align-items:center;padding:10px 12px;color:var(--tx);text-decoration:none}.mm a.mc:hover{text-decoration:none;background:rgba(255,255,255,.03);border-radius:12px}
 .mm .mt{grid-column:1;grid-row:1/3;text-align:center;line-height:1.25}.mm .mt time{display:block;color:var(--ac);font-weight:800;font-size:.95rem}.mm .mt small{display:block;color:var(--mu);font-size:.7rem}
+.mm li[data-st="post"] .mt time{color:#fff}
 .mm .mt .bd{display:inline-block;background:var(--rd);color:#fff;font-weight:800;font-size:.62rem;padding:1px 5px;border-radius:4px;letter-spacing:.3px;margin-top:2px;white-space:nowrap}
 .mm .th,.mm .ta{display:flex;align-items:center;gap:8px;min-width:0;font-weight:600;font-size:.95rem}.mm .th{grid-column:2;grid-row:1}.mm .ta{grid-column:2;grid-row:2}
 .mm .th i,.mm .ta i{flex:none;width:20px;height:20px;border-radius:50%;background:#26324d;color:var(--mu);font-style:normal;font-size:.65rem;font-weight:800;display:flex;align-items:center;justify-content:center}
@@ -101,8 +102,8 @@ html[dir=rtl] body{text-align:right}</style></head><body>
 <p>Liga Portugal · domingo 29 de noviembre de 2026 a las 21:30 (hora de París)</p>
 <section class="hero" id="match" data-id="401885387" aria-label="Marcador del partido">
 <div class="lg"><img src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/14.png&amp;w=48&amp;h=48" alt="" width="16" height="16" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">Liga Portugal</div>
-<div class="row"><div class="t"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/437.png&amp;w=96&amp;h=96" alt="" width="44" height="44" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">FC Porto</div><div class="sc" id="sc">–</div><div class="t"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/2250.png&amp;w=96&amp;h=96" alt="" width="44" height="44" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">Sporting CP</div></div>
-<div class="st" id="st">próximo</div>
+<div class="row"><div class="t"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/437.png&amp;w=96&amp;h=96" alt="" width="44" height="44" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">FC Porto</div><div class="sc" id="sc">2–0</div><div class="t"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/2250.png&amp;w=96&amp;h=96" alt="" width="44" height="44" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">Sporting CP</div></div>
+<div class="st live" id="st">en directo</div>
 <a class="cta" href="/match.html?id=401885387">▶ Seguir el partido en directo (estadísticas, alineaciones, goles)</a><a class="cta alt" href="/es/radio.html">📻 Escuchar una radio de fútbol</a>
 </section>
 <p>Lugar: Estádio do Dragão, Porto, Portugal.</p>
@@ -113,7 +114,7 @@ html[dir=rtl] body{text-align:right}</style></head><body>
 <p>Encuentra los partidos importantes, la hora y el canal que los emite en la <a href="/es/programme-tv.html">programación TV de fútbol</a>. Para escuchar la narración sin imagen, abre las <a href="/es/radio.html">radios de fútbol en directo</a>: el audio continúa mientras sigues el marcador.</p>
 <h2>Enlaces útiles</h2>
 <div class="chips"><a href="/es/liga-portugal.html">Liga Portugal: resultados y clasificación</a><a href="/clubs/fc-porto.html">FC Porto: resultados y calendario</a><a href="/clubs/sporting-cp.html">Sporting CP: resultados y calendario</a><a href="/es/programme-tv.html">Programación TV de fútbol</a><a href="/es/radio.html">Radios de fútbol en directo</a><a href="/es/classements.html">Clasificaciones</a><a href="/es/matchs-du-jour.html">Todos los partidos de hoy</a></div>
-<h2>Otros partidos: Liga Portugal</h2><ul class="m"><li><span><time datetime="2026-11-29T18:00Z">19:00</time><a href="/es/matchs/gil-vicente-estoril-401885390.html">Gil Vicente – Estoril</a></span><small>en directo</small></li></ul>
+<h2>Otros partidos: Liga Portugal</h2><ul class="m"><li><span><time datetime="2026-11-29T18:00Z">19:00</time><a href="/es/matchs/gil-vicente-estoril-401885390.html">Gil Vicente – Estoril</a></span><small>finalizado</small></li></ul>
 <h2>Preguntas frecuentes</h2>
 <h3>¿A qué hora juega FC Porto contra Sporting CP?</h3><p>FC Porto – Sporting CP está programado el domingo 29 de noviembre de 2026 a las 21:30 (hora de París), es decir, 20:30 en Londres, 20:30 en Casablanca, 21:30 en Argel / Túnez.</p><h3>¿Dónde seguir FC Porto – Sporting CP en directo?</h3><p>El marcador, los goles, las estadísticas y las alineaciones se siguen en directo en FootLive Pro. La programación TV indica los canales que emiten los partidos importantes y la pestaña Radio reúne radios deportivas en directo para escuchar la narración.</p><h3>¿En qué competición se juega FC Porto – Sporting CP?</h3><p>Este partido cuenta para: Liga Portugal. El estadio es Estádio do Dragão (Porto, Portugal).</p>
 <section class="cb-seo" aria-label="Sigue FC Porto – Sporting CP en FootLive Pro"><h2>Sigue FC Porto – Sporting CP en FootLive Pro</h2><p>FootLive Pro muestra el marcador en directo de FC Porto – Sporting CP (Liga Portugal), la hora del partido en tu país, estadísticas, alineaciones y goles. El marcador de esta página se actualiza solo durante el partido.</p><h3>¿Cómo recibir una alerta en cada gol?</h3><p>Activa el botón «Goles» en la parte superior de la página: las alertas de gol (sonido, vibración y notificación con el goleador) funcionan mientras FootLive Pro está abierto. Tu ajuste se recuerda en todas las páginas del sitio.</p><h3>¿Cómo saber la hora del partido en mi país?</h3><p>La tabla de arriba convierte la hora de inicio para París, Londres, Casablanca, Argel, Dakar y Montreal. Para otras zonas horarias, parte de la hora de París.</p><h3>¿Se puede escuchar FC Porto – Sporting CP por la radio?</h3><p>Sí: la pestaña Radio reúne radios deportivas en directo. Pon una y vuelve aquí a seguir el marcador, el audio continúa. La programación TV indica los canales que emiten los partidos importantes.</p></section>
