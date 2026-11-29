@@ -219,7 +219,7 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="preload" as="style" onload="this.onload=null;if(matchMedia('(min-width:700px)').matches)this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/site-shell.css?v=4">
+<link rel="stylesheet" href="/site-shell.css?v=6">
 <style>{css}</style></head><body>
 {flags}
 {header}
@@ -691,6 +691,48 @@ def match_dir(lang):
     return os.path.join(prefix(lang).lstrip("/"), DIR)
 
 
+TV_FR = {"Premier League": "beIN SPORTS", "LaLiga": "beIN SPORTS", "Ligue 1": "beIN SPORTS", "Botola Pro": "Arryadia"}
+TV_TOP = ["Ligue des champions", "Ligue Europa", "Ligue Conférence", "Premier League", "LaLiga", "Serie A", "Bundesliga",
+          "Ligue 1", "Botola Pro", "Liga Portugal", "Eredivisie"]
+
+
+def inject_tv_programme(items, today):
+    """Écrit dans programme-tv.html (version sans JavaScript, lue par Google) la liste des matchs du jour avec la chaîne.
+    Le bloc est dans #static-seo, que le JavaScript retire pour les visiteurs : aucun doublon à l'écran."""
+    path = "programme-tv.html"
+    if not os.path.exists(path):
+        return
+    html = open(path, encoding="utf-8").read()
+    d = datetime.fromisoformat(today)
+    rows = []
+    for lg in TV_TOP:
+        ms = sorted([m for m in items if m.get("lg") == lg], key=lambda m: m["start"])
+        if not ms:
+            continue
+        ch = TV_FR.get(lg)
+        lis = "".join(
+            f'<li>{hhmm(datetime.fromisoformat(m["start"].replace("Z", "+00:00")).astimezone(PARIS))} — '
+            f'<a href="/{DIR}/{page_name(m)}.html">{esc(m["home"])} – {esc(m["away"])}</a>'
+            f'{(" · " + ch) if ch else ""}</li>' for m in ms)
+        rows.append(f'<h3>{esc(lg)}</h3><ul>{lis}</ul>')
+    if not rows:
+        return
+    day = fmt_date(d.date(), T["fr"])
+    block = ('<!--TVSTATIC-START--><h2 style="font-size:1rem;font-weight:700;color:var(--text-main);margin-top:1rem">'
+             f'Matchs de football à la télé aujourd’hui : {esc(day)}</h2>'
+             '<p>Heure de Paris. Chaîne : beIN SPORTS pour la Premier League, LaLiga et Ligue 1 (MENA), Arryadia pour la Botola Pro. '
+             'Les autres compétitions : la chaîne dépend de votre pays, elle s’affiche dans le programme.</p>'
+             + "".join(rows) + '<!--TVSTATIC-END-->')
+    if "<!--TVSTATIC-START-->" in html:
+        html = re.sub(r"<!--TVSTATIC-START-->.*?<!--TVSTATIC-END-->", lambda _: block, html, count=1, flags=re.S)
+    else:
+        marker = "Choisissez un jour dans la bande des dates pour voir les matchs à venir.</p>"
+        if marker not in html:
+            return
+        html = html.replace(marker, marker + block, 1)
+    open(path, "w", encoding="utf-8").write(html)
+
+
 def main():
     ping = "--ping" in sys.argv
     src = json.load(open("matchs-du-jour.json", encoding="utf-8"))
@@ -738,6 +780,8 @@ def main():
     for l in LANG_ORDER:
         out = "matchs-du-jour.html" if l == "fr" else os.path.join(l, "matchs-du-jour.html")
         open(out, "w", encoding="utf-8").write(fixlogo(build_hub(hub_items, today, upcoming, l), l))
+
+    inject_tv_programme(hub_items, today)
 
     # lastmod : jamais dans le futur (un match de dans 5 jours est « vu » aujourd'hui)
     urls = [(f"{SITE}{prefix(l)}/matchs-du-jour.html", today) for l in LANG_ORDER]
