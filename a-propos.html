@@ -408,6 +408,10 @@ footer{margin-top:1.5rem;padding-bottom:1rem}
 #tabbar .container>a[data-mj].on{color:#86efac;border-bottom-color:#86efac}
 #tabbar .container>a[data-mj].on::before{background:#86efac}
 @media(min-width:701px){#tabbar .container>a[data-mj]{background:rgba(134,239,172,.10);border-bottom-color:rgba(134,239,172,.45)}#tabbar .container>a[data-mj]:hover{background:rgba(134,239,172,.18)}#tabbar .container>a[data-mj].on{background:rgba(134,239,172,.16);border-bottom-color:#86efac}}
+/* point rouge « direct » sur l'onglet Matchs du jour */
+@keyframes mjdot{0%,100%{opacity:1}50%{opacity:.35}}
+@media(min-width:701px){#tabbar .container>a[data-mj]::after{content:"";width:7px;height:7px;border-radius:50%;background:#ef4444;flex:0 0 7px;margin-left:1px;animation:mjdot 1.2s infinite}}
+@media(max-width:700px){#tabbar .container>a[data-mj]>span{position:relative}#tabbar .container>a[data-mj]>span::after{content:"";position:absolute;top:-1px;right:-4px;width:8px;height:8px;border-radius:50%;background:#ef4444;animation:mjdot 1.2s infinite}}
 @media(max-width:600px){#tabbar a{padding:10px 13px;font-size:.82rem}}
 
 /* Boutons des 10 meilleures compétitions (sous l'en-tête) */
