@@ -26,6 +26,25 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from match_i18n import T, LANG_ORDER, LANG_NAMES, LOCALES, prefix  # noqa: E402
 
+_AR_T = None
+
+
+def ar_name(name, lang):
+    """Nom de club en arabe pour les pages /ar/ (dictionnaire de teams-ar.js, à la racine du site). Nom absent : inchangé."""
+    global _AR_T
+    if lang != "ar" or not name:
+        return name
+    if _AR_T is None:
+        _AR_T = {}
+        try:
+            js = open("teams-ar.js", encoding="utf-8").read()
+            d = json.loads(js[js.index("var T={") + 6: js.index("\n};") + 2])
+            _AR_T = {**{k.lower(): v for k, v in d.items()}, **d}
+        except Exception:
+            pass
+    return _AR_T.get(name) or _AR_T.get(name.strip().lower()) or name
+
+
 SITE = "https://www.footlivepro.com"
 KEEP_DAYS = 10
 LANG_WINDOW = (-1, 2)     # versions traduites : de hier à J+2 (jours de Paris)
@@ -47,291 +66,6 @@ COMP_PAGES = [
 ]
 
 esc = lambda s: html.escape(str(s), quote=True)
-
-# --- Noms de clubs en arabe (pages /ar/) : même orthographe que le site ; un nom absent reste en lettres latines. ---
-# Seul l'AFFICHAGE change : les adresses des pages (page_name) et les liens vers /clubs/ gardent le nom d'origine.
-TEAMS_AR = {
-    "1. FC Magdeburg": "ماغدبورغ",
-    "AC Milan": "ميلان",
-    "ADO Den Haag": "دين هاخ",
-    "AFC Bournemouth": "بورنموث",
-    "AJ Auxerre": "أوكسير",
-    "AS FAR": "الجيش الملكي",
-    "AS Monaco": "موناكو",
-    "AS Roma": "روما",
-    "AZ Alkmaar": "ألكمار",
-    "Agadir": "حسنية أغادير",
-    "Ajax Amsterdam": "أياكس",
-    "Alaves": "ديبورتيفو ألافيس",
-    "Almeria": "ألميريا",
-    "Almería": "ألميريا",
-    "Alverca": "ألفيركا",
-    "América": "أمريكا",
-    "Anderlecht": "أندرلخت",
-    "Angers": "أنجيه",
-    "Antwerp": "أنتويرب",
-    "Arezzo": "أريتسو",
-    "Arminia Bielefeld": "أرمينيا بيليفيلد",
-    "Arouca": "آروكا",
-    "Arsenal": "آرسنال",
-    "Aston Villa": "أستون فيلا",
-    "Atalanta": "أتالانتا",
-    "Athletic Bilbao": "أتلتيك بيلباو",
-    "Athletic Club": "أتلتيك بيلباو",
-    "Athletico-PR": "أتلتيكو باراناينسي",
-    "Atlas": "أطلس",
-    "Atletico": "أتلتيكو مدريد",
-    "Atletico Madrid": "أتلتيكو مدريد",
-    "Atlético-MG": "أتلتيكو مينيرو",
-    "Augsburg": "أوجسبورج",
-    "Auxerre": "أوكسير",
-    "Avispa Fukuoka": "أفيسبا فوكوكا",
-    "Bahia": "باهيا",
-    "Barcelona": "برشلونة",
-    "Barracas Central": "باراكاس سنترال",
-    "Bayer Leverkusen": "باير ليفركوزن",
-    "Bayern": "بايرن ميونخ",
-    "Benfica": "بنفيكا",
-    "Berkane": "نهضة بركان",
-    "Betis": "ريال بيتيس",
-    "Bologna": "بولونيا",
-    "Borussia Dortmund": "بوروسيا دورتموند",
-    "Botafogo": "بوتافوجو",
-    "Bournemouth": "بورنموث",
-    "Braga": "سبورتنج براجا",
-    "Bremen": "فيردر بريمن",
-    "Brentford": "برينتفورد",
-    "Brest": "بريست",
-    "Brighton": "برايتون",
-    "Brighton & Hove Albion": "برايتون",
-    "Burnley": "بيرنلي",
-    "CAYB": "النادي المكناسي",
-    "Cagliari": "كالياري",
-    "Cardiff City": "كارديف سيتي",
-    "Casa Pia": "كاسا بيا",
-    "Castellón": "كاستيلون",
-    "Celta": "سيلتا فيجو",
-    "Celta Vigo": "سيلتا فيجو",
-    "Ceuta": "سبتة",
-    "Chelsea": "تشيلسي",
-    "Club Brugge": "كلوب بروج",
-    "Cologne": "كولن",
-    "Como": "كومو",
-    "Corinthians": "كورينثيانز",
-    "Coritiba": "كوريتيبا",
-    "Coventry": "كوفينتري سيتي",
-    "Cremonese": "كريمونيزي",
-    "Crystal Palace": "كريستال بالاس",
-    "Cádiz": "قادش",
-    "Córdoba": "قرطبة",
-    "Deportivo": "ديبورتيفو لاكورنيا",
-    "Deportivo La Coruna": "ديبورتيفو لاكورنيا",
-    "Dortmund": "بوروسيا دورتموند",
-    "Eintracht Frankfurt": "آينتراخت فرانكفورت",
-    "Elche": "إلتشي",
-    "Elversberg": "إيلفيرسبيرج",
-    "Energie Cottbus": "إنرجي كوتبوس",
-    "Erzurum BB": "إرزوروم",
-    "Espanyol": "إسبانيول",
-    "Estoril": "إستوريل",
-    "Everton": "إيفرتون",
-    "Eyupspor": "أيوب سبور",
-    "FAR Rabat": "الجيش الملكي",
-    "FC Augsburg": "أوغسبورغ",
-    "FC Cincinnati": "سينسيناتي",
-    "FC Dallas": "دالاس",
-    "FC Porto": "بورتو",
-    "FC Tokyo": "إف سي طوكيو",
-    "FC Twente": "تفينتي",
-    "FC Utrecht": "أوتريخت",
-    "FUS Rabat": "الفتح الرباطي",
-    "Famalicao": "فاماليكاو",
-    "Fath Union Sport": "الفتح الرباطي",
-    "Fenerbahce": "فنربخشة",
-    "Feyenoord Rotterdam": "فينورد",
-    "Fiorentina": "فيورنتينا",
-    "Flamengo": "فلامنجو",
-    "Fortuna Sittard": "فورتونا سيتارد",
-    "Frankfurt": "آينتراخت فرانكفورت",
-    "Freiburg": "فرايبورج",
-    "Frosinone": "فروسينوني",
-    "Fulham": "فولهام",
-    "Gamba Osaka": "غامبا أوساكا",
-    "Genoa": "جنوى",
-    "Getafe": "خيتافي",
-    "Gil Vicente": "جيل فيسنتي",
-    "Girona": "جيرونا",
-    "Gladbach": "بوروسيا مونشنجلادباخ",
-    "Granada": "غرناطة",
-    "Grêmio": "جريميو",
-    "Guimaraes": "فيتوريا جيماريش",
-    "Hamburg": "هامبورج",
-    "Hassania Agadir": "حسنية أغادير",
-    "Havre": "لوهافر",
-    "Heerenveen": "هيرنفين",
-    "Heidenheim": "هايدنهايم",
-    "Hoffenheim": "هوفنهايم",
-    "Hull City": "هال سيتي",
-    "Independiente": "إندبندينتي",
-    "Instituto (Córdoba)": "إنستيتوتو (كوردوبا)",
-    "Inter": "إنتر",
-    "Inter Milan": "إنتر",
-    "Internacional": "إنترناسيونال",
-    "Internazionale": "إنتر",
-    "Ipswich": "إبسويتش تاون",
-    "Istanbul Basaksehir": "إسطنبول باشاك شهير",
-    "Juventus": "يوفنتوس",
-    "KAA Gent": "خنت",
-    "KACM": "الكوكب الرياضي المراكشي",
-    "Kawasaki Frontale": "كاواساكي فرونتالي",
-    "Kawkab Marrakech": "الكوكب الرياضي المراكشي",
-    "Kocaelispor": "كوجالي سبور",
-    "Koln": "كولن",
-    "LAFC": "لوس أنجلوس إف سي",
-    "Lazio": "لاتسيو",
-    "Le Havre": "لوهافر",
-    "Le Mans": "لومان",
-    "Lecce": "ليتشي",
-    "Leeds": "ليدز يونايتد",
-    "Leganes": "ليجانيس",
-    "Leicester": "ليستر سيتي",
-    "Leipzig": "لايبزيج",
-    "Lens": "لانس",
-    "Levante": "ليفانتي",
-    "Leverkusen": "باير ليفركوزن",
-    "Lille": "ليل",
-    "Liverpool": "ليفربول",
-    "Lorient": "لوريان",
-    "Lyon": "ليون",
-    "MAS Fez": "المغرب الفاسي",
-    "MAT": "المغرب التطواني",
-    "Machida Zelvia": "ماتشيدا زيلفيا",
-    "Maghreb Fez": "المغرب الفاسي",
-    "Maghrib Fes": "المغرب الفاسي",
-    "Mainz": "ماينتس",
-    "Malaga": "مالاجا",
-    "Mallorca": "مايوركا",
-    "Man City": "مانشستر سيتي",
-    "Man United": "مانشستر يونايتد",
-    "Manchester City": "مانشستر سيتي",
-    "Manchester United": "مانشستر يونايتد",
-    "Mantova": "مانتوفا",
-    "Marseille": "مارسيليا",
-    "Meknes": "النادي المكناسي",
-    "Metz": "ميتز",
-    "Milan": "ميلان",
-    "Mirassol": "ميراسول",
-    "Mito Hollyhock": "ميتو هوليهوك",
-    "Modena": "مودينا",
-    "Monaco": "موناكو",
-    "Monchengladbach": "بوروسيا مونشنجلادباخ",
-    "Monterrey": "مونتيري",
-    "Monza": "مونزا",
-    "Moreirense": "مورييرينسي",
-    "NEC Nijmegen": "نايميخن",
-    "Nacional": "ناسيونال",
-    "Nagoya Grampus": "ناغويا غرامبوس",
-    "Nantes": "نانت",
-    "Napoli": "نابولي",
-    "Nashville SC": "ناشفيل",
-    "Newcastle": "نيوكاسل يونايتد",
-    "Newcastle United": "نيوكاسل يونايتد",
-    "Nice": "نيس",
-    "Nottingham Forest": "نوتنجهام فوريست",
-    "Nottm Forest": "نوتنجهام فوريست",
-    "Osasuna": "أوساسونا",
-    "Oviedo": "ريال أوفييدو",
-    "PEC Zwolle": "زفولا",
-    "PSG": "باريس سان جيرمان",
-    "Paderborn": "باديربورن",
-    "Padova": "بادوفا",
-    "Paris FC": "باريس",
-    "Paris Saint-Germain": "باريس سان جيرمان",
-    "Parma": "بارما",
-    "Pauli": "سانت باولي",
-    "Pisa": "بيزا",
-    "Portland Timbers": "بورتلاند تيمبرز",
-    "Porto": "بورتو",
-    "RB Leipzig": "لايبزيج",
-    "Rabat": "الفتح الرباطي",
-    "Racing": "راسينج سانتاندير",
-    "Racing Genk": "جينك",
-    "Racing Santander": "راسينج سانتاندير",
-    "Raja": "الرجاء الرياضي",
-    "Rayo Vallecano": "رايو فاليكانو",
-    "Real Betis": "ريال بيتيس",
-    "Real Madrid": "ريال مدريد",
-    "Real Oviedo": "ريال أوفييدو",
-    "Real Sociedad": "ريال سوسييداد",
-    "Red Bull Bragantino": "ريد بول براغانتينو",
-    "Rennes": "رين",
-    "River Plate": "ريفر بليت",
-    "Roma": "روما",
-    "Rosario Central": "روزاريو سنترال",
-    "SC Freiburg": "فرايبورغ",
-    "Sampdoria": "سامبدوريا",
-    "Santos": "سانتوس",
-    "Sassuolo": "ساسولو",
-    "Sevilla": "إشبيلية",
-    "Sint-Truidense": "سينت تروضن",
-    "Sochaux": "سوشو",
-    "Southampton": "ساوثهامبتون",
-    "SpVgg Greuther Fürth": "غرويتر فورت",
-    "Sporting": "سبورتنج لشبونة",
-    "Sporting CP": "سبورتنج لشبونة",
-    "Sporting Gijón": "سبورتينغ خيخون",
-    "St. Louis CITY SC": "سانت لويس سيتي",
-    "St. Pauli": "سانت باولي",
-    "Stade Rennais": "رين",
-    "Standard Liege": "ستاندرد لييج",
-    "Strasbourg": "ستراسبورج",
-    "Stuttgart": "شتوتجارت",
-    "Sudtirol": "سود تيرول",
-    "Sunderland": "سندرلاند",
-    "Swansea City": "سوانزي سيتي",
-    "TSG Hoffenheim": "هوفنهايم",
-    "TSV Eintracht Braunschweig": "أينتراخت براونشفايغ",
-    "Tetouan": "المغرب التطواني",
-    "Tiznit": "أمل تيزنيت",
-    "Tokyo Verdy 1969": "طوكيو فيردي",
-    "Toluca": "تولوكا",
-    "Torino": "تورينو",
-    "Tottenham": "توتنهام هوتسبير",
-    "Tottenham Hotspur": "توتنهام هوتسبير",
-    "Touarga": "إتحاد تواركة",
-    "Toulouse": "تولوز",
-    "Troyes": "تروا",
-    "Tuwarqa": "إتحاد تواركة",
-    "Udinese": "أودينيزي",
-    "Union Berlin": "يونيون برلين",
-    "Union St.-Gilloise": "يونيون سان جيلواز",
-    "V-Varen Nagasaki": "في فارين ناغازاكي",
-    "Valencia": "فالنسيا",
-    "Vasco da Gama": "فاسكو دا غاما",
-    "Venezia": "فينيسيا",
-    "Verona": "هيلاس فيرونا",
-    "VfL Wolfsburg": "فولفسبورغ",
-    "Villarreal": "فياريال",
-    "Viseu": "فيسيو",
-    "Vitoria Guimaraes": "فيتوريا جيماريش",
-    "Vitória": "فيتوريا",
-    "Vélez Sarsfield": "فيليز سارسفيلد",
-    "Werder Bremen": "فيردر بريمن",
-    "West Ham": "وست هام يونايتد",
-    "Wolfsburg": "فولفسبورج",
-    "Wolverhampton": "وولفرهامبتون",
-    "Wolves": "وولفرهامبتون",
-    "Wydad": "الوداد الرياضي",
-    "Yokohama F. Marinos": "يوكوهاما إف مارينوس",
-    "Çorum FK": "تشوروم"
-}
-SHORT_FIX = {"ar": {"tv": "التلفزيون"}}   # libellé court de l'onglet Programme TV dans le menu mobile
-
-
-def tn(name, lang):
-    """Nom de club à afficher dans la langue de la page."""
-    return TEAMS_AR.get(name, name) if lang == "ar" else name
-
 
 
 def slugify(s):
@@ -657,7 +391,7 @@ def footer_html(lang, alt_urls):
     langs = "".join('<a href="%s" hreflang="%s" lang="%s"%s>%s</a>' % (alt_urls[l], l, l, ' aria-current="true"' if l == lang else "", LANG_NAMES[l])
                     for l in LANG_ORDER)
     legal = "".join('<a href="/%s">%s</a>' % (h, esc(n)) for h, n in t["legal"])
-    cfg = json.dumps({"short": {"scores": t["short"]["scores"], "table": t["short"]["table"], "tv": SHORT_FIX.get(lang, {}).get("tv", t["short"]["tv"]), "radio": t["short"]["radio"]},
+    cfg = json.dumps({"short": {"scores": t["short"]["scores"], "table": t["short"]["table"], "tv": t["short"]["tv"], "radio": t["short"]["radio"]},
                       "more": t["more"], "moreAria": t["more_aria"], "goalOn": t["goal_on"], "goalOff": t["goal_off"],
                       "goalOnT": t["goal_on_t"], "goalOffT": t["goal_off_t"]}, ensure_ascii=False)
     return ('<footer><div class="c"><nav class="lang-links" aria-label="%s">%s</nav><nav class="legal-links" aria-label="%s">%s</nav>'
@@ -714,8 +448,7 @@ def build_match(m, siblings, lang, today):
     name = page_name(m)
     pre = prefix(lang)
     url = f"{SITE}{pre}/{DIR}/{name}.html"
-    hl, al = club_link(m["home"]), club_link(m["away"])   # liens /clubs/ : nom d'origine
-    home, away = tn(m["home"], lang), tn(m["away"], lang)   # noms affichés (arabe pour /ar/)
+    home, away = ar_name(m["home"], lang), ar_name(m["away"], lang)   # noms affichés (arabe sur /ar/) ; les liens et slugs gardent le nom d'origine
     lgfr = m.get("lg") or "Football"
     lg = lg_name(lgfr, t)
     date, tm = fmt_date(p, t), hhmm(p)
@@ -725,6 +458,7 @@ def build_match(m, siblings, lang, today):
         title = t["m_t2"].format(**kw)
     desc = t["m_desc"].format(**kw)[:158]
     cp = comp_page(lgfr)
+    hl, al = club_link(m["home"]), club_link(m["away"])
     live_q = f"/match.html?id={m['id']}"
     lang_urls, alt_urls = urls_for_match(m, today)
     sep = "، " if lang == "ar" else ", "
@@ -758,12 +492,12 @@ def build_match(m, siblings, lang, today):
               f'<a href="{pre}/classements.html">{esc(t["c_table"])}</a>', f'<a href="{pre}/matchs-du-jour.html">{esc(t["c_all"])}</a>']
     sib = "".join(
         f'<li><span><time datetime="{esc(s["start"])}">{hhmm(datetime.fromisoformat(s["start"].replace("Z", "+00:00")).astimezone(PARIS))}</time>'
-        f'<a href="{match_href(s, lang, today)}">{esc(tn(s["home"], lang))} – {esc(tn(s["away"], lang))}</a></span><small>{status_label(s, t)}</small></li>'
+        f'<a href="{match_href(s, lang, today)}">{esc(ar_name(s["home"], lang))} – {esc(ar_name(s["away"], lang))}</a></span><small>{status_label(s, t)}</small></li>'
         for s in siblings[:8])
     venue = ("<p>" + esc(t["venue"].format(v=m["venue"] + (f", {m['place']}" if m.get("place") else ""))) + "</p>") if m.get("venue") else ""
     stc = "st live" if m["state"] == "in" else "st"
     crumb_sep = "‹" if t["dir"] == "rtl" else "›"
-    iso = (lambda x: "\u2066" + x + "\u2069") if t["dir"] == "rtl" else (lambda x: x)   # noms d'équipes latins dans un texte arabe
+    iso = (lambda x: x if re.search("[\u0600-\u06FF]", x) else "\u2066" + x + "\u2069") if t["dir"] == "rtl" else (lambda x: x)   # noms d'équipes latins dans un texte arabe
     kwb = {**kw, "h": iso(home), "a": iso(away)}
     faq_b = [(t["q1"].format(**kwb), t["a1"].format(zones=zones, **kwb)), (t["q2"].format(**kwb), t["a2"]),
              (t["q3"].format(**kwb), t["a3"].format(**kwb) + stadium)]
@@ -822,7 +556,7 @@ def upcoming_html(upcoming, today, lang):
     for day, ms in days.items():
         li = "".join(
             f'<li><span><time datetime="{esc(m["start"])}">{hhmm(datetime.fromisoformat(m["start"].replace("Z", "+00:00")).astimezone(PARIS))}</time>'
-            f'<a href="{match_href(m, lang, today)}">{esc(tn(m["home"], lang))} – {esc(tn(m["away"], lang))}</a></span>'
+            f'<a href="{match_href(m, lang, today)}">{esc(ar_name(m["home"], lang))} – {esc(ar_name(m["away"], lang))}</a></span>'
             f'<small>{esc(lg_name(m.get("lg") or "Football", t))}</small></li>' for m in ms)
         d = datetime(day.year, day.month, day.day, 12, tzinfo=timezone.utc)
         out += f'<h3>{esc(fmt_date(d, t))}</h3><ul class="m">{li}</ul>'
@@ -908,9 +642,9 @@ def hub_row(m, lang, today, t):
     cls = "lv" if live else ("" if show else "pre")
     return (f'<li class="{cls}" data-st="{esc(m["state"])}" data-id="{esc(m["id"])}" data-hh="{hh}" data-iso="{esc(m["start"])}"><a class="mc" href="{match_href(m, lang, today)}">'
             f'<div class="mt">{left}</div>'
-            f'<span class="th">{team_badge(m["home"], m.get("hl"))}<b>{esc(tn(m["home"], lang))}</b></span>'
+            f'<span class="th">{team_badge(m["home"], m.get("hl"))}<b>{esc(ar_name(m["home"], lang))}</b></span>'
             f'<span class="sh">{sh}</span><span class="sd">–</span><span class="sa">{sa}</span>'
-            f'<span class="ta">{team_badge(m["away"], m.get("al"))}<b>{esc(tn(m["away"], lang))}</b></span></a></li>')
+            f'<span class="ta">{team_badge(m["away"], m.get("al"))}<b>{esc(ar_name(m["away"], lang))}</b></span></a></li>')
 
 
 def build_hub(items, today, upcoming, lang):
