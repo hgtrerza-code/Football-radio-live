@@ -176,7 +176,7 @@ th,td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--bd)}th{col
 .hero .lg img{height:16px;width:auto;max-width:22px;vertical-align:-4px;margin-inline-end:6px;object-fit:contain}.hero .t img{display:block;width:44px;height:44px;object-fit:contain;margin:0 auto 6px}
 .lvd{display:inline-flex;align-items:center;gap:5px;color:#ef4444;font-size:.5em;font-weight:800;letter-spacing:.4px;vertical-align:.25em;margin-inline-end:.7em}.lvd[hidden]{display:none}
 .lvd::before{content:"";width:10px;height:10px;border-radius:50%;background:#ef4444;animation:lvb 1s infinite}@keyframes lvb{50%{opacity:.15}}@media(prefers-reduced-motion:reduce){.lvd::before{animation:none}}
-h1 .bl{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.14em;margin-inline-end:.4em;animation:blr 4s linear infinite}@keyframes blr{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){h1 .bl{animation:none}}
+h1.hv{color:#4ade80}
 h2.lgh{display:flex;align-items:center;gap:8px}h2.lgh img{flex:none;display:block;height:22px;width:auto;max-width:30px;object-fit:contain}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips a{border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;font-size:.82rem;padding:7px 12px;border-radius:999px}
 .cb-seo{margin:2rem 0 1rem;padding:1rem 4px 0;color:var(--mu);font-size:.85rem;line-height:1.7;border-top:1px solid var(--bd)}
@@ -653,7 +653,7 @@ def build_hub(items, today, upcoming, lang):
     seo = seo_block(t["seo_h_h2"], t["seo_h"], t["seo_h_h2"])
     body = f"""<main class="c">
 <p class="crumbs"><a href="{pre}/">{esc(t['home'])}</a> {crumb_sep} {esc(t['mj'])}</p>
-<h1><svg class="bl" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4z" fill="#22c55e"/><path d="M12 8V2.8M15.5 10.5l4.7-1.6M14.2 14.5l3 4M9.8 14.5l-3 4M8.5 10.5L3.8 8.9"/></svg><span class="lvd" aria-hidden="true"{live_hidden}></span>{esc(t['h_h1'].format(**kw))}</h1>
+<h1 class="hv"><span class="lvd" aria-hidden="true"{live_hidden}></span>{esc(t['h_h1'].format(**kw))}</h1>
 <p>{esc(t['h_intro'])}</p>
 {secs or '<p>' + esc(t['h_empty']) + '</p>'}
 {upcoming_html(upcoming, today, lang)}
