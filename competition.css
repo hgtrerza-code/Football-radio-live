@@ -535,3 +535,10 @@ h1.cp-title .ic{font-size:1.3rem;line-height:1}
 .cp-intro p{margin-bottom:.6rem}
 .cp-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:.6rem}
 .cp-links a{color:var(--accent);text-decoration:none;font-weight:600}
+
+/* onglet Matchs du jour : vert doux */
+#tabbar .container>a[data-mj]{color:#86efac}
+#tabbar .container>a[data-mj]:hover{color:#bbf7d0}
+#tabbar .container>a[data-mj].on{color:#86efac;border-bottom-color:#86efac}
+#tabbar .container>a[data-mj].on::before{background:#86efac}
+@media(min-width:701px){#tabbar .container>a[data-mj]{background:rgba(134,239,172,.10);border-bottom-color:rgba(134,239,172,.45)}#tabbar .container>a[data-mj]:hover{background:rgba(134,239,172,.18)}#tabbar .container>a[data-mj].on{background:rgba(134,239,172,.16);border-bottom-color:#86efac}}
