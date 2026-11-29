@@ -136,7 +136,7 @@ tick();setInterval(tick,60000)})();
 <footer><div class="c"><nav class="lang-links" aria-label="اللغة"><a href="/matchs/racing-chambery-anglet-genets-401934513.html" hreflang="fr" lang="fr">Français</a><a href="/en/matchs/racing-chambery-anglet-genets-401934513.html" hreflang="en" lang="en">English</a><a href="/es/matchs/racing-chambery-anglet-genets-401934513.html" hreflang="es" lang="es">Español</a><a href="/it/matchs/racing-chambery-anglet-genets-401934513.html" hreflang="it" lang="it">Italiano</a><a href="/nl/matchs/racing-chambery-anglet-genets-401934513.html" hreflang="nl" lang="nl">Nederlands</a><a href="/de/matchs/racing-chambery-anglet-genets-401934513.html" hreflang="de" lang="de">Deutsch</a><a href="/ar/matchs/racing-chambery-anglet-genets-401934513.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></nav><nav class="legal-links" aria-label="معلومات قانونية"><a href="/mentions-legales.html">إشعار قانوني</a><a href="/confidentialite.html">الخصوصية</a><a href="/contact.html">اتصل بنا</a><a href="/a-propos.html">من نحن</a></nav><p>FootLive Pro © 2026</p></div></footer>
 <script>
 (function(){var bar=document.getElementById('tabbar');if(!bar)return;var box=bar.querySelector('.container');if(!box)return;
-var C={"short": {"scores": "النتائج", "table": "الترتيب", "tv": "التلفزيون", "radio": "الراديو"}, "more": "المزيد", "moreAria": "المزيد من الأقسام", "goalOn": "إشعارات الأهداف مفعّلة", "goalOff": "إشعارات الأهداف متوقفة", "goalOnT": "إيقاف إشعارات الأهداف", "goalOffT": "تفعيل إشعارات الأهداف"};
+var C={"short": {"scores": "النتائج", "table": "الترتيب", "tv": "التلفاز", "radio": "الراديو"}, "more": "المزيد", "moreAria": "المزيد من الأقسام", "goalOn": "إشعارات الأهداف مفعّلة", "goalOff": "إشعارات الأهداف متوقفة", "goalOnT": "إيقاف إشعارات الأهداف", "goalOffT": "تفعيل إشعارات الأهداف"};
 function fit(){bar.removeAttribute('data-tight');if(window.innerWidth<701)return;if(box.scrollWidth>box.clientWidth+1)bar.setAttribute('data-tight','1')}
 fit();addEventListener('resize',fit);addEventListener('load',function(){fit();setTimeout(fit,700)});
 if(box.querySelector('.more-btn'))return;
@@ -156,7 +156,7 @@ sheet.addEventListener('click',function(e){if(e.target.closest('a')||e.target.cl
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 addEventListener('resize',function(){if(innerWidth>700)set(false)});
 })();
-(function(){var C={"short": {"scores": "النتائج", "table": "الترتيب", "tv": "التلفزيون", "radio": "الراديو"}, "more": "المزيد", "moreAria": "المزيد من الأقسام", "goalOn": "إشعارات الأهداف مفعّلة", "goalOff": "إشعارات الأهداف متوقفة", "goalOnT": "إيقاف إشعارات الأهداف", "goalOffT": "تفعيل إشعارات الأهداف"};
+(function(){var C={"short": {"scores": "النتائج", "table": "الترتيب", "tv": "التلفاز", "radio": "الراديو"}, "more": "المزيد", "moreAria": "المزيد من الأقسام", "goalOn": "إشعارات الأهداف مفعّلة", "goalOff": "إشعارات الأهداف متوقفة", "goalOnT": "إيقاف إشعارات الأهداف", "goalOffT": "تفعيل إشعارات الأهداف"};
 var g=document.getElementById('goal-toggle');
 function on(){try{return localStorage.getItem('fl_goal_alerts')!=='false'}catch(e){return true}}
 function paint(){if(!g)return;var o=on();g.classList.toggle('off',!o);g.setAttribute('aria-pressed',String(o));g.setAttribute('aria-label',o?C.goalOn:C.goalOff);g.title=o?C.goalOnT:C.goalOffT}
