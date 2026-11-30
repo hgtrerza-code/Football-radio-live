@@ -206,6 +206,9 @@ footer{border-top:1px solid var(--bd);margin-top:2.5rem;padding:1rem 0 2rem;colo
 .legal-links{margin:0 0 .6rem}
 html[dir=rtl] body{text-align:right}"""
 
+FONT_AR = ('<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
+           '<style id="font-ar">html[lang=ar] body,html[lang=ar] button,html[lang=ar] input{font-family:\'Cairo\',\'Inter\',sans-serif}</style>\n')
+
 HEAD = """<!DOCTYPE html>
 <html lang="{lang}" dir="{dir}">
 <head>
@@ -240,7 +243,7 @@ HEAD = """<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="preload" as="style" onload="this.onload=null;if(matchMedia('(min-width:700px)').matches)this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/site-shell.css?v=6">
-<style>{css}</style></head><body>
+{fontar}<style>{css}</style></head><body>
 {flags}
 {header}
 """
@@ -407,7 +410,7 @@ def alternates(lang_urls):
 
 def head(lang, title, desc, url, ld, lang_urls, alt_urls):
     return HEAD.format(lang=lang, dir=T[lang]["dir"], title=esc(title), desc=esc(desc), url=url, site=SITE, css=CSS, ld=ld,
-                       locale=LOCALES[lang], alts=alternates(lang_urls), flags=shell_parts()[1],
+                       locale=LOCALES[lang], fontar=FONT_AR if lang == "ar" else "", alts=alternates(lang_urls), flags=shell_parts()[1],
                        header=header_html(lang, alt_urls))
 
 
