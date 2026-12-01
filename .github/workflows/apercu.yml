@@ -19,6 +19,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Générer les aperçus
         run: python3 scripts/generate_apercu.py
+      - name: Dates lastmod des sitemaps
+        run: python3 scripts/touch_sitemap.py
       - name: Commit si changement
         run: |
           if git diff --quiet; then echo "Aucun changement"; exit 0; fi
