@@ -129,6 +129,7 @@ def parse_events(d, league):
         addr = venue.get("address") or {}
         place = ", ".join(x for x in (addr.get("city"), addr.get("country")) if x)
         out.append({
+            "id": str(ev.get("id") or ""),
             "start": start, "league": league, "off": off,
             "state": "pre" if off else (st.get("state") or "pre"),
             "clock": ((ev.get("status") or {}).get("displayClock") or "").strip(),
@@ -159,6 +160,20 @@ def parse_standings(d):
     return rows[:36]
 
 
+def _slug(x):
+    import unicodedata
+    x = "".join(c for c in unicodedata.normalize("NFD", str(x)) if not unicodedata.combining(c)).lower()
+    return re.sub(r"[^a-z0-9]+", "-", x).strip("-")   # identique à slugify() de generate_match_pages.py
+
+
+def match_link(m):
+    """Lien vers la page indexable du match, seulement si ce fichier existe (sinon : aucun lien, comportement inchangé)."""
+    if not m.get("id"):
+        return ""
+    name = f"{_slug(m['home'])}-{_slug(m['away'])}-{m['id']}"
+    return f"/matchs/{name}.html" if os.path.exists(os.path.join("matchs", name + ".html")) else ""
+
+
 def li(m, with_date=False):
     t = m["start"].astimezone(PARIS)
     label = t.strftime("%d/%m %H:%M") if with_date else t.strftime("%H:%M")
@@ -168,7 +183,9 @@ def li(m, with_date=False):
         score = f'{m["home"]} {m["hs"] if m["hs"] is not None else 0}–{m["as"] if m["as"] is not None else 0} {m["away"]}'
     status = "reporté" if m["off"] else {"pre": "à venir", "post": "terminé"}.get(m["state"]) or ("en direct, " + m["clock"] if m["clock"] else "en direct")
     iso = m["start"].astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-    return f'<li><time datetime="{iso}">{label}</time> — {esc(score)} <small>({esc(status)})</small></li>'
+    href = match_link(m)
+    shown = f'<a href="{href}">{esc(score)}</a>' if href else esc(score)
+    return f'<li><time datetime="{iso}">{label}</time> — {shown} <small>({esc(status)})</small></li>'
 
 
 def ul(ms, with_date=False):
@@ -191,6 +208,26 @@ def split(evs, now):
     return tod, res, nxt
 
 
+_CLUBS_CACHE = {}
+
+
+def club_links(league):
+    """Liens vers les pages clubs de la compétition (lues dans const CLUBS de index.html) ; vide si rien à lier."""
+    if not _CLUBS_CACHE:
+        try:
+            src = open("index.html", encoding="utf-8").read()
+            blk = src.split("const CLUBS = [", 1)[1].split("];", 1)[0]
+            for slug, nm, lg in re.findall(r'\["([a-z0-9-]+)",\s*"([^"]+)",\s*"[^"]*",\s*"[^"]*",\s*"([^"]+)"', blk):
+                _CLUBS_CACHE.setdefault(lg, []).append((slug, nm))
+        except Exception:
+            _CLUBS_CACHE["_"] = []
+    items = [(sl, nm) for sl, nm in _CLUBS_CACHE.get(league, []) if os.path.exists(os.path.join("clubs", sl + ".html"))]
+    if not items:
+        return ""
+    return (f'<h3>Clubs de {esc(league)}</h3><p>' + " · ".join(f'<a href="/clubs/{sl}.html">{esc(nm)}</a>' for sl, nm in items)
+            + ' · <a href="/clubs/">Tous les clubs</a></p>')
+
+
 def comp_section(name, evs, std, now, old_std=""):
     tod, res, nxt = split(evs, now)
     p = [f'<section id="apercu-matchs" aria-label="Aperçu {esc(name)}">',
@@ -202,6 +239,7 @@ def comp_section(name, evs, std, now, old_std=""):
     if nxt:
         p += [f"<h3>Prochains matchs {esc(name)}</h3>", ul(nxt, True)]
     p.append(std_html(name, std) or old_std)
+    p.append(club_links(name))
     p.append("</section>")
     return "".join(p), tod + nxt
 

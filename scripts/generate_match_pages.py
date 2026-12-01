@@ -48,6 +48,7 @@ def ar_name(name, lang):
 SITE = "https://www.footlivepro.com"
 KEEP_DAYS = 10
 LANG_WINDOW = (-1, 2)     # versions traduites : de hier à J+2 (jours de Paris)
+BIG_LANG_WINDOW = (-3, 3)  # grandes compétitions (COMP_PAGES) : fenêtre plus large, ce sont les requêtes les plus recherchées
 DIR = "matchs"
 REG = os.path.join(DIR, "_registre.json")
 INDEXNOW_KEY = "b7e3f1a94c2d4e08a6d95f3c1e7b2a40"   # le fichier <clé>.txt doit exister à la racine
@@ -66,6 +67,32 @@ COMP_PAGES = [
 ]
 
 esc = lambda s: html.escape(str(s), quote=True)
+
+FORM_REG = {}   # registre des matchs, rempli dans main() : sert au bloc « derniers résultats » de chaque page
+FORM_H = {"fr": "Derniers résultats de {t}", "en": "{t}: recent results", "es": "Últimos resultados de {t}",
+          "it": "Ultimi risultati: {t}", "nl": "Laatste uitslagen van {t}", "de": "Letzte Ergebnisse von {t}",
+          "ar": "آخر نتائج {t}"}
+
+
+def form_block(m, lang, today):
+    """Derniers résultats (déjà joués) des deux équipes, tirés du registre : contenu propre à chaque match."""
+    out = []
+    for side in ("home", "away"):
+        team = m[side]
+        rows = [x for x in FORM_REG.values()
+                if x.get("state") == "post" and x["id"] != m["id"] and x["start"] < m["start"]
+                and team in (x["home"], x["away"]) and x.get("h") is not None and x.get("a") is not None]
+        rows = sorted(rows, key=lambda x: x["start"], reverse=True)[:5]
+        if not rows:
+            continue
+        lis = ""
+        for x in rows:
+            d = datetime.fromisoformat(x["start"].replace("Z", "+00:00")).astimezone(PARIS)
+            lis += (f'<li><span><time datetime="{esc(x["start"])}">{d.strftime("%d/%m")}</time> '
+                    f'<a href="{match_href(x, lang, today)}">{esc(ar_name(x["home"], lang))} {x["h"]}–{x["a"]} {esc(ar_name(x["away"], lang))}</a></span>'
+                    f'<small>{esc(x.get("lg") or "")}</small></li>')
+        out.append(f'<h2>{esc(FORM_H.get(lang, FORM_H["fr"]).format(t=ar_name(team, lang)))}</h2><ul class="m">{lis}</ul>')
+    return "".join(out)
 
 
 def slugify(s):
@@ -145,7 +172,9 @@ def paris_day(m):
 def in_window(m, today):
     """Les versions traduites d'un match n'existent que près d'aujourd'hui (poids du dépôt)."""
     d = (paris_day(m) - datetime.fromisoformat(today).date()).days
-    return LANG_WINDOW[0] <= d <= LANG_WINDOW[1]
+    if LANG_WINDOW[0] <= d <= LANG_WINDOW[1]:
+        return True
+    return bool(comp_page(m.get("lg"))) and BIG_LANG_WINDOW[0] <= d <= BIG_LANG_WINDOW[1]
 
 
 def status_label(m, t):
@@ -523,6 +552,7 @@ def build_match(m, siblings, lang, today):
 <p>{esc(t['time_note'])}</p>
 <h2>{esc(t['h2_where'].format(**kwb))}</h2>
 <p>{t['p_where'].format(tv=pre + '/programme-tv.html', radio=pre + '/radio.html')}</p>
+{form_block(m, lang, today)}
 <h2>{esc(t['h2_links'])}</h2>
 <div class="chips">{''.join(chips)}</div>
 {('<h2>' + esc(t['h2_others'].format(lg=lg)) + '</h2><ul class="m">' + sib + '</ul>') if sib else ''}
@@ -778,6 +808,7 @@ def main():
             except FileNotFoundError: pass
         del reg[k]
 
+    FORM_REG.clear(); FORM_REG.update(reg)
     by_lg = {}
     for m in reg.values():
         by_lg.setdefault(m.get("lg"), []).append(m)
