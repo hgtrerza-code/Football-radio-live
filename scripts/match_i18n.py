@@ -497,3 +497,100 @@ T["ar"] = dict(
 for _l in LANG_ORDER:
     T[_l]["lg"] = _LG.get(_l, {})
     T[_l]["code"] = _l
+
+# Pays (nom anglais du stade, tel que fourni par ESPN) -> fr, es, it, nl, de, ar. Sert aux blocs « Football · pays » (compétition sans nom connu).
+_C = """Egypt|Égypte|Egipto|Egitto|Egypte|Ägypten|مصر
+Saudi Arabia|Arabie saoudite|Arabia Saudita|Arabia Saudita|Saoedi-Arabië|Saudi-Arabien|السعودية
+United Arab Emirates|Émirats arabes unis|Emiratos Árabes Unidos|Emirati Arabi Uniti|Verenigde Arabische Emiraten|Vereinigte Arabische Emirate|الإمارات
+UAE|Émirats arabes unis|Emiratos Árabes Unidos|Emirati Arabi Uniti|Verenigde Arabische Emiraten|Vereinigte Arabische Emirate|الإمارات
+Qatar|Qatar|Catar|Qatar|Qatar|Katar|قطر
+Morocco|Maroc|Marruecos|Marocco|Marokko|Marokko|المغرب
+Algeria|Algérie|Argelia|Algeria|Algerije|Algerien|الجزائر
+Tunisia|Tunisie|Túnez|Tunisia|Tunesië|Tunesien|تونس
+Libya|Libye|Libia|Libia|Libië|Libyen|ليبيا
+Jordan|Jordanie|Jordania|Giordania|Jordanië|Jordanien|الأردن
+Iraq|Irak|Irak|Iraq|Irak|Irak|العراق
+Iran|Iran|Irán|Iran|Iran|Iran|إيران
+Kuwait|Koweït|Kuwait|Kuwait|Koeweit|Kuwait|الكويت
+Oman|Oman|Omán|Oman|Oman|Oman|عُمان
+Bahrain|Bahreïn|Baréin|Bahrein|Bahrein|Bahrain|البحرين
+Lebanon|Liban|Líbano|Libano|Libanon|Libanon|لبنان
+Syria|Syrie|Siria|Siria|Syrië|Syrien|سوريا
+Turkey|Turquie|Turquía|Turchia|Turkije|Türkei|تركيا
+Türkiye|Turquie|Turquía|Turchia|Turkije|Türkei|تركيا
+South Africa|Afrique du Sud|Sudáfrica|Sudafrica|Zuid-Afrika|Südafrika|جنوب أفريقيا
+Nigeria|Nigeria|Nigeria|Nigeria|Nigeria|Nigeria|نيجيريا
+Ghana|Ghana|Ghana|Ghana|Ghana|Ghana|غانا
+Senegal|Sénégal|Senegal|Senegal|Senegal|Senegal|السنغال
+Ivory Coast|Côte d’Ivoire|Costa de Marfil|Costa d’Avorio|Ivoorkust|Elfenbeinküste|ساحل العاج
+Cameroon|Cameroun|Camerún|Camerun|Kameroen|Kamerun|الكاميرون
+Kenya|Kenya|Kenia|Kenya|Kenia|Kenia|كينيا
+Brazil|Brésil|Brasil|Brasile|Brazilië|Brasilien|البرازيل
+Argentina|Argentine|Argentina|Argentina|Argentinië|Argentinien|الأرجنتين
+Chile|Chili|Chile|Cile|Chili|Chile|تشيلي
+Colombia|Colombie|Colombia|Colombia|Colombia|Kolumbien|كولومبيا
+Uruguay|Uruguay|Uruguay|Uruguay|Uruguay|Uruguay|الأوروغواي
+Paraguay|Paraguay|Paraguay|Paraguay|Paraguay|Paraguay|باراغواي
+Peru|Pérou|Perú|Perù|Peru|Peru|بيرو
+Ecuador|Équateur|Ecuador|Ecuador|Ecuador|Ecuador|الإكوادور
+Venezuela|Venezuela|Venezuela|Venezuela|Venezuela|Venezuela|فنزويلا
+Mexico|Mexique|México|Messico|Mexico|Mexiko|المكسيك
+USA|États-Unis|Estados Unidos|Stati Uniti|Verenigde Staten|USA|الولايات المتحدة
+United States|États-Unis|Estados Unidos|Stati Uniti|Verenigde Staten|USA|الولايات المتحدة
+Canada|Canada|Canadá|Canada|Canada|Kanada|كندا
+Costa Rica|Costa Rica|Costa Rica|Costa Rica|Costa Rica|Costa Rica|كوستاريكا
+Japan|Japon|Japón|Giappone|Japan|Japan|اليابان
+South Korea|Corée du Sud|Corea del Sur|Corea del Sud|Zuid-Korea|Südkorea|كوريا الجنوبية
+China|Chine|China|Cina|China|China|الصين
+Australia|Australie|Australia|Australia|Australië|Australien|أستراليا
+India|Inde|India|India|India|Indien|الهند
+Thailand|Thaïlande|Tailandia|Thailandia|Thailand|Thailand|تايلاند
+Indonesia|Indonésie|Indonesia|Indonesia|Indonesië|Indonesien|إندونيسيا
+Uzbekistan|Ouzbékistan|Uzbekistán|Uzbekistan|Oezbekistan|Usbekistan|أوزبكستان
+England|Angleterre|Inglaterra|Inghilterra|Engeland|England|إنجلترا
+Scotland|Écosse|Escocia|Scozia|Schotland|Schottland|اسكتلندا
+Wales|Pays de Galles|Gales|Galles|Wales|Wales|ويلز
+Spain|Espagne|España|Spagna|Spanje|Spanien|إسبانيا
+Italy|Italie|Italia|Italia|Italië|Italien|إيطاليا
+Germany|Allemagne|Alemania|Germania|Duitsland|Deutschland|ألمانيا
+France|France|Francia|Francia|Frankrijk|Frankreich|فرنسا
+Portugal|Portugal|Portugal|Portogallo|Portugal|Portugal|البرتغال
+Netherlands|Pays-Bas|Países Bajos|Paesi Bassi|Nederland|Niederlande|هولندا
+Belgium|Belgique|Bélgica|Belgio|België|Belgien|بلجيكا
+Switzerland|Suisse|Suiza|Svizzera|Zwitserland|Schweiz|سويسرا
+Austria|Autriche|Austria|Austria|Oostenrijk|Österreich|النمسا
+Greece|Grèce|Grecia|Grecia|Griekenland|Griechenland|اليونان
+Poland|Pologne|Polonia|Polonia|Polen|Polen|بولندا
+Czech Republic|Tchéquie|Chequia|Cechia|Tsjechië|Tschechien|التشيك
+Czechia|Tchéquie|Chequia|Cechia|Tsjechië|Tschechien|التشيك
+Denmark|Danemark|Dinamarca|Danimarca|Denemarken|Dänemark|الدنمارك
+Sweden|Suède|Suecia|Svezia|Zweden|Schweden|السويد
+Norway|Norvège|Noruega|Norvegia|Noorwegen|Norwegen|النرويج
+Finland|Finlande|Finlandia|Finlandia|Finland|Finnland|فنلندا
+Russia|Russie|Rusia|Russia|Rusland|Russland|روسيا
+Ukraine|Ukraine|Ucrania|Ucraina|Oekraïne|Ukraine|أوكرانيا
+Romania|Roumanie|Rumanía|Romania|Roemenië|Rumänien|رومانيا
+Bulgaria|Bulgarie|Bulgaria|Bulgaria|Bulgarije|Bulgarien|بلغاريا
+Serbia|Serbie|Serbia|Serbia|Servië|Serbien|صربيا
+Croatia|Croatie|Croacia|Croazia|Kroatië|Kroatien|كرواتيا
+Hungary|Hongrie|Hungría|Ungheria|Hongarije|Ungarn|المجر
+Cyprus|Chypre|Chipre|Cipro|Cyprus|Zypern|قبرص
+Ireland|Irlande|Irlanda|Irlanda|Ierland|Irland|أيرلندا
+Northern Ireland|Irlande du Nord|Irlanda del Norte|Irlanda del Nord|Noord-Ierland|Nordirland|أيرلندا الشمالية"""
+_CIDX = {"fr": 1, "es": 2, "it": 3, "nl": 4, "de": 5, "ar": 6}
+COUNTRY = {}
+for _row in _C.split("\n"):
+    _p = _row.split("|")
+    COUNTRY[_p[0]] = _p
+_FB = {"fr": "Football", "en": "Football", "es": "Fútbol", "it": "Calcio", "nl": "Voetbal", "de": "Fußball", "ar": "كرة القدم"}
+
+
+def country_lg(lg, lang):
+    """« Football · Egypt » -> « Football · Égypte » (« Fútbol · Egipto », « كرة القدم · مصر »…). Pays inconnu : nom d'origine."""
+    if not lg.startswith("Football · "):
+        return lg
+    c = lg[len("Football · "):]
+    row = COUNTRY.get(c)
+    name = c if (lang == "en" or not row) else row[_CIDX[lang]]
+    return f"{_FB.get(lang, 'Football')} · {name}"
+

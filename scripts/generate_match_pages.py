@@ -24,7 +24,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from match_i18n import T, LANG_ORDER, LANG_NAMES, LOCALES, prefix  # noqa: E402
+from match_i18n import T, LANG_ORDER, LANG_NAMES, LOCALES, prefix, country_lg  # noqa: E402
 
 _AR_T = None
 
@@ -137,7 +137,7 @@ OTHER_LG = "Football — autres compétitions"
 def others_order(m):
     """Autres matchs du jour : compétitions connues d'abord (par importance puis nom), « autres compétitions » en dernier ; en direct, à venir, terminés ; puis heure."""
     lg = m.get("lg") or OTHER_LG
-    return (lg == OTHER_LG, lg_rank(lg), lg, {"in": 0, "pre": 1, "off": 2, "post": 3}.get(m.get("state"), 1), m["start"])
+    return (lg == OTHER_LG, lg.startswith("Football · "), lg_rank(lg), lg, str(m.get("lid") or ""), {"in": 0, "pre": 1, "off": 2, "post": 3}.get(m.get("state"), 1), m["start"])
 
 
 def comp_page(lg):
@@ -148,6 +148,8 @@ def comp_page(lg):
 
 
 def lg_name(lg, t):
+    if lg and lg.startswith("Football · "):          # compétition sans nom connu : « Football · pays », pays traduit
+        return country_lg(lg, next((l for l in LANG_ORDER if T[l] is t), "fr"))
     return t["lg"].get(lg, lg)
 
 
@@ -774,10 +776,10 @@ def hub_row(m, lang, today, t):
 def lg_sections(ms, lang, today, t):
     """Blocs « compétition » : titre (avec logo si connu) + cartes de match, dans l'ordre reçu."""
     by = {}
-    for m in ms:
-        by.setdefault(m.get("lg") or "Football", []).append(m)
+    for m in ms:   # une compétition = un bloc (nom + identifiant ESPN) : deux championnats inconnus ne se mélangent pas
+        by.setdefault((m.get("lg") or "Football", str(m.get("lid") or "") if m.get("lg") == OTHER_LG else ""), []).append(m)
     out = ""
-    for lgfr, g in by.items():
+    for (lgfr, _lid), g in by.items():
         li = "".join(hub_row(m, lang, today, t) for m in g)
         lgl = logo_url(next((x.get("ll") for x in g if x.get("ll")), ""), 52) if lgfr != OTHER_LG else ""
         if lgl:

@@ -192,10 +192,19 @@ async function main() {
   const extra = kept0.length - kept;
   const matches = [...groups.values()].flat().map(({ raw, lid, known, ...m }) => m);
   // Tous les autres matchs du jour (hors aperçu : limite par compétition/total, compétitions sans nom connu). NCAA, etc. restent exclus (BLOCK).
+  // Chaque championnat garde son identifiant ESPN (lid) : deux compétitions inconnues ne sont jamais mélangées. Sans nom officiel,
+  // on prend le nom brut ESPN s'il est utile, sinon « Football · pays » (pays du stade), et en dernier recours le groupe « autres compétitions ».
   const keptIds = new Set(matches.map(m => m.id));
-  const others = kept0.filter(m => !keptIds.has(m.id))
-    .sort((a, b) => (a.lg === OTHER) - (b.lg === OTHER) || rank(a.lg) - rank(b.lg) || a.lg.localeCompare(b.lg) || a.start.localeCompare(b.start))
-    .slice(0, MAX_OTHERS).map(({ raw, lid, known, ...m }) => m);
+  const USELESS = /^(?:football|soccer|regular season|league|cup|group|stage|round|matchday)?\s*$/i;
+  const nameFor = m => {
+    if (m.lg && m.lg !== OTHER) return m.lg;
+    if (m.raw && !GENERIC.test(m.raw) && !USELESS.test(m.raw)) return frName(m.raw);
+    const country = (m.place || "").split(",").pop().trim();
+    return country ? "Football · " + country : OTHER;
+  };
+  const others = kept0.filter(m => !keptIds.has(m.id)).map(m => ({ ...m, lg: nameFor(m) }))
+    .sort((a, b) => (a.lg === OTHER) - (b.lg === OTHER) || a.lg.startsWith("Football · ") - b.lg.startsWith("Football · ") || rank(a.lg) - rank(b.lg) || a.lg.localeCompare(b.lg) || String(a.lid).localeCompare(String(b.lid)) || a.start.localeCompare(b.start))
+    .slice(0, MAX_OTHERS).map(({ raw, known, ...m }) => m);
   console.log("Autres matchs du jour (page /matchs-du-jour.html) : " + others.length + ".");
 
   // Rien de changé depuis la dernière exécution : on ne touche à rien (pas de commit inutile).
