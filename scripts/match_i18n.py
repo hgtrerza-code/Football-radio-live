@@ -97,6 +97,8 @@ T["fr"] = dict(
     h_h1="Matchs de foot aujourd'hui : {date}",
     h_intro="Heure (Paris), score et statut de chaque match. Touchez un match pour sa page : heure dans votre pays, suivi en direct, radios et programme TV.",
     h_empty="Aucun match des principales compétitions n’est programmé aujourd’hui.",
+    h_oth_h2="Autres matchs du jour", h_oth_p="Autres compétitions et championnats du monde entier.",
+    f_all="Tous", f_live="En direct", f_post="Terminés", f_pre="À venir", f_fav="★ Favoris", f_none="Aucun match dans cette sélection.", d_yes="Hier", d_today="Aujourd’hui", d_tom="Demain", fav_h="★ Mes équipes", fav_t="Suivre cette équipe", f_aria="Filtrer les matchs", d_aria="Choisir le jour",
     h_up_h2="Prochains matchs", h_up_p="Heure, compétition et page dédiée de chaque match des prochains jours (heure de Paris).",
     seo_h_h2="Matchs de foot du jour : programme, heures et scores en direct",
     seo_h=[
@@ -159,6 +161,8 @@ T["en"] = dict(
     h_h1="Football matches today: {date}",
     h_intro="Kick-off time (Paris), score and status of every match. Tap a match for its page: time in your country, live updates, radio and TV guide.",
     h_empty="No match from the main competitions is scheduled today.",
+    h_oth_h2="More matches today", h_oth_p="Other competitions and leagues from around the world.",
+    f_all="All", f_live="Live", f_post="Finished", f_pre="Upcoming", f_fav="★ Favorites", f_none="No match in this selection.", d_yes="Yesterday", d_today="Today", d_tom="Tomorrow", fav_h="★ My teams", fav_t="Follow this team", f_aria="Filter matches", d_aria="Choose the day",
     h_up_h2="Upcoming matches", h_up_p="Kick-off time, competition and dedicated page for every match in the coming days (Paris time).",
     seo_h_h2="Today's football matches: schedule, times and live scores",
     seo_h=[
@@ -221,6 +225,8 @@ T["es"] = dict(
     h_h1="Partidos de fútbol hoy: {date}",
     h_intro="Hora (París), marcador y estado de cada partido. Toca un partido para ver su página: hora en tu país, seguimiento en directo, radios y programación TV.",
     h_empty="Hoy no hay ningún partido de las principales competiciones.",
+    h_oth_h2="Más partidos de hoy", h_oth_p="Otras competiciones y ligas de todo el mundo.",
+    f_all="Todos", f_live="En directo", f_post="Finalizados", f_pre="Próximos", f_fav="★ Favoritos", f_none="Ningún partido en esta selección.", d_yes="Ayer", d_today="Hoy", d_tom="Mañana", fav_h="★ Mis equipos", fav_t="Seguir a este equipo", f_aria="Filtrar partidos", d_aria="Elegir el día",
     h_up_h2="Próximos partidos", h_up_p="Hora, competición y página propia de cada partido de los próximos días (hora de París).",
     seo_h_h2="Partidos de fútbol de hoy: programa, horarios y resultados en directo",
     seo_h=[
@@ -283,6 +289,8 @@ T["it"] = dict(
     h_h1="Partite di calcio oggi: {date}",
     h_intro="Orario (Parigi), risultato e stato di ogni partita. Tocca una partita per la sua pagina: orario nel tuo paese, diretta, radio e programma TV.",
     h_empty="Oggi non è in programma nessuna partita delle principali competizioni.",
+    h_oth_h2="Altre partite di oggi", h_oth_p="Altre competizioni e campionati da tutto il mondo.",
+    f_all="Tutte", f_live="In diretta", f_post="Finite", f_pre="In programma", f_fav="★ Preferite", f_none="Nessuna partita in questa selezione.", d_yes="Ieri", d_today="Oggi", d_tom="Domani", fav_h="★ Le mie squadre", fav_t="Segui questa squadra", f_aria="Filtra le partite", d_aria="Scegli il giorno",
     h_up_h2="Prossime partite", h_up_p="Orario, competizione e pagina dedicata di ogni partita dei prossimi giorni (ora di Parigi).",
     seo_h_h2="Partite di calcio di oggi: programma, orari e risultati in diretta",
     seo_h=[
@@ -345,6 +353,8 @@ T["nl"] = dict(
     h_h1="Voetbalwedstrijden vandaag: {date}",
     h_intro="Tijd (Parijs), score en status van elke wedstrijd. Tik op een wedstrijd voor de eigen pagina: tijd in jouw land, live volgen, radio en tv-gids.",
     h_empty="Vandaag staat er geen wedstrijd van de grote competities op het programma.",
+    h_oth_h2="Meer wedstrijden vandaag", h_oth_p="Andere competities en toernooien uit de hele wereld.",
+    f_all="Alle", f_live="Live", f_post="Afgelopen", f_pre="Gepland", f_fav="★ Favorieten", f_none="Geen wedstrijden in deze selectie.", d_yes="Gisteren", d_today="Vandaag", d_tom="Morgen", fav_h="★ Mijn teams", fav_t="Dit team volgen", f_aria="Wedstrijden filteren", d_aria="Kies de dag",
     h_up_h2="Komende wedstrijden", h_up_p="Tijd, competitie en eigen pagina van elke wedstrijd van de komende dagen (Parijse tijd).",
     seo_h_h2="Voetbalwedstrijden van vandaag: programma, tijden en live scores",
     seo_h=[
@@ -407,6 +417,8 @@ T["de"] = dict(
     h_h1="Fußballspiele heute: {date}",
     h_intro="Uhrzeit (Paris), Ergebnis und Status jedes Spiels. Tippe auf ein Spiel für seine Seite: Uhrzeit in deinem Land, Liveticker, Radio und TV-Programm.",
     h_empty="Heute ist kein Spiel der wichtigsten Wettbewerbe angesetzt.",
+    h_oth_h2="Weitere Spiele heute", h_oth_p="Weitere Wettbewerbe und Ligen aus der ganzen Welt.",
+    f_all="Alle", f_live="Live", f_post="Beendet", f_pre="Geplant", f_fav="★ Favoriten", f_none="Keine Spiele in dieser Auswahl.", d_yes="Gestern", d_today="Heute", d_tom="Morgen", fav_h="★ Meine Teams", fav_t="Diesem Team folgen", f_aria="Spiele filtern", d_aria="Tag wählen",
     h_up_h2="Nächste Spiele", h_up_p="Uhrzeit, Wettbewerb und eigene Seite jedes Spiels der kommenden Tage (Pariser Zeit).",
     seo_h_h2="Fußballspiele heute: Spielplan, Uhrzeiten und Live-Ergebnisse",
     seo_h=[
@@ -469,6 +481,8 @@ T["ar"] = dict(
     h_h1="مباريات كرة القدم اليوم: {date}",
     h_intro="موعد (بتوقيت باريس) ونتيجة وحالة كل مباراة. المس مباراة لفتح صفحتها: الموعد في بلدك والمتابعة المباشرة والراديو وبرنامج التلفزيون.",
     h_empty="لا توجد اليوم أي مباراة من المسابقات الكبرى.",
+    h_oth_h2="مباريات أخرى اليوم", h_oth_p="مسابقات ودوريات أخرى من حول العالم.",
+    f_all="الكل", f_live="مباشر", f_post="انتهت", f_pre="قادمة", f_fav="★ المفضلة", f_none="لا توجد مباريات في هذا الاختيار.", d_yes="أمس", d_today="اليوم", d_tom="غدًا", fav_h="★ فرقي", fav_t="تابع هذا الفريق", f_aria="تصفية المباريات", d_aria="اختر اليوم",
     h_up_h2="المباريات القادمة", h_up_p="الموعد والمسابقة والصفحة الخاصة بكل مباراة في الأيام المقبلة (بتوقيت باريس).",
     seo_h_h2="مباريات كرة القدم اليوم: البرنامج والمواعيد والنتائج المباشرة",
     seo_h=[

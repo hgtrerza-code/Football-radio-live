@@ -131,6 +131,15 @@ def match_order(m):
     return (lg_rank(m.get("lg") or ""), {"in": 0, "pre": 1, "off": 2, "post": 3}.get(m.get("state"), 1), m["start"])
 
 
+OTHER_LG = "Football — autres compétitions"
+
+
+def others_order(m):
+    """Autres matchs du jour : compétitions connues d'abord (par importance puis nom), « autres compétitions » en dernier ; en direct, à venir, terminés ; puis heure."""
+    lg = m.get("lg") or OTHER_LG
+    return (lg == OTHER_LG, lg_rank(lg), lg, {"in": 0, "pre": 1, "off": 2, "post": 3}.get(m.get("state"), 1), m["start"])
+
+
 def comp_page(lg):
     for rx, p in COMP_PAGES:
         if re.search(rx, lg or "", re.I):
@@ -172,6 +181,8 @@ def paris_day(m):
 def in_window(m, today):
     """Les versions traduites d'un match n'existent que près d'aujourd'hui (poids du dépôt)."""
     d = (paris_day(m) - datetime.fromisoformat(today).date()).days
+    if m.get("mn") and not comp_page(m.get("lg")):   # « autres matchs du jour » de petites compétitions : page française seulement
+        return False
     if LANG_WINDOW[0] <= d <= LANG_WINDOW[1]:
         return True
     return bool(comp_page(m.get("lg"))) and BIG_LANG_WINDOW[0] <= d <= BIG_LANG_WINDOW[1]
@@ -179,6 +190,17 @@ def in_window(m, today):
 
 def status_label(m, t):
     return t.get({"pre": "s_pre", "in": "s_in", "post": "s_post", "off": "s_off"}.get(m["state"], "s_pre"))
+
+
+def sib_small(s, t):
+    """Texte à droite d'une ligne « Autres matchs » : statut, avec le score si le match a commencé."""
+    sc = f'<bdi dir="ltr">{s["h"]}–{s["a"]}</bdi>' if s.get("state") in ("in", "post") and s.get("h") is not None and s.get("a") is not None else ""
+    lab = status_label(s, t)
+    if s.get("state") == "in":
+        return f'{lab} · {sc}' if sc else lab
+    if s.get("state") == "post":
+        return f'{sc} · {lab}' if sc else lab
+    return lab
 
 
 def score_txt(m):
@@ -205,7 +227,7 @@ p{margin:.4rem 0;color:var(--mu)}.crumbs{font-size:.8rem;color:var(--mu);margin-
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;font-size:.92rem}
 th,td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-size:.75rem;text-transform:uppercase}
 .m{list-style:none;padding:0;margin:0}.m li{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:6px 0}
-.m time{color:var(--ac);font-weight:700;margin-inline-end:8px}.m small{color:var(--mu)}
+.m time{color:var(--ac);font-weight:700;margin-inline-end:8px}.m small{color:var(--mu);text-align:end}.m li.lv small{color:var(--rd);font-weight:700}
 .mm{list-style:none;padding:0;margin:0}.mm li{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:6px 0}.mm li.lv{border-color:var(--ac);box-shadow:inset 3px 0 0 var(--ac)}
 .mm a.mc{display:grid;grid-template-columns:56px minmax(0,1fr) auto;column-gap:12px;row-gap:6px;align-items:center;padding:10px 12px;color:var(--tx);text-decoration:none}.mm a.mc:hover{text-decoration:none;background:rgba(255,255,255,.03);border-radius:12px}
 .mm .mt{grid-column:1;grid-row:1/3;text-align:center;line-height:1.25}.mm .mt time{display:block;color:var(--ac);font-weight:800;font-size:.95rem}.mm .mt small{display:block;color:var(--mu);font-size:.7rem}
@@ -225,6 +247,18 @@ th,td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--bd)}th{col
 .hero .lg img{height:16px;width:auto;max-width:22px;vertical-align:-4px;margin-inline-end:6px;object-fit:contain}.hero .t img{display:block;width:44px;height:44px;object-fit:contain;margin:0 auto 6px}
 .lvd{display:inline-flex;align-items:center;gap:5px;color:#ef4444;font-size:.5em;font-weight:800;letter-spacing:.4px;vertical-align:.25em;margin-inline-end:.7em}.lvd[hidden]{display:none}
 .lvd::before{content:"";width:10px;height:10px;border-radius:50%;background:#ef4444;animation:lvb 1s infinite}@keyframes lvb{50%{opacity:.15}}@media(prefers-reduced-motion:reduce){.lvd::before{animation:none}}
+.sep{margin:2rem 0 .2rem;padding-top:.9rem;border-top:1px solid var(--bd);font-size:.85rem;color:var(--mu)}.sep b{color:var(--tx);font-size:1rem}
+.dtabs{display:flex;gap:8px;overflow-x:auto;margin:12px 0 4px;padding-bottom:4px;scrollbar-width:none}.dtabs::-webkit-scrollbar,.fbar::-webkit-scrollbar{display:none}
+.dtabs button{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:78px;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:7px 12px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.dtabs button small{color:var(--mu);font-weight:500;font-size:.68rem}.dtabs button[aria-selected=true]{border-color:var(--ac);box-shadow:inset 0 -3px 0 var(--ac)}
+.fbar{display:flex;gap:8px;overflow-x:auto;margin:8px 0 6px;scrollbar-width:none}.fbar button{flex:none;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;font-size:.82rem;cursor:pointer}
+.fbar button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#04130a}
+.dtabs[hidden],.fbar[hidden],#fvs[hidden],.none[hidden],.sep[hidden],.day[hidden],h2[hidden],.mm li[hidden]{display:none!important}
+.hubjs .dh{display:none}.none{color:var(--mu);text-align:center;padding:1.5rem 0}
+.fvb{flex:none;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;color:var(--mu);font-size:1.05rem;line-height:1;cursor:pointer;border-radius:50%;margin-inline-start:auto;-webkit-tap-highlight-color:transparent;user-select:none}.fvb.on{color:#fbbf24}
+@keyframes glf{0%,55%{background:rgba(34,197,94,.4)}100%{background:transparent}}.gl{animation:glf 1.5s ease-out;border-radius:6px}
+@media(prefers-reduced-motion:reduce){.gl{animation:none}}
+h2.lgh{min-height:26px}
 h2.lgh{display:flex;align-items:center;gap:8px}h2.lgh img{flex:none;display:block;height:22px;width:auto;max-width:30px;object-fit:contain}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips a{border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;font-size:.82rem;padding:7px 12px;border-radius:999px}
 .cb-seo{margin:2rem 0 1rem;padding:1rem 4px 0;color:var(--mu);font-size:.85rem;line-height:1.7;border-top:1px solid var(--bd)}
@@ -523,8 +557,9 @@ def build_match(m, siblings, lang, today):
     chips += [f'<a href="{pre}/programme-tv.html">{esc(t["c_tv"])}</a>', f'<a href="{pre}/radio.html">{esc(t["c_radio"])}</a>',
               f'<a href="{pre}/classements.html">{esc(t["c_table"])}</a>', f'<a href="{pre}/matchs-du-jour.html">{esc(t["c_all"])}</a>']
     sib = "".join(
-        f'<li><span><time datetime="{esc(s["start"])}">{hhmm(datetime.fromisoformat(s["start"].replace("Z", "+00:00")).astimezone(PARIS))}</time>'
-        f'<a href="{match_href(s, lang, today)}">{esc(ar_name(s["home"], lang))} – {esc(ar_name(s["away"], lang))}</a></span><small>{status_label(s, t)}</small></li>'
+        f'<li data-id="{esc(s["id"])}" data-iso="{esc(s["start"])}" data-st="{esc(s["state"])}"{" class=\"lv\"" if s["state"] == "in" else ""}>'
+        f'<span><time datetime="{esc(s["start"])}">{hhmm(datetime.fromisoformat(s["start"].replace("Z", "+00:00")).astimezone(PARIS))}</time>'
+        f'<a href="{match_href(s, lang, today)}">{esc(ar_name(s["home"], lang))} – {esc(ar_name(s["away"], lang))}</a></span><small>{sib_small(s, t)}</small></li>'
         for s in siblings[:8])
     venue = ("<p>" + esc(t["venue"].format(v=m["venue"] + (f", {m['place']}" if m.get("place") else ""))) + "</p>") if m.get("venue") else ""
     stc = "st live" if m["state"] == "in" else "st"
@@ -534,7 +569,8 @@ def build_match(m, siblings, lang, today):
     faq_b = [(t["q1"].format(**kwb), t["a1"].format(zones=zones, **kwb)), (t["q2"].format(**kwb), t["a2"]),
              (t["q3"].format(**kwb), t["a3"].format(**kwb) + stadium)]
     seo = seo_block(t["seo_m_h2"], t["seo_m"], t["seo_m_h2"], **kwb)
-    st_js = json.dumps({"live": t["s_in"], "post": t["s_post"]}, ensure_ascii=False)
+    match_js = (MATCH_JS.replace("__ID__", str(m["id"])).replace("__ISO__", m["start"]).replace("__W__", WORKER)
+                .replace("__ST__", json.dumps({"live": t["s_in"], "post": t["s_post"], "pre": t["s_pre"], "off": t["s_off"]}, ensure_ascii=False)))
 
     body = f"""<main class="c">
 <p class="crumbs"><a href="{pre}/">{esc(t['home'])}</a> {crumb_sep} <a href="{pre}/matchs-du-jour.html">{esc(t['mj'])}</a> {crumb_sep} {esc(iso(home))} – {esc(iso(away))}</p>
@@ -560,23 +596,35 @@ def build_match(m, siblings, lang, today):
 {''.join(f'<h3>{esc(q)}</h3><p>{esc(a)}</p>' for q, a in faq_b)}
 {seo}
 </main>
-<script>
-(function(){{var ID="{esc(m['id'])}",T=new Date("{esc(m['start'])}"),ST={st_js};
-if(Math.abs(Date.now()-T.getTime())>6*36e5)return;
-function d(n){{var x=new Date(Date.now()+n*864e5);return x.toISOString().slice(0,10).replace(/-/g,"")}}
-function tick(){{fetch("{WORKER}all/scoreboard?dates="+d(0)+"&limit=1000").then(function(r){{return r.json()}}).then(function(j){{
-var ev=(j.events||[]).filter(function(e){{return String(e.id)===ID}})[0];if(!ev)return;
-var c=(ev.competitions&&ev.competitions[0]||{{}}).competitors||[],h=c.filter(function(x){{return x.homeAway==="home"}})[0],a=c.filter(function(x){{return x.homeAway==="away"}})[0];
-var s=(ev.status&&ev.status.type)||{{}},st=document.getElementById("st"),sc=document.getElementById("sc");
-if(s.state==="pre"){{return}}
-if(h&&a&&sc)sc.textContent=h.score+"–"+a.score;
-if(st){{st.textContent=s.state==="in"?ST.live+" · "+((ev.status&&ev.status.displayClock)||""):ST.post;st.className=s.state==="in"?"st live":"st"}}
-}}).catch(function(){{}})}}
-tick();setInterval(tick,60000)}})();
-</script>
-"""
+{match_js}"""
     page = head(lang, title, desc, url, ld_script([event, crumbs, faq_ld]), lang_urls, alt_urls) + body + footer_html(lang, alt_urls)
     return name, page, url
+
+
+MATCH_JS = r"""<script>
+(function(){var ID="__ID__",ISO="__ISO__",ST=__ST__,WK="__W__",sib=[].slice.call(document.querySelectorAll('ul.m li[data-id]')),
+sc=document.getElementById("sc"),st=document.getElementById("st");
+function near(iso,h){return Math.abs(Date.now()-new Date(iso).getTime())<=h*36e5}
+if(!window.fetch||!near(ISO,30))return;
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function d(n){var x=new Date(Date.now()+n*864e5);return x.toISOString().slice(0,10).replace(/-/g,"")}
+function get(n){return fetch(WK+"all/scoreboard?dates="+d(n)+"&limit=1000").then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
+function info(ev){var c=(ev.competitions&&ev.competitions[0]||{}).competitors||[],h=c.filter(function(x){return x.homeAway==="home"})[0]||c[0],a=c.filter(function(x){return x.homeAway==="away"})[0]||c[1],
+s=(ev.status&&ev.status.type)||{},off=/postponed|cancel|suspend|abandon/i.test((s.name||"")+" "+(s.description||""));
+return{state:off?"off":(s.state||"pre"),clock:(ev.status&&ev.status.displayClock)||"",h:h&&h.score!==""&&h.score!=null?String(h.score):null,a:a&&a.score!==""&&a.score!=null?String(a.score):null}}
+function paint(evs){
+var me=evs[ID];if(me){var m=info(me);if(m.state==="off"){if(st){st.textContent=ST.off;st.className="st"}}
+else if(m.state!=="pre"){if(m.h!=null&&m.a!=null&&sc)sc.textContent=m.h+"\u2013"+m.a;
+if(st){st.textContent=m.state==="in"?ST.live+(m.clock?" \u00b7 "+m.clock:""):ST.post;st.className=m.state==="in"?"st live":"st"}}}
+sib.forEach(function(li){var ev=evs[li.dataset.id];if(!ev)return;var m=info(ev),sm=li.querySelector("small");if(!sm)return;
+var sc2=(m.state==="in"||m.state==="post")&&m.h!=null&&m.a!=null?'<bdi dir="ltr">'+esc(m.h)+"\u2013"+esc(m.a)+"</bdi>":"";
+sm.innerHTML=m.state==="in"?esc(ST.live)+(m.clock?" \u00b7 "+esc(m.clock):"")+(sc2?" \u00b7 "+sc2:""):m.state==="post"?(sc2?sc2+" \u00b7 ":"")+esc(ST.post):m.state==="off"?esc(ST.off):esc(ST.pre);
+li.dataset.st=m.state;li.className=m.state==="in"?"lv":""})}
+function tick(){if(document.hidden)return;Promise.all([get(0),get(-1)]).then(function(r){var evs={};r.forEach(function(j){((j&&j.events)||[]).forEach(function(e){evs[String(e.id)]=e})});paint(evs)})}
+function active(){return near(ISO,6)||sib.some(function(li){return near(li.dataset.iso,4)})}
+tick();setInterval(function(){if(active())tick()},60000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()})})();
+</script>"""
 
 
 def upcoming_html(upcoming, today, lang):
@@ -597,18 +645,24 @@ def upcoming_html(upcoming, today, lang):
 
 
 HUB_JS = r"""<script>
-(function(){var L=__L__,DAY="__D__",WK="__W__",list=document.querySelectorAll('.mm li[data-id]');if(!list.length||!window.fetch)return;
+(function(){var L=__L__,DAY="__D__",WK="__W__",GEN=__G__,CK="flp_hub",list=document.querySelectorAll('.mm li[data-id]');if(!list.length||!window.fetch)return;
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ymd(n){var d=new Date(DAY+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10).replace(/-/g,'')}
-function paint(li,m){var live=m.state==='in',post=m.state==='post',show=(live||post)&&m.h!=null&&m.a!=null,hh=li.dataset.hh,iso=li.dataset.iso;
-var sig=m.state+'|'+m.h+'|'+m.a+'|'+(live?m.label:'');if(li.dataset.sig===sig)return false;li.dataset.sig=sig;
+function flash(e){if(RM||!e)return;e.classList.add('gl');setTimeout(function(){e.classList.remove('gl')},1500)}
+function paint(li,m){var live=m.state==='in',post=m.state==='post',show=(live||post)&&m.h!=null&&m.a!=null,hh=li.dataset.hh,iso=li.dataset.iso,had=li.dataset.sig;
+var sig=m.state+'|'+m.h+'|'+m.a+'|'+(live?m.label:'');if(had===sig)return false;li.dataset.sig=sig;
 var mt=li.querySelector('.mt'),sh=li.querySelector('.sh'),sa=li.querySelector('.sa');if(!mt||!sh||!sa)return false;
+var oh=sh.textContent,oa=sa.textContent;
 var st=live?'s_in':post?'s_post':m.state==='off'?'s_off':'s_pre';
 mt.innerHTML=live?'<time datetime="'+iso+'">'+hh+'</time><span class="bd">'+esc(L.s_in).toUpperCase()+'</span>'+(m.label?'<small>'+esc(m.label)+'</small>':''):'<time datetime="'+iso+'">'+hh+'</time><small>'+esc(L[st])+'</small>';
 sh.textContent=show?m.h:'\u2013';sa.textContent=show?m.a:'\u2013';
+if(had&&show){if(oh!==String(m.h))flash(sh);if(oa!==String(m.a))flash(sa)}
 li.dataset.st=m.state;li.className=live?'lv':show?'':'pre';return true}
 var RK={in:0,pre:1,off:2,post:3};
-function sortUl(ul){var a=[].slice.call(ul.children);a.sort(function(x,y){return(RK[x.dataset.st]||0)-(RK[y.dataset.st]||0)||(x.dataset.iso<y.dataset.iso?-1:1)});a.forEach(function(n){ul.appendChild(n)})}
+function sortUl(ul){var a=[].slice.call(ul.children);a.forEach(function(n){n._t=n.getBoundingClientRect().top});
+a.sort(function(x,y){return(RK[x.dataset.st]||0)-(RK[y.dataset.st]||0)||(x.dataset.iso<y.dataset.iso?-1:1)});a.forEach(function(n){ul.appendChild(n)});
+if(RM)return;a.forEach(function(n){var dy=n._t-n.getBoundingClientRect().top;if(dy&&Math.abs(dy)<700){n.style.transition='none';n.style.transform='translateY('+dy+'px)';n.getBoundingClientRect();n.style.transition='transform .35s ease';n.style.transform='';setTimeout(function(){n.style.transition=''},400)}})}
 function fromWorker(ev,LG){var c=(ev.competitions&&ev.competitions[0]||{}).competitors||[],h=c.filter(function(x){return x.homeAway==='home'})[0]||c[0],a=c.filter(function(x){return x.homeAway==='away'})[0]||c[1];
 var s=(ev.status&&ev.status.type)||{},off=/postponed|cancel|suspend|abandon/i.test((s.name||'')+' '+(s.description||''));
 return{id:String(ev.id),state:off?'off':(s.state||'pre'),label:(ev.status&&ev.status.displayClock)||'',h:h&&h.score!==''?Number(h.score):null,a:a&&a.score!==''?Number(a.score):null,hl:h&&h.team&&h.team.logo,al:a&&a.team&&a.team.logo,ll:(LG||{})[((ev.uid||'').match(/l:(\d+)/)||[])[1]]}}
@@ -621,11 +675,48 @@ function th(u,s){return u&&u.indexOf('https://')===0?(u.indexOf('https://a.espnc
 function badge(i,u){if(!i||!u||i.className==='lg')return;var s=th(u,48);if(!s)return;var ini=i.textContent,im=new Image();im.width=20;im.height=20;im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';im.onerror=function(){i.className='';i.textContent=ini};im.src=s;i.className='lg';i.textContent='';i.appendChild(im)}
 function lgh(li,u){var h=li.parentNode.previousElementSibling;if(!h||h.tagName!=='H2'||h.className==='lgh'||!u)return;var s=th(u,52);if(!s)return;var im=new Image();im.width=22;im.height=22;im.alt='';im.referrerPolicy='no-referrer';im.onerror=function(){im.remove()};im.src=s;h.className='lgh';h.insertBefore(im,h.firstChild)}
 function logos(li,m){badge(li.querySelector('.th i'),m.hl);badge(li.querySelector('.ta i'),m.al);lgh(li,m.ll)}
+var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var li=e.target;li._s=1;io.unobserve(li);if(li._m)logos(li,li._m)}})},{rootMargin:'300px'}):null;
 function flag(){var e=document.querySelector('.lvd');if(e)e.hidden=!document.querySelector('.mm li[data-st="in"]')}
-function run(){if(document.hidden)return;live().catch(stat).then(function(ms){var by={},ch={};ms.forEach(function(m){by[m.id]=m});
-list.forEach(function(li){var m=by[li.dataset.id];if(m)logos(li,m);if(m&&paint(li,m))ch[li.parentNode.dataset.k||(li.parentNode.dataset.k=Math.random())]=li.parentNode});
-for(var k in ch)sortUl(ch[k]);flag()}).catch(function(){})}
+function apply(by){var ch={};list.forEach(function(li){var m=by[li.dataset.id];if(m&&paint(li,m))ch[li.parentNode.dataset.k||(li.parentNode.dataset.k=Math.random())]=li.parentNode});for(var k in ch)sortUl(ch[k]);flag()}
+function save(ms){try{var o={};ms.forEach(function(m){if(m.state==='in'||m.state==='post')o[m.id]={id:m.id,state:m.state,label:m.label,h:m.h,a:m.a}});localStorage.setItem(CK,JSON.stringify({d:DAY,t:Date.now(),m:o}))}catch(e){}}
+function cached(){try{var c=JSON.parse(localStorage.getItem(CK)||'null');return c&&c.d===DAY&&c.t>GEN&&Date.now()-c.t<6*36e5?c.m:null}catch(e){return null}}
+function run(){if(document.hidden)return;live().catch(stat).then(function(ms){var by={};ms.forEach(function(m){by[m.id]=m});
+list.forEach(function(li){var m=by[li.dataset.id];if(!m)return;li._m=m;if(li._s||!io)logos(li,m);else if(!li._o){li._o=1;io.observe(li)}});
+apply(by);save(ms);if(window.__hubAfter)window.__hubAfter()}).catch(function(){})}
+var c0=cached();if(c0){apply(c0);if(window.__hubAfter)window.__hubAfter()}
 setInterval(run,30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)run()});run();
+})();
+</script>"""
+
+HUB_UI_JS = r"""<script>
+(function(){var DAY="__D__",TXT=__U__,D=document,FK="flp_fav",tabs=D.querySelector(".dtabs"),fb=D.querySelector(".fbar"),days=[].slice.call(D.querySelectorAll(".day"));
+if(!days.length)return;D.documentElement.classList.add("hubjs");var flt="all",RK={in:0,pre:1,off:2,post:3};
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function favs(){try{var a=JSON.parse(localStorage.getItem(FK)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function setFavs(a){try{localStorage.setItem(FK,JSON.stringify(a))}catch(e){}}
+function isFav(n){return favs().indexOf(n)>-1}
+function ok(li){if(flt==="all")return true;var s=li.dataset.st;if(flt==="live")return s==="in";if(flt==="post")return s==="post";if(flt==="pre")return s==="pre"||s==="off";
+if(flt==="fav"){var f=favs();return f.indexOf(li.dataset.h)>-1||f.indexOf(li.dataset.a)>-1}return true}
+function apply(){days.forEach(function(day){if(day.hidden)return;var any=false;
+[].forEach.call(day.querySelectorAll("ul.mm"),function(ul){var n=0;[].forEach.call(ul.children,function(li){var v=ok(li);li.hidden=!v;if(v)n++});var h=ul.previousElementSibling;if(h&&h.tagName==="H2")h.hidden=!n;if(n&&!ul.closest("#fvs"))any=true});
+var sep=day.querySelector(".sep");if(sep)sep.hidden=flt!=="all";var nn=day.querySelector(".none");if(nn)nn.hidden=any||!day.querySelector("ul.mm");
+var fv=day.querySelector("#fvs");if(fv)fv.hidden=flt!=="all"||!fv.firstChild})}
+function showDay(d){days.forEach(function(x){x.hidden=x.dataset.d!==d});if(tabs)[].forEach.call(tabs.querySelectorAll("button"),function(b){b.setAttribute("aria-selected",b.dataset.d===d?"true":"false")});apply()}
+function stars(){[].forEach.call(D.querySelectorAll(".mm li[data-id]"),function(li){[["th","h"],["ta","a"]].forEach(function(p){var s=li.querySelector("."+p[0]);if(!s||s.querySelector(".fvb"))return;var n=li.dataset[p[1]],b=D.createElement("span");
+b.className="fvb"+(isFav(n)?" on":"");b.setAttribute("role","button");b.tabIndex=0;b.dataset.t=n;b.title=TXT.fav_t;b.setAttribute("aria-label",TXT.fav_t+" : "+n);b.textContent=isFav(n)?"\u2605":"\u2606";s.appendChild(b)})})}
+function rebuild(){var box=D.getElementById("fvs");if(!box)return;box.innerHTML="";var f=favs(),today=D.querySelector('.day[data-d="'+DAY+'"]');if(!f.length||!today){box.hidden=true;return}
+var rows=[].filter.call(today.querySelectorAll(".mm li[data-id]"),function(li){return!li.closest("#fvs")&&(f.indexOf(li.dataset.h)>-1||f.indexOf(li.dataset.a)>-1)});
+if(!rows.length){box.hidden=true;return}
+rows.sort(function(x,y){return(RK[x.dataset.st]||0)-(RK[y.dataset.st]||0)||(x.dataset.iso<y.dataset.iso?-1:1)});
+box.innerHTML="<h2>"+esc(TXT.fav_h)+'</h2><ul class="mm"></ul>';var ul=box.querySelector("ul");rows.forEach(function(li){var c=li.cloneNode(true);c.hidden=false;ul.appendChild(c)});box.hidden=false}
+function toggle(n){var f=favs(),i=f.indexOf(n);if(i>-1)f.splice(i,1);else f.push(n);setFavs(f);
+[].forEach.call(D.querySelectorAll(".fvb"),function(b){if(b.dataset.t===n){var on=i<0;b.classList.toggle("on",on);b.textContent=on?"\u2605":"\u2606"}});rebuild();apply()}
+D.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".fvb");if(!b)return;e.preventDefault();e.stopPropagation();toggle(b.dataset.t)},true);
+D.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var b=e.target.closest&&e.target.closest(".fvb");if(!b)return;e.preventDefault();toggle(b.dataset.t)});
+if(fb){[].forEach.call(fb.querySelectorAll("button"),function(b){b.addEventListener("click",function(){flt=b.dataset.f;[].forEach.call(fb.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});apply()})});fb.hidden=false}
+if(tabs){[].forEach.call(tabs.querySelectorAll("button"),function(b){b.addEventListener("click",function(){showDay(b.dataset.d)})});tabs.hidden=false}
+window.__hubAfter=function(){stars();rebuild();apply()};
+stars();rebuild();showDay(DAY);
 })();
 </script>"""
 
@@ -673,53 +764,100 @@ def hub_row(m, lang, today, t):
     sh, sa = (str(m["h"]), str(m["a"])) if show else ("–", "–")
     ini = lambda n: esc((n or "?").strip()[:1].upper())
     cls = "lv" if live else ("" if show else "pre")
-    return (f'<li class="{cls}" data-st="{esc(m["state"])}" data-id="{esc(m["id"])}" data-hh="{hh}" data-iso="{esc(m["start"])}"><a class="mc" href="{match_href(m, lang, today)}">'
+    return (f'<li class="{cls}" data-st="{esc(m["state"])}" data-id="{esc(m["id"])}" data-hh="{hh}" data-iso="{esc(m["start"])}" data-h="{esc(m["home"])}" data-a="{esc(m["away"])}"><a class="mc" href="{match_href(m, lang, today)}">'
             f'<div class="mt">{left}</div>'
             f'<span class="th">{team_badge(m["home"], m.get("hl"))}<b>{esc(ar_name(m["home"], lang))}</b></span>'
             f'<span class="sh">{sh}</span><span class="sd">–</span><span class="sa">{sa}</span>'
             f'<span class="ta">{team_badge(m["away"], m.get("al"))}<b>{esc(ar_name(m["away"], lang))}</b></span></a></li>')
 
 
-def build_hub(items, today, upcoming, lang):
+def lg_sections(ms, lang, today, t):
+    """Blocs « compétition » : titre (avec logo si connu) + cartes de match, dans l'ordre reçu."""
+    by = {}
+    for m in ms:
+        by.setdefault(m.get("lg") or "Football", []).append(m)
+    out = ""
+    for lgfr, g in by.items():
+        li = "".join(hub_row(m, lang, today, t) for m in g)
+        lgl = logo_url(next((x.get("ll") for x in g if x.get("ll")), ""), 52) if lgfr != OTHER_LG else ""
+        if lgl:
+            out += (f'<h2 class="lgh"><img src="{lgl}" alt="" width="22" height="22" loading="lazy" decoding="async" '
+                    f'referrerpolicy="no-referrer" onerror="this.remove()">{esc(lg_name(lgfr, t))}</h2><ul class=\"mm\">{li}</ul>')
+        else:
+            out += f"<h2>{esc(lg_name(lgfr, t))}</h2><ul class=\"mm\">{li}</ul>"
+    return out
+
+
+def day_label(day, kind, t):
+    """(libellé, sous-libellé) d'un onglet de jour : Hier / Aujourd'hui / Demain, sinon le jour de la semaine."""
+    wd, mo = t["days"][day.weekday()], t["months"][day.month - 1]
+    if t["dir"] != "rtl":
+        wd, mo = wd[:3], mo[:3]
+    main = {"yes": t["d_yes"], "today": t["d_today"], "tom": t["d_tom"]}.get(kind, f"{wd} {day.day}")
+    return main, f"{day.day} {mo}"
+
+
+def build_hub(items, today, upcoming, lang, others=(), yday=(), gen_ms=0):
     t, pre = T[lang], prefix(lang)
     url = f"{SITE}{pre}/matchs-du-jour.html"
     d = datetime.fromisoformat(today + "T12:00:00+00:00")
     date = fmt_date(d, t)
-    kw = dict(d=d.day, mo=t["months"][d.month - 1], date=date, n=len(items), u=len(upcoming))
+    kw = dict(d=d.day, mo=t["months"][d.month - 1], date=date, n=len(items) + len(others), u=len(upcoming))
     title = t["h_t"].format(**kw)
     desc = (t["h_desc_up"] if upcoming else t["h_desc"]).format(**kw)[:158]
     lang_urls = {l: f"{SITE}{prefix(l)}/matchs-du-jour.html" for l in LANG_ORDER}
     alt_urls = {l: f"{prefix(l)}/matchs-du-jour.html" for l in LANG_ORDER}
-    by = {}
-    for m in sorted(items, key=match_order):          # compétitions par importance, pas par heure du premier match
-        by.setdefault(m.get("lg") or "Football", []).append(m)
-    secs = ""
-    for lgfr, ms in by.items():
-        li = "".join(hub_row(m, lang, today, t) for m in ms)
-        lgl = logo_url(next((x.get("ll") for x in ms if x.get("ll")), ""), 52)
-        if lgl:
-            secs += (f'<h2 class="lgh"><img src="{lgl}" alt="" width="22" height="22" loading="lazy" decoding="async" '
-                     f'referrerpolicy="no-referrer" onerror="this.remove()">{esc(lg_name(lgfr, t))}</h2><ul class=\"mm\">{li}</ul>')
+    # ── Aujourd'hui : ordre actuel inchangé, puis « Autres matchs du jour »
+    secs = lg_sections(sorted(items, key=match_order), lang, today, t)      # compétitions par importance, pas par heure du premier match
+    if others:
+        secs += f'<p class="sep"><b>{esc(t["h_oth_h2"])}</b> · {esc(t["h_oth_p"])}</p>'
+        secs += lg_sections(sorted(others, key=others_order), lang, today, t)
+    none = f'<p class="none" hidden>{esc(t["f_none"])}</p>'
+    td = datetime.fromisoformat(today).date()
+    panels = [("yes", td - timedelta(days=1), yday), ]
+    fut = {}
+    for m in sorted(upcoming, key=lambda x: x["start"]):
+        fut.setdefault(paris_day(m), []).append(m)
+    for day in sorted(fut)[:6]:
+        panels.append(("tom" if (day - td).days == 1 else "fut", day, fut[day]))
+    tabs, days_html = [], ""
+    for kind, day, ms in sorted(panels + [("today", td, None)], key=lambda x: x[1]):
+        iso = day.isoformat()
+        if kind == "today":
+            body_d = f'<div id="fvs" hidden></div>{secs or "<p>" + esc(t["h_empty"]) + "</p>"}{none}'
         else:
-            secs += f"<h2>{esc(lg_name(lgfr, t))}</h2><ul class=\"mm\">{li}</ul>"
+            if not ms:
+                continue
+            dd = datetime(day.year, day.month, day.day, 12, tzinfo=timezone.utc)
+            head_t = (esc(t["h_up_h2"]) if kind != "yes" else esc(t["d_yes"])) + " : " + esc(fmt_date(dd, t))
+            body_d = f'<h2 class="dh">{head_t}</h2>{lg_sections(sorted(ms, key=match_order), lang, today, t)}{none}'
+        main_l, sub_l = day_label(day, kind, t)
+        tabs.append(f'<button type="button" role="tab" data-d="{iso}" aria-selected="{"true" if kind == "today" else "false"}">{esc(main_l)}<small>{esc(sub_l)}</small></button>')
+        days_html += f'<div class="day" data-d="{iso}">{body_d}</div>'
+    tabs_html = f'<div class="dtabs" role="tablist" aria-label="{esc(t["d_aria"])}" hidden>{"".join(tabs)}</div>' if len(tabs) > 1 else ""
+    flt = "".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{esc(t[l])}</button>'
+                  for k, l in (("all", "f_all"), ("live", "f_live"), ("post", "f_post"), ("pre", "f_pre"), ("fav", "f_fav")))
+    fbar_html = f'<div class="fbar" role="group" aria-label="{esc(t["f_aria"])}" hidden>{flt}</div>'
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": t["home"], "item": SITE + (pre or "") + "/"},
         {"@type": "ListItem", "position": 2, "name": t["mj"], "item": url}]}
-    live_hidden = "" if any(m["state"] == "in" for m in items) else " hidden"
+    live_hidden = "" if any(m["state"] == "in" for m in list(items) + list(others)) else " hidden"
     crumb_sep = "‹" if t["dir"] == "rtl" else "›"
     seo = seo_block(t["seo_h_h2"], t["seo_h"], t["seo_h_h2"])
     body = f"""<main class="c">
 <p class="crumbs"><a href="{pre}/">{esc(t['home'])}</a> {crumb_sep} {esc(t['mj'])}</p>
 <h1 class="hv"><span class="lvd" aria-hidden="true"{live_hidden}></span>{esc(t['h_h1'].format(**kw))}</h1>
 <p>{esc(t['h_intro'])}</p>
-{secs or '<p>' + esc(t['h_empty']) + '</p>'}
-{upcoming_html(upcoming, today, lang)}
+{tabs_html}{fbar_html}
+{days_html}
 <div class="chips"><a href="{pre}/programme-tv.html">{esc(t['c_tv'])}</a><a href="{pre}/classements.html">{esc(t['c_table'])}</a><a href="{pre}/radio.html">{esc(t['c_radio'])}</a><a href="/actualites.html">{esc(t['c_news'])}</a><a href="{pre}/">{esc(t['c_scores'])}</a></div>
 {seo}
 </main>
 """
-    hub_js = HUB_JS.replace("__D__", today).replace("__W__", WORKER).replace("__L__", json.dumps({k: t[k] for k in ("s_pre", "s_in", "s_post", "s_off")}, ensure_ascii=False))
-    return head(lang, title, desc, url, ld_script([crumbs]), lang_urls, alt_urls) + body + footer_html(lang, alt_urls) + hub_js
+    hub_js = (HUB_JS.replace("__D__", today).replace("__W__", WORKER).replace("__G__", str(int(gen_ms)))
+              .replace("__L__", json.dumps({k: t[k] for k in ("s_pre", "s_in", "s_post", "s_off")}, ensure_ascii=False)))
+    ui_js = HUB_UI_JS.replace("__D__", today).replace("__U__", json.dumps({k: t[k] for k in ("fav_h", "fav_t")}, ensure_ascii=False))
+    return head(lang, title, desc, url, ld_script([crumbs]), lang_urls, alt_urls) + body + footer_html(lang, alt_urls) + ui_js + hub_js
 
 
 def ping_indexnow(urls):
@@ -794,7 +932,8 @@ def main():
         os.makedirs(match_dir(l), exist_ok=True)
     reg = load_registry()
     new_urls = []
-    for m in src["matches"] + src.get("soon", []):   # aujourd'hui + J+1/J+2 (pages en ligne avant le match)
+    others = [{**m, "mn": 1} for m in src.get("others", [])]   # autres matchs du jour : page française seulement (sauf grandes compétitions)
+    for m in src["matches"] + others + src.get("soon", []):   # aujourd'hui + autres matchs du jour + J+1/J+2 (pages en ligne avant le match)
         if m["id"] not in reg:
             new_urls.append(f"{SITE}/{DIR}/{page_name(m)}.html")
             if in_window(m, today):
@@ -831,9 +970,23 @@ def main():
     hub_items = sorted(src["matches"], key=match_order)
     # matchs des prochains jours (jour de Paris > aujourd'hui) : listés sur le hub pour que chaque page soit liée et explorable
     upcoming = [m for m in reg.values() if paris_day(m) > datetime.fromisoformat(today).date() and m["state"] in ("pre", "off")]
+    ytd = datetime.fromisoformat(today).date() - timedelta(days=1)
+    now_ms = datetime.now(timezone.utc).timestamp() * 1000
+    yday = []
+    for m in reg.values():             # matchs d'hier (registre) : page « Hier » du hub ; un match resté « en direct » plus de 4 h est terminé
+        if paris_day(m) != ytd:
+            continue
+        if m["state"] == "in" and m.get("h") is not None and m.get("a") is not None \
+                and now_ms - datetime.fromisoformat(m["start"].replace("Z", "+00:00")).timestamp() * 1000 > 4 * 36e5:
+            m = {**m, "state": "post"}
+        yday.append(m)
+    try:                               # date de la dernière donnée (ne change que si les matchs changent : pas de commit inutile)
+        gen_ms = datetime.fromisoformat(src["generated"].replace("Z", "+00:00")).timestamp() * 1000
+    except Exception:
+        gen_ms = 0
     for l in LANG_ORDER:
         out = "matchs-du-jour.html" if l == "fr" else os.path.join(l, "matchs-du-jour.html")
-        open(out, "w", encoding="utf-8").write(fixlogo(build_hub(hub_items, today, upcoming, l), l))
+        open(out, "w", encoding="utf-8").write(fixlogo(build_hub(hub_items, today, upcoming, l, sorted(others, key=others_order), yday, gen_ms), l))
 
     inject_tv_programme(hub_items, today)
 

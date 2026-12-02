@@ -9,6 +9,7 @@ const JSON_FILE = "matchs-du-jour.json";
 const PROXY = "https://footlive.hgtrerza.workers.dev/soccer/";            // votre Worker (même source que le site)
 const ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/";     // secours direct
 const MAX_PER_LEAGUE = 12, MAX_TOTAL = 80, MAX_LD = 25;
+const MAX_OTHERS = 200;   // matchs du jour en plus de l'aperçu : affichés à la suite sur /matchs-du-jour.html
 const SOON_DAYS = 7, MAX_SOON = 500;   // pages /matchs/ créées à l'avance : de J+1 à J+7
 // En plus des compétitions principales (TOP), on garde ces compétitions pour les matchs à venir (Maroc, sélections nationales).
 const SOON_EXTRA = /botola|moroccan|nations league|friendl|amical|world cup|coupe du monde|qualif|africa cup|afcon|euro(pean)? championship/i;
@@ -190,10 +191,16 @@ async function main() {
   }
   const extra = kept0.length - kept;
   const matches = [...groups.values()].flat().map(({ raw, lid, known, ...m }) => m);
+  // Tous les autres matchs du jour (hors aperçu : limite par compétition/total, compétitions sans nom connu). NCAA, etc. restent exclus (BLOCK).
+  const keptIds = new Set(matches.map(m => m.id));
+  const others = kept0.filter(m => !keptIds.has(m.id))
+    .sort((a, b) => (a.lg === OTHER) - (b.lg === OTHER) || rank(a.lg) - rank(b.lg) || a.lg.localeCompare(b.lg) || a.start.localeCompare(b.start))
+    .slice(0, MAX_OTHERS).map(({ raw, lid, known, ...m }) => m);
+  console.log("Autres matchs du jour (page /matchs-du-jour.html) : " + others.length + ".");
 
   // Rien de changé depuis la dernière exécution : on ne touche à rien (pas de commit inutile).
   let prev = null; try { prev = JSON.parse(fs.readFileSync(JSON_FILE, "utf8")); } catch (e) { }
-  if (prev && prev.date === today && JSON.stringify(prev.matches) === JSON.stringify(matches) && JSON.stringify(prev.soon || []) === JSON.stringify(soon) && prev.extra === extra) { console.log("Aucun changement."); return; }
+  if (prev && prev.date === today && JSON.stringify(prev.matches) === JSON.stringify(matches) && JSON.stringify(prev.soon || []) === JSON.stringify(soon) && JSON.stringify(prev.others || []) === JSON.stringify(others) && prev.extra === extra) { console.log("Aucun changement."); return; }
 
   const longDate = now.toLocaleDateString("fr-FR", { timeZone: TZ, weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const upd = now.toLocaleTimeString("fr-FR", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
@@ -227,7 +234,7 @@ async function main() {
   if (!reS.test(html) || !reL.test(html)) throw new Error("Repères APERCU-START/END ou APERCU-LD-START/END introuvables dans " + FILE);
   html = html.replace(reS, () => section).replace(reL, () => ldBlock);
   fs.writeFileSync(FILE, html);
-  fs.writeFileSync(JSON_FILE, JSON.stringify({ date: today, generated: now.toISOString(), extra, matches, soon }, null, 1));
+  fs.writeFileSync(JSON_FILE, JSON.stringify({ date: today, generated: now.toISOString(), extra, matches, others, soon }, null, 1));
   console.log(matches.length + " matchs écrits pour le " + today);
 }
 main().catch(e => { console.error(e.message); process.exit(1); });
