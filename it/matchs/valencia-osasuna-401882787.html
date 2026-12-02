@@ -54,7 +54,7 @@ p{margin:.4rem 0;color:var(--mu)}.crumbs{font-size:.8rem;color:var(--mu);margin-
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;font-size:.92rem}
 th,td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-size:.75rem;text-transform:uppercase}
 .m{list-style:none;padding:0;margin:0}.m li{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:6px 0}
-.m time{color:var(--ac);font-weight:700;margin-inline-end:8px}.m small{color:var(--mu)}
+.m time{color:var(--ac);font-weight:700;margin-inline-end:8px}.m small{color:var(--mu);text-align:end}.m li.lv small{color:var(--rd);font-weight:700}
 .mm{list-style:none;padding:0;margin:0}.mm li{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin:6px 0}.mm li.lv{border-color:var(--ac);box-shadow:inset 3px 0 0 var(--ac)}
 .mm a.mc{display:grid;grid-template-columns:56px minmax(0,1fr) auto;column-gap:12px;row-gap:6px;align-items:center;padding:10px 12px;color:var(--tx);text-decoration:none}.mm a.mc:hover{text-decoration:none;background:rgba(255,255,255,.03);border-radius:12px}
 .mm .mt{grid-column:1;grid-row:1/3;text-align:center;line-height:1.25}.mm .mt time{display:block;color:var(--ac);font-weight:800;font-size:.95rem}.mm .mt small{display:block;color:var(--mu);font-size:.7rem}
@@ -74,6 +74,18 @@ th,td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--bd)}th{col
 .hero .lg img{height:16px;width:auto;max-width:22px;vertical-align:-4px;margin-inline-end:6px;object-fit:contain}.hero .t img{display:block;width:44px;height:44px;object-fit:contain;margin:0 auto 6px}
 .lvd{display:inline-flex;align-items:center;gap:5px;color:#ef4444;font-size:.5em;font-weight:800;letter-spacing:.4px;vertical-align:.25em;margin-inline-end:.7em}.lvd[hidden]{display:none}
 .lvd::before{content:"";width:10px;height:10px;border-radius:50%;background:#ef4444;animation:lvb 1s infinite}@keyframes lvb{50%{opacity:.15}}@media(prefers-reduced-motion:reduce){.lvd::before{animation:none}}
+.sep{margin:2rem 0 .2rem;padding-top:.9rem;border-top:1px solid var(--bd);font-size:.85rem;color:var(--mu)}.sep b{color:var(--tx);font-size:1rem}
+.dtabs{display:flex;gap:8px;overflow-x:auto;margin:12px 0 4px;padding-bottom:4px;scrollbar-width:none}.dtabs::-webkit-scrollbar,.fbar::-webkit-scrollbar{display:none}
+.dtabs button{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:78px;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:7px 12px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.dtabs button small{color:var(--mu);font-weight:500;font-size:.68rem}.dtabs button[aria-selected=true]{border-color:var(--ac);box-shadow:inset 0 -3px 0 var(--ac)}
+.fbar{display:flex;gap:8px;overflow-x:auto;margin:8px 0 6px;scrollbar-width:none}.fbar button{flex:none;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;font-size:.82rem;cursor:pointer}
+.fbar button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#04130a}
+.dtabs[hidden],.fbar[hidden],#fvs[hidden],.none[hidden],.sep[hidden],.day[hidden],h2[hidden],.mm li[hidden]{display:none!important}
+.hubjs .dh{display:none}.none{color:var(--mu);text-align:center;padding:1.5rem 0}
+.fvb{flex:none;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;color:var(--mu);font-size:1.05rem;line-height:1;cursor:pointer;border-radius:50%;margin-inline-start:auto;-webkit-tap-highlight-color:transparent;user-select:none}.fvb.on{color:#fbbf24}
+@keyframes glf{0%,55%{background:rgba(34,197,94,.4)}100%{background:transparent}}.gl{animation:glf 1.5s ease-out;border-radius:6px}
+@media(prefers-reduced-motion:reduce){.gl{animation:none}}
+h2.lgh{min-height:26px}
 h2.lgh{display:flex;align-items:center;gap:8px}h2.lgh img{flex:none;display:block;height:22px;width:auto;max-width:30px;object-fit:contain}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips a{border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;font-size:.82rem;padding:7px 12px;border-radius:999px}
 .cb-seo{margin:2rem 0 1rem;padding:1rem 4px 0;color:var(--mu);font-size:.85rem;line-height:1.7;border-top:1px solid var(--bd)}
@@ -115,26 +127,35 @@ html[dir=rtl] body{text-align:right}</style></head><body>
 <h2>Ultimi risultati: Osasuna</h2><ul class="m"><li><span><time datetime="2026-11-22T17:30Z">22/11</time> <a href="/matchs/osasuna-malaga-401882801.html">Osasuna 1–0 Málaga</a></span><small>LaLiga</small></li></ul>
 <h2>Link utili</h2>
 <div class="chips"><a href="/it/laliga.html">LaLiga: risultati e classifica</a><a href="/it/programme-tv.html">Programma TV del calcio</a><a href="/it/radio.html">Radio di calcio in diretta</a><a href="/it/classements.html">Classifiche</a><a href="/it/matchs-du-jour.html">Tutte le partite di oggi</a></div>
-<h2>Altre partite: LaLiga</h2><ul class="m"><li><span><time datetime="2026-11-29T15:15Z">16:15</time><a href="/it/matchs/deportivo-barcelona-401882794.html">Deportivo – Barcelona</a></span><small>finita</small></li><li><span><time datetime="2026-11-29T17:30Z">18:30</time><a href="/it/matchs/celta-vigo-villarreal-401882795.html">Celta Vigo – Villarreal</a></span><small>finita</small></li><li><span><time datetime="2026-11-29T20:00Z">21:00</time><a href="/it/matchs/real-sociedad-sevilla-401882788.html">Real Sociedad – Sevilla</a></span><small>in diretta</small></li></ul>
+<h2>Altre partite: LaLiga</h2><ul class="m"><li data-id="401882794" data-iso="2026-11-29T15:15Z" data-st="post"><span><time datetime="2026-11-29T15:15Z">16:15</time><a href="/it/matchs/deportivo-barcelona-401882794.html">Deportivo – Barcelona</a></span><small><bdi dir="ltr">1–5</bdi> · finita</small></li><li data-id="401882795" data-iso="2026-11-29T17:30Z" data-st="post"><span><time datetime="2026-11-29T17:30Z">18:30</time><a href="/it/matchs/celta-vigo-villarreal-401882795.html">Celta Vigo – Villarreal</a></span><small><bdi dir="ltr">1–2</bdi> · finita</small></li><li data-id="401882788" data-iso="2026-11-29T20:00Z" data-st="in" class="lv"><span><time datetime="2026-11-29T20:00Z">21:00</time><a href="/it/matchs/real-sociedad-sevilla-401882788.html">Real Sociedad – Sevilla</a></span><small>in diretta · <bdi dir="ltr">1–2</bdi></small></li></ul>
 <h2>Domande frequenti</h2>
 <h3>A che ora gioca Valencia contro Osasuna?</h3><p>Valencia – Osasuna è in programma domenica 29 novembre 2026 alle 14:00 (ora di Parigi), cioè 13:00 a Londra, 13:00 a Casablanca, 14:00 a Algeri / Tunisi.</p><h3>Dove seguire Valencia – Osasuna in diretta?</h3><p>Risultato, gol, statistiche e formazioni si seguono in diretta su FootLive Pro. La guida TV indica i canali che trasmettono le partite importanti e la scheda Radio raccoglie radio sportive in diretta per ascoltare la telecronaca.</p><h3>In quale competizione si gioca Valencia – Osasuna?</h3><p>Questa partita vale per: LaLiga. Lo stadio è Mestalla Stadium (Manises, Spain).</p>
 <section class="cb-seo" aria-label="Segui Valencia – Osasuna su FootLive Pro"><h2>Segui Valencia – Osasuna su FootLive Pro</h2><p>FootLive Pro mostra il risultato in diretta di Valencia – Osasuna (LaLiga), l&#x27;orario d&#x27;inizio nel tuo paese, statistiche, formazioni e gol. Il punteggio di questa pagina si aggiorna da solo durante la partita.</p><h3>Come ricevere un avviso a ogni gol?</h3><p>Attiva il pulsante «Gol» in alto nella pagina: gli avvisi di gol (suono, vibrazione e notifica con il marcatore) funzionano mentre FootLive Pro è aperto. La scelta viene ricordata in tutte le pagine del sito.</p><h3>Come sapere l&#x27;orario della partita nel mio paese?</h3><p>La tabella qui sopra converte il calcio d&#x27;inizio per Parigi, Londra, Casablanca, Algeri, Dakar e Montréal. Per gli altri fusi orari, parti dall&#x27;ora di Parigi.</p><h3>Si può ascoltare Valencia – Osasuna alla radio?</h3><p>Sì: la scheda Radio raccoglie radio sportive in diretta. Avviane una e torna qui a seguire il risultato, l&#x27;audio continua. La guida TV indica i canali che trasmettono le partite importanti.</p></section>
 </main>
 <script>
-(function(){var ID="401882787",T=new Date("2026-11-29T13:00Z"),ST={"live": "in diretta", "post": "finita"};
-if(Math.abs(Date.now()-T.getTime())>6*36e5)return;
+(function(){var ID="401882787",ISO="2026-11-29T13:00Z",ST={"live": "in diretta", "post": "finita", "pre": "in programma", "off": "rinviata"},WK="https://footlive.hgtrerza.workers.dev/soccer/",sib=[].slice.call(document.querySelectorAll('ul.m li[data-id]')),
+sc=document.getElementById("sc"),st=document.getElementById("st");
+function near(iso,h){return Math.abs(Date.now()-new Date(iso).getTime())<=h*36e5}
+if(!window.fetch||!near(ISO,30))return;
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function d(n){var x=new Date(Date.now()+n*864e5);return x.toISOString().slice(0,10).replace(/-/g,"")}
-function tick(){fetch("https://footlive.hgtrerza.workers.dev/soccer/all/scoreboard?dates="+d(0)+"&limit=1000").then(function(r){return r.json()}).then(function(j){
-var ev=(j.events||[]).filter(function(e){return String(e.id)===ID})[0];if(!ev)return;
-var c=(ev.competitions&&ev.competitions[0]||{}).competitors||[],h=c.filter(function(x){return x.homeAway==="home"})[0],a=c.filter(function(x){return x.homeAway==="away"})[0];
-var s=(ev.status&&ev.status.type)||{},st=document.getElementById("st"),sc=document.getElementById("sc");
-if(s.state==="pre"){return}
-if(h&&a&&sc)sc.textContent=h.score+"–"+a.score;
-if(st){st.textContent=s.state==="in"?ST.live+" · "+((ev.status&&ev.status.displayClock)||""):ST.post;st.className=s.state==="in"?"st live":"st"}
-}).catch(function(){})}
-tick();setInterval(tick,60000)})();
-</script>
-<footer><div class="c"><nav class="lang-links" aria-label="Lingua"><a href="/matchs/valencia-osasuna-401882787.html" hreflang="fr" lang="fr">Français</a><a href="/en/matchs/valencia-osasuna-401882787.html" hreflang="en" lang="en">English</a><a href="/es/matchs/valencia-osasuna-401882787.html" hreflang="es" lang="es">Español</a><a href="/it/matchs/valencia-osasuna-401882787.html" hreflang="it" lang="it" aria-current="true">Italiano</a><a href="/nl/matchs/valencia-osasuna-401882787.html" hreflang="nl" lang="nl">Nederlands</a><a href="/de/matchs/valencia-osasuna-401882787.html" hreflang="de" lang="de">Deutsch</a><a href="/ar/matchs/valencia-osasuna-401882787.html" hreflang="ar" lang="ar">العربية</a></nav><nav class="legal-links" aria-label="Informazioni legali"><a href="/mentions-legales.html">Note legali</a><a href="/confidentialite.html">Privacy</a><a href="/contact.html">Contatti</a><a href="/a-propos.html">Chi siamo</a></nav><p>FootLive Pro © 2026</p></div></footer>
+function get(n){return fetch(WK+"all/scoreboard?dates="+d(n)+"&limit=1000").then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
+function info(ev){var c=(ev.competitions&&ev.competitions[0]||{}).competitors||[],h=c.filter(function(x){return x.homeAway==="home"})[0]||c[0],a=c.filter(function(x){return x.homeAway==="away"})[0]||c[1],
+s=(ev.status&&ev.status.type)||{},off=/postponed|cancel|suspend|abandon/i.test((s.name||"")+" "+(s.description||""));
+return{state:off?"off":(s.state||"pre"),clock:(ev.status&&ev.status.displayClock)||"",h:h&&h.score!==""&&h.score!=null?String(h.score):null,a:a&&a.score!==""&&a.score!=null?String(a.score):null}}
+function paint(evs){
+var me=evs[ID];if(me){var m=info(me);if(m.state==="off"){if(st){st.textContent=ST.off;st.className="st"}}
+else if(m.state!=="pre"){if(m.h!=null&&m.a!=null&&sc)sc.textContent=m.h+"\u2013"+m.a;
+if(st){st.textContent=m.state==="in"?ST.live+(m.clock?" \u00b7 "+m.clock:""):ST.post;st.className=m.state==="in"?"st live":"st"}}}
+sib.forEach(function(li){var ev=evs[li.dataset.id];if(!ev)return;var m=info(ev),sm=li.querySelector("small");if(!sm)return;
+var sc2=(m.state==="in"||m.state==="post")&&m.h!=null&&m.a!=null?'<bdi dir="ltr">'+esc(m.h)+"\u2013"+esc(m.a)+"</bdi>":"";
+sm.innerHTML=m.state==="in"?esc(ST.live)+(m.clock?" \u00b7 "+esc(m.clock):"")+(sc2?" \u00b7 "+sc2:""):m.state==="post"?(sc2?sc2+" \u00b7 ":"")+esc(ST.post):m.state==="off"?esc(ST.off):esc(ST.pre);
+li.dataset.st=m.state;li.className=m.state==="in"?"lv":""})}
+function tick(){if(document.hidden)return;Promise.all([get(0),get(-1)]).then(function(r){var evs={};r.forEach(function(j){((j&&j.events)||[]).forEach(function(e){evs[String(e.id)]=e})});paint(evs)})}
+function active(){return near(ISO,6)||sib.some(function(li){return near(li.dataset.iso,4)})}
+tick();setInterval(function(){if(active())tick()},60000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()})})();
+</script><footer><div class="c"><nav class="lang-links" aria-label="Lingua"><a href="/matchs/valencia-osasuna-401882787.html" hreflang="fr" lang="fr">Français</a><a href="/en/matchs/valencia-osasuna-401882787.html" hreflang="en" lang="en">English</a><a href="/es/matchs/valencia-osasuna-401882787.html" hreflang="es" lang="es">Español</a><a href="/it/matchs/valencia-osasuna-401882787.html" hreflang="it" lang="it" aria-current="true">Italiano</a><a href="/nl/matchs/valencia-osasuna-401882787.html" hreflang="nl" lang="nl">Nederlands</a><a href="/de/matchs/valencia-osasuna-401882787.html" hreflang="de" lang="de">Deutsch</a><a href="/ar/matchs/valencia-osasuna-401882787.html" hreflang="ar" lang="ar">العربية</a></nav><nav class="legal-links" aria-label="Informazioni legali"><a href="/mentions-legales.html">Note legali</a><a href="/confidentialite.html">Privacy</a><a href="/contact.html">Contatti</a><a href="/a-propos.html">Chi siamo</a></nav><p>FootLive Pro © 2026</p></div></footer>
 <script>
 (function(){var bar=document.getElementById('tabbar');if(!bar)return;var box=bar.querySelector('.container');if(!box)return;
 var C={"short": {"scores": "Risultati", "table": "Classifica", "tv": "Guida TV", "radio": "Radio"}, "more": "Altro", "moreAria": "Altre sezioni", "goalOn": "Notifiche dei gol attivate", "goalOff": "Notifiche dei gol disattivate", "goalOnT": "Disattiva le notifiche dei gol", "goalOffT": "Attiva le notifiche dei gol"};
