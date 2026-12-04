@@ -105,6 +105,35 @@ def page_name(m):
     return f"{slugify(m['home'])}-{slugify(m['away'])}-{m['id']}"
 
 
+# Noms plus courts, utilisés dans le <title> seulement quand le titre complet dépasse 70 caractères
+# (Google coupe les titres trop longs). Le H1 et le contenu de la page gardent le nom complet.
+SHORT_NAMES = {"Brighton & Hove Albion": "Brighton", "AFC Bournemouth": "Bournemouth", "Wolverhampton Wanderers": "Wolves",
+               "Tottenham Hotspur": "Tottenham", "Paris Saint-Germain": "PSG", "West Ham United": "West Ham",
+               "Newcastle United": "Newcastle", "Manchester United": "Man United", "Manchester City": "Man City"}
+
+
+def short_name(n):
+    n = str(n)
+    if n in SHORT_NAMES:
+        return SHORT_NAMES[n]
+    n = re.sub(r"^(AFC|FC|CF)\s+", "", n)
+    n = re.sub(r"\s+(FC|CF|SC|AFC)$", "", n)
+    return n
+
+
+def dup_map(reg):
+    """Deux identifiants pour le même match (mêmes équipes, même jour) : le plus petit est la page principale,
+    l'autre pointe vers lui (canonique) et reste hors index, pour ne pas avoir deux pages quasi identiques."""
+    seen, dup = {}, {}
+    for m in sorted(reg.values(), key=lambda x: (x["start"][:10], str(x["id"]))):
+        k = (slugify(m["home"]), slugify(m["away"]), m["start"][:10])
+        if k in seen:
+            dup[m["id"]] = seen[k]
+        else:
+            seen[k] = m["id"]
+    return dup
+
+
 def fmt_date(d, t):
     return t["datefmt"].format(wd=t["days"][d.weekday()], d=d.day, ord=t["first_ord"] if d.day == 1 else "",
                                mo=t["months"][d.month - 1], y=d.year)
@@ -524,6 +553,11 @@ def build_match(m, siblings, lang, today):
     title = t["m_t1"].format(**kw)
     if len(title) > 70:
         title = t["m_t2"].format(**kw)
+    if len(title) > 70:   # noms longs : noms courts dans le titre seulement
+        ks = dict(kw, h=short_name(home), a=short_name(away))
+        title = t["m_t1"].format(**ks)
+        if len(title) > 70:
+            title = t["m_t2"].format(**ks)
     desc = t["m_desc"].format(**kw)[:158]
     cp = comp_page(lgfr)
     hl, al = club_link(m["home"]), club_link(m["away"])
@@ -950,6 +984,7 @@ def main():
         del reg[k]
 
     FORM_REG.clear(); FORM_REG.update(reg)
+    DUP = dup_map(reg)
     by_lg = {}
     for m in reg.values():
         by_lg.setdefault(m.get("lg"), []).append(m)
@@ -961,6 +996,11 @@ def main():
             if l != "fr" and not in_window(m, today):
                 continue
             name, page, _ = build_match(m, sib, l, today)
+            if m["id"] in DUP:   # doublon : canonique vers la page principale + hors index
+                own = f"{SITE}{prefix(l)}/{DIR}/{name}.html"
+                main_url = f"{SITE}{prefix(l)}/{DIR}/{page_name(reg[DUP[m['id']]])}.html"
+                page = page.replace(f'<link rel="canonical" href="{own}">', f'<link rel="canonical" href="{main_url}">', 1)
+                page = page.replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"', 1)
             keep[l].add(name + ".html")
             open(os.path.join(match_dir(l), name + ".html"), "w", encoding="utf-8").write(fixlogo(page, l))
     for l in LANG_ORDER:               # pages orphelines (ex. ancien nom, match sorti de la fenêtre de traduction)
@@ -995,6 +1035,8 @@ def main():
     # lastmod : jamais dans le futur (un match de dans 5 jours est « vu » aujourd'hui)
     urls = [(f"{SITE}{prefix(l)}/matchs-du-jour.html", today) for l in LANG_ORDER]
     for m in sorted(reg.values(), key=lambda x: x["start"]):
+        if m["id"] in DUP:   # les doublons ne vont pas dans le sitemap
+            continue
         for l in LANG_ORDER:
             if l == "fr" or in_window(m, today):
                 urls.append((f"{SITE}{prefix(l)}/{DIR}/{page_name(m)}.html", min(m["start"][:10], today)))
