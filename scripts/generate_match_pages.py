@@ -559,6 +559,13 @@ def build_match(m, siblings, lang, today):
         if len(title) > 70:
             title = t["m_t2"].format(**ks)
     desc = t["m_desc"].format(**kw)[:158]
+    if m.get("state") == "post" and m.get("h") is not None and m.get("a") is not None:
+        # match terminé : le titre vise « résultat X Y » et contient le score final
+        kw3 = dict(kw, score=f"{m['h']}–{m['a']}")
+        title = t["m_t3"].format(**kw3)
+        if len(title) > 70:
+            title = t["m_t3"].format(**dict(kw3, h=short_name(home), a=short_name(away)))
+        desc = t["m_d3"].format(**kw3)[:158]
     cp = comp_page(lgfr)
     hl, al = club_link(m["home"]), club_link(m["away"])
     live_q = f"/match.html?id={m['id']}"

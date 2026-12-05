@@ -705,8 +705,8 @@ def main():
             lg_names[s] = l["name"]
     matches = load_matches(men_slugs(clubs, leagues))
     if not matches:
-        print("Aucune donnée de matchs reçue : abandon, pages existantes conservées.")
-        return 0
+        print("Aucune donnée de matchs reçue : pages existantes conservées (elles vieillissent). Échec volontaire pour que le workflow passe au rouge.", file=sys.stderr)
+        return 1
     print(len(matches), "matchs chargés")
     written = []
     changed = 0
