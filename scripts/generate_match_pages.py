@@ -42,6 +42,7 @@ def ar_name(name, lang):
             _AR_T = {**{k.lower(): v for k, v in d.items()}, **d}
         except Exception:
             pass
+    name = name.strip()
     return _AR_T.get(name) or _AR_T.get(name.strip().lower()) or name
 
 
@@ -176,9 +177,14 @@ def comp_page(lg):
     return None
 
 
+LG_AR_EXTRA = {"Süper Lig": "الدوري التركي", "Liga MX": "الدوري المكسيكي", "J1 League": "الدوري الياباني", "Championship": "دوري البطولة الإنجليزية", "2. Bundesliga": "الدوري الألماني الدرجة الثانية", "FA Cup": "كأس الاتحاد الإنجليزي"}
+
+
 def lg_name(lg, t):
     if lg and lg.startswith("Football · "):          # compétition sans nom connu : « Football · pays », pays traduit
         return country_lg(lg, next((l for l in LANG_ORDER if T[l] is t), "fr"))
+    if t is T["ar"] and lg in LG_AR_EXTRA:
+        return LG_AR_EXTRA[lg]
     return t["lg"].get(lg, lg)
 
 
