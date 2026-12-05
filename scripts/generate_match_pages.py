@@ -19,6 +19,7 @@ autour d'aujourd'hui (LANG_WINDOW) ; au-delà, seule la page française reste en
 À lancer à la racine du dépôt :  python3 scripts/generate_match_pages.py [--ping]
   --ping : prévient Bing/Yandex (IndexNow) des nouvelles pages.
 """
+from urllib.parse import quote
 import html, json, os, re, sys, unicodedata, urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -574,7 +575,7 @@ def build_match(m, siblings, lang, today):
         desc = t["m_d3"].format(**kw3)[:158]
     cp = comp_page(lgfr)
     hl, al = club_link(m["home"]), club_link(m["away"])
-    live_q = f"/match.html?id={m['id']}"
+    live_q = f"/match.html?id={m['id']}&amp;lang={lang}&amp;lg={quote(lg)}"
     lang_urls, alt_urls = urls_for_match(m, today)
     sep = "، " if lang == "ar" else ", "
     zones = sep.join(t["zone_fmt"].format(t=hhmm(start.astimezone(ZoneInfo(z))), c=n) for n, z in list(zip(t["zones"], ZONES))[1:4])
