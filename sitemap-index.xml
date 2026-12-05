@@ -6,4 +6,8 @@
   <sitemap><loc>https://www.footlivepro.com/sitemap-langues-competitions.xml</loc></sitemap>
   <sitemap><loc>https://www.footlivepro.com/sitemap-matchs.xml</loc></sitemap>
   <sitemap><loc>https://www.footlivepro.com/sitemap-langues-onglets.xml</loc></sitemap>
+  <sitemap>
+    <loc>https://www.footlivepro.com/sitemap-langues-legal.xml</loc>
+    <lastmod>2026-12-05</lastmod>
+  </sitemap>
 </sitemapindex>

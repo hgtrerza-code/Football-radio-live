@@ -8,6 +8,14 @@
 <meta name="description" content="Contactez FootLive Pro : question, suggestion, score erroné ou demande concernant vos données.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.footlivepro.com/contact.html">
+    <link rel="alternate" hreflang="fr" href="https://www.footlivepro.com/contact.html">
+    <link rel="alternate" hreflang="en" href="https://www.footlivepro.com/en/contact.html">
+    <link rel="alternate" hreflang="es" href="https://www.footlivepro.com/es/contact.html">
+    <link rel="alternate" hreflang="it" href="https://www.footlivepro.com/it/contact.html">
+    <link rel="alternate" hreflang="nl" href="https://www.footlivepro.com/nl/contact.html">
+    <link rel="alternate" hreflang="de" href="https://www.footlivepro.com/de/contact.html">
+    <link rel="alternate" hreflang="ar" href="https://www.footlivepro.com/ar/contact.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.footlivepro.com/contact.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -42,6 +50,7 @@ header a.brand svg{width:40px;height:40px}
 .cform input:focus,.cform textarea:focus{border-color:var(--accent)}
 .cform button{align-self:flex-start;padding:10px 22px}
 footer{border-top:1px solid var(--border);padding:1.5rem 0;text-align:center;color:var(--text-muted);font-size:.8rem;margin-top:3rem}
+.lang-links{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:0 0 .8rem;font-size:.8rem}.lang-links a{color:var(--text-muted,#9aa6bd);text-decoration:none}.lang-links a[aria-current]{color:var(--accent,#3b82f6);font-weight:700}
 </style>
 </head>
 <body>
@@ -62,7 +71,7 @@ footer{border-top:1px solid var(--border);padding:1.5rem 0;text-align:center;col
         </div>
 <p><a class="btn-action btn-accent" style="display:inline-block;padding:10px 20px;text-decoration:none" href="/">← Retour aux scores</a></p>
 </main>
-<footer><div class="container"><nav class="legal-links" aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="contact.html">Contact</a></nav><p>FootLive Pro © 2026</p></div></footer>
+<footer><div class="container"><nav class="lang-links" aria-label="Language"><a href="/contact.html" hreflang="fr" lang="fr" aria-current="true">Français</a><a href="/en/contact.html" hreflang="en" lang="en">English</a><a href="/es/contact.html" hreflang="es" lang="es">Español</a><a href="/it/contact.html" hreflang="it" lang="it">Italiano</a><a href="/nl/contact.html" hreflang="nl" lang="nl">Nederlands</a><a href="/de/contact.html" hreflang="de" lang="de">Deutsch</a><a href="/ar/contact.html" hreflang="ar" lang="ar">العربية</a></nav><nav class="legal-links" aria-label="Informations légales"><a href="a-propos.html">À propos</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="contact.html">Contact</a></nav><p>FootLive Pro © 2026</p></div></footer>
 <script>
 document.getElementById("contact-form").addEventListener("submit",function(e){e.preventDefault();var q=encodeURIComponent,g=function(i){return document.getElementById(i).value};
 location.href="mailto:contact@footlivepro.com?subject="+q("[FootLive Pro] "+g("cf-subj"))+"&body="+q(g("cf-msg")+"\n\n— "+g("cf-name")+" ("+g("cf-mail")+")")});

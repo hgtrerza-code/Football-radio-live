@@ -17,7 +17,9 @@ SITE = "https://www.footlivepro.com/"
 TODAY = "2026-11-29"
 LANGS = ["en", "es", "it", "nl", "de", "ar"]
 ALL = ["fr"] + LANGS
-FILES = {"radio": "radio.html", "table": "classements.html", "tv": "programme-tv.html"}
+FILES = {"radio": "radio.html", "table": "classements.html", "tv": "programme-tv.html", "news": "actualites.html", "women": "football-feminin.html"}
+# Pages ajoutées pour Actus et Football féminin : ONLY=news,women python3 make_lang_tab_pages.py ne régénère que celles-là
+ONLY = [k for k in os.environ.get("ONLY", "").split(",") if k in FILES]
 LOCALE = {"en": "en_GB", "es": "es_ES", "it": "it_IT", "nl": "nl_NL", "de": "de_DE", "ar": "ar_AR"}
 
 def url(lang, key):
@@ -158,6 +160,63 @@ T = {
        ("هل يمكنني متابعة مباراة بدون تلفزيون؟", "نعم. افتح صفحة المباراة على FootLive Pro لمتابعة النتيجة والأحداث مباشرة، واستمع إلى التعليق الصوتي من تبويب الراديو.")])),
 }
 
+
+# ---------------------------------------------------------------------------------------------------------------
+# Actus et Football féminin : textes repris du dictionnaire i18n.js (déjà traduit) + titres propres à chaque langue
+# ---------------------------------------------------------------------------------------------------------------
+TITLES = {
+ "en": ("Football news: today’s headlines | FootLive Pro", "Women’s football: scores, standings and top scorers | FootLive Pro"),
+ "es": ("Noticias de fútbol: las novedades de hoy | FootLive Pro", "Fútbol femenino: resultados, clasificaciones y goleadoras | FootLive Pro"),
+ "it": ("Notizie di calcio: le ultime di oggi | FootLive Pro", "Calcio femminile: risultati, classifiche e marcatrici | FootLive Pro"),
+ "nl": ("Voetbalnieuws: het laatste nieuws van vandaag | FootLive Pro", "Vrouwenvoetbal: uitslagen, standen en topscoorsters | FootLive Pro"),
+ "de": ("Fußball-News: die neuesten Meldungen des Tages | FootLive Pro", "Frauenfußball: Ergebnisse, Tabellen und Torschützinnen | FootLive Pro"),
+ "ar": ("أخبار كرة القدم: آخر أخبار اليوم | FootLive Pro", "كرة القدم النسائية: النتائج والترتيب والهدافات | FootLive Pro"),
+}
+LINK_NAMES = {
+ "en": ("football news", "women’s football"), "es": ("noticias de fútbol", "fútbol femenino"),
+ "it": ("notizie di calcio", "calcio femminile"), "nl": ("voetbalnieuws", "vrouwenvoetbal"),
+ "de": ("Fußball-News", "Frauenfußball"), "ar": ("أخبار كرة القدم", "كرة القدم النسائية"),
+}
+WOMEN_COMPS = ["Ligue des champions féminine", "Women's Super League", "Première Ligue (France)", "Liga F (Espagne)",
+               "Frauen-Bundesliga", "Serie A féminine", "NWSL (États-Unis)", "Coupe du monde féminine", "Euro féminin"]
+
+def _load_dict():
+    src = open(os.path.join(D, "i18n.js"), encoding="utf-8").read()
+    return json.loads(re.search(r"var D=(\{.*?\});\nvar L=", src, re.S).group(1))
+
+def _first_sentence(t):
+    return re.split(r"(?<=[.])\s", t, 1)[0]
+
+def add_news_women():
+    dic = _load_dict()
+    for lang in LANGS:
+        d = dic[lang]
+        idx = open(os.path.join(D, lang, "index.html"), encoding="utf-8").read()
+        i = idx.index("const TAB_META"); meta = idx[i:idx.index("};", i)]
+        desc = {k: json.loads(re.search(r'\b%s:\s*("(?:[^"\\]|\\.)*")' % k, meta).group(1)) for k in ("news", "women")}
+        def K(fr):
+            if fr in d:
+                return d[fr]
+            c = [k for k in d if k.startswith(fr.rstrip("."))]   # clé plus longue que le début donné (paragraphe complet)
+            assert len(c) == 1, (lang, fr[:60], len(c))
+            return d[c[0]]
+        T[lang]["links"]["news"], T[lang]["links"]["women"] = LINK_NAMES[lang]
+        T[lang]["news"] = dict(title=TITLES[lang][0], desc=desc["news"], name=K("Actualités"),
+            h2=K("Actualités football : les dernières infos du jour"),
+            intro=K("L’onglet Actus rassemble les dernières actualités du football international issues de sources reconnues : ESPN, BBC Sport, The Guardian, Sky Sports et L’Équipe."),
+            extra=[],
+            faq=[(K("Où lire les actualités foot en français ?"), K("Sélectionnez L’Équipe — Football (FR) dans le menu pour lire les infos en français, ou choisissez la presse anglaise (BBC Sport, The Guardian, Sky Sports) et ESPN par championnat.")),
+                 (K("Peut-on filtrer les actus par compétition ?"), _first_sentence(K("Oui : le menu déroulant propose les actualités de chaque grande compétition. Retrouvez ensuite les")))])
+        T[lang]["women"] = dict(title=TITLES[lang][1], desc=desc["women"], name=K("Women's Foot"),
+            h2=K("Football féminin : scores, classements et meilleures buteuses"),
+            intro=K("L’onglet Women’s Foot de FootLive Pro suit le football féminin : matchs à venir avec l’heure de Paris, derniers résultats, classement, meilleures buteuses et actualités de chaque compétition."),
+            extra=[],
+            faq=[(K("Quelles compétitions féminines suivre ?"), ", ".join(d.get(n, n) for n in WOMEN_COMPS) + "."),
+                 (K("Comment voir le classement d’une compétition féminine ?"), K("Choisissez la compétition avec les boutons ou le menu en haut de la page : son classement s’affiche sous les résultats, avec les meilleures buteuses et les dernières actualités.")),
+                 (K("À quelle fréquence les données sont-elles mises à jour ?"), _first_sentence(K("Les données du football féminin sont actualisées toutes les 6 heures. Pour le football masculin, retrouvez les")))])
+
+add_news_women()
+
 def rep(t, a, b, n=1):
     assert t.count(a) == n, (a[:90], t.count(a))
     return t.replace(a, b)
@@ -182,8 +241,8 @@ def static_block(lang, key):
         return None
     parts = ['<h2>%s</h2><p>%s</p>' % (esc(d["h2"]), esc(d["intro"]))]
     L = T[lang]["links"]
-    rel = {"scores": "./", "table": "classements.html", "radio": "radio.html", "tv": "programme-tv.html"}
-    items = ", ".join('<a href="%s" style="color:var(--accent)">%s</a>' % (rel[k], esc(L[k])) for k in ("scores", "table", "radio", "tv") if k != key)
+    rel = {"scores": "./", "table": "classements.html", "radio": "radio.html", "tv": "programme-tv.html", "news": "actualites.html", "women": "football-feminin.html"}
+    items = ", ".join('<a href="%s" style="color:var(--accent)">%s</a>' % (rel[k], esc(L[k])) for k in ("scores", "table", "radio", "tv", "news", "women") if k != key)
     parts.append('<p>%s %s.</p>' % (esc(T[lang]["lead"]), items))
     for x in d.get("extra", []):
         parts.append('<p>%s</p>' % esc(x))
@@ -224,7 +283,7 @@ def build(lang, key, src):
     ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")) + '</script>'
     t = t[:m.start()] + ld + t[m.end():]
     # navigation : mêmes mécanismes que la page française (adresse de l'onglet dans le dossier de la langue)
-    t = rep(t, "const TAB_URL = {};", 'const TAB_URL = { radio: "radio.html", table: "classements.html", tv: "programme-tv.html" };')
+    t = rep(t, "const TAB_URL = {};", 'const TAB_URL = { radio: "radio.html", table: "classements.html", tv: "programme-tv.html", news: "actualites.html", women: "football-feminin.html" };')
     # descriptions affichées quand on change d'onglet : dans la langue de la page (sinon le français revenait dans la balise description)
     i = t.index("const TAB_META"); j = t.index("};", i)
     block = t[i:j]
@@ -289,6 +348,8 @@ def main():
     for lang in LANGS:
         src = open(os.path.join(D, lang, "index.html"), encoding="utf-8").read()
         for key, f in FILES.items():
+            if ONLY and key not in ONLY:
+                continue
             t = build(lang, key, src)
             open(os.path.join(D, lang, f), "w", encoding="utf-8").write(t)
             n += 1

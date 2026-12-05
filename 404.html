@@ -32,5 +32,27 @@ a.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 <a class="alt" href="/classements.html">Classements</a>
 </div>
 </main>
+<script>
+/* Page 404 multilingue : langue prise dans l'adresse (/en/…), sinon dans le navigateur ; français par défaut. */
+(function(){
+var T={
+fr:["Page introuvable","Cette page n’existe pas","Le lien est peut-être erroné ou la page a été déplacée. Retrouve les scores en direct depuis l’accueil.","Retour à l’accueil","Classements"],
+en:["Page not found","This page doesn’t exist","The link may be wrong or the page may have moved. Find live scores from the home page.","Back to home","Standings"],
+es:["Página no encontrada","Esta página no existe","Puede que el enlace sea erróneo o que la página se haya movido. Encuentra los resultados en directo desde el inicio.","Volver al inicio","Clasificaciones"],
+it:["Pagina non trovata","Questa pagina non esiste","Il link potrebbe essere errato o la pagina potrebbe essere stata spostata. Trova i risultati in diretta dalla home.","Torna alla home","Classifiche"],
+nl:["Pagina niet gevonden","Deze pagina bestaat niet","De link klopt misschien niet of de pagina is verplaatst. Vind de live uitslagen via de startpagina.","Terug naar start","Standen"],
+de:["Seite nicht gefunden","Diese Seite existiert nicht","Der Link ist möglicherweise falsch oder die Seite wurde verschoben. Die Live-Ergebnisse findest du auf der Startseite.","Zur Startseite","Tabellen"],
+ar:["الصفحة غير موجودة","هذه الصفحة غير موجودة","ربما يكون الرابط خاطئاً أو تم نقل الصفحة. تجد النتائج المباشرة في الصفحة الرئيسية.","العودة إلى الرئيسية","الترتيب"]};
+var m=/^\/(en|es|it|nl|de|ar)(\/|$)/.exec(location.pathname),L=m?m[1]:null;
+if(!L){var n=((navigator.languages&&navigator.languages[0])||navigator.language||"fr").slice(0,2).toLowerCase();L=T[n]?n:"fr";}
+if(L==="fr")return;
+var d=T[L],pre="/"+L+"/",h=document.documentElement;
+h.lang=L;h.dir=L==="ar"?"rtl":"ltr";
+document.title=d[0]+" | FootLive Pro";
+document.querySelector("h1").textContent=d[1];
+document.querySelector("main p").textContent=d[2];
+var a=document.querySelectorAll(".btns a");a[0].textContent=d[3];a[0].href=pre;a[1].textContent=d[4];a[1].href=pre+"classements.html";
+})();
+</script>
 </body>
 </html>
