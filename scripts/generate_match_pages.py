@@ -454,7 +454,7 @@ def nav_html(lang, active="mj"):
         elif key == "clubs": href, new = p + "/#clubs", D.get(label, label)
         elif key == "buteurs": href, new = p + "/#buteurs", D.get(label, label)
         elif key == "sel": href, new = p + "/selections.html", _sel_label(lang) or label
-        else: href, new = (p if key in ("tv", "radio", "table") else "") + ROOT_PAGES.get(key, "/"), D.get(label, label)   # Radio, Classements, Programme TV : pages traduites (/en/radio.html…)
+        else: href, new = (p if key in ("tv", "radio", "table", "news", "women") else "") + ROOT_PAGES.get(key, "/"), D.get(label, label)   # Radio, Classements, Programme TV : pages traduites (/en/radio.html…)
         a = re.sub(r'href="[^"]*"', 'href="%s"' % href, a, count=1)
         a = re.sub(r'(</span>)[^<]*(</a>)', lambda m: m.group(1) + esc(new) + m.group(2), a, count=1)
         if key == "mj":
@@ -893,7 +893,7 @@ def build_hub(items, today, upcoming, lang, others=(), yday=(), gen_ms=0):
 <p>{esc(t['h_intro'])}</p>
 {tabs_html}{fbar_html}
 {days_html}
-<div class="chips"><a href="{pre}/programme-tv.html">{esc(t['c_tv'])}</a><a href="{pre}/classements.html">{esc(t['c_table'])}</a><a href="{pre}/radio.html">{esc(t['c_radio'])}</a><a href="/actualites.html">{esc(t['c_news'])}</a><a href="{pre}/">{esc(t['c_scores'])}</a></div>
+<div class="chips"><a href="{pre}/programme-tv.html">{esc(t['c_tv'])}</a><a href="{pre}/classements.html">{esc(t['c_table'])}</a><a href="{pre}/radio.html">{esc(t['c_radio'])}</a><a href="{pre}/actualites.html">{esc(t['c_news'])}</a><a href="{pre}/">{esc(t['c_scores'])}</a></div>
 {seo}
 </main>
 """

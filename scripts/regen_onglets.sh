@@ -7,4 +7,5 @@ python3 scripts/internalize_js.py
 [ -f make_tab_pages.py ] && python3 make_tab_pages.py
 [ -f make_lang_tab_pages.py ] && python3 make_lang_tab_pages.py
 [ -f make_selections_page.py ] && python3 make_selections_page.py
+[ -f scripts/make_legal_pages.py ] && python3 scripts/make_legal_pages.py
 python3 scripts/externalize_js.py
