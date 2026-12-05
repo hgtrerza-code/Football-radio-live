@@ -66,10 +66,6 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
     de: { back: "Start", share: "Teilen", sum: "Überblick", lu: "Aufstellungen", stats: "Statistiken", comm: "Kommentar", info: "Infos", ev: "Spielereignisse", none: "Noch keine Ereignisse.", nolu: "Aufstellungen noch nicht verfügbar.", nost: "Statistiken noch nicht verfügbar.", nocm: "Kein Kommentar zu diesem Spiel.", live: "LIVE", ft: "Beendet", ko: "Anpfiff", err: "Spiel konnte nicht geladen werden. Bitte gleich erneut versuchen.", venue: "Stadion", att: "Zuschauer", ref: "Schiedsrichter", date: "Datum", poss: "Ballbesitz", shots: "Schüsse", sot: "Schüsse aufs Tor", corners: "Ecken", fouls: "Fouls", yc: "Gelbe Karten", rc: "Rote Karten", off: "Abseits", saves: "Paraden", pass: "Pässe", start: "Startelf", sub: "Bank", fav: "Diesem Team folgen" },
     ar: { back: "الرئيسية", share: "مشاركة", sum: "الملخص", lu: "التشكيلات", stats: "الإحصائيات", comm: "التعليق", info: "معلومات", ev: "أحداث المباراة", none: "لا أحداث بعد.", nolu: "التشكيلات غير متاحة بعد.", nost: "الإحصائيات غير متاحة بعد.", nocm: "لا تعليق لهذه المباراة.", live: "مباشر", ft: "انتهت", ko: "صافرة البداية", err: "تعذّر تحميل المباراة. حاول مجدداً بعد قليل.", venue: "الملعب", att: "الحضور", ref: "الحكم", date: "التاريخ", poss: "الاستحواذ", shots: "التسديدات", sot: "على المرمى", corners: "ركنيات", fouls: "أخطاء", yc: "بطاقات صفراء", rc: "بطاقات حمراء", off: "تسلل", saves: "تصديات", pass: "تمريرات", start: "التشكيلة الأساسية", sub: "البدلاء", fav: "تابع هذا الفريق" }
   }[L];
-  var PT = {"fr": "Match en direct", "en": "Live match", "es": "Partido en directo", "it": "Partita in diretta", "nl": "Live wedstrijd", "de": "Live-Spiel", "ar": "مباراة مباشرة"}[L], PM = {"fr": "Score, buts, compositions, statistiques et commentaires du match en direct sur FootLive Pro.", "en": "Live score, goals, lineups, stats and commentary on FootLive Pro.", "es": "Marcador, goles, alineaciones, estadísticas y comentarios en directo en FootLive Pro.", "it": "Risultato, gol, formazioni, statistiche e commento in diretta su FootLive Pro.", "nl": "Live score, doelpunten, opstellingen, statistieken en commentaar op FootLive Pro.", "de": "Live-Ergebnis, Tore, Aufstellungen, Statistiken und Kommentar auf FootLive Pro.", "ar": "النتيجة والأهداف والتشكيلات والإحصائيات والتعليق المباشر على FootLive Pro."}[L], CN = {"English Premier League": ["Premier League (Angleterre)", "English Premier League", "Premier League (Inglaterra)", "Premier League (Inghilterra)", "Premier League (Engeland)", "Premier League (England)", "الدوري الإنجليزي الممتاز"], "Spanish LALIGA": ["Liga (Espagne)", "Spanish LALIGA", "LaLiga (España)", "Liga (Spagna)", "LaLiga (Spanje)", "LaLiga (Spanien)", "الدوري الإسباني"], "Italian Serie A": ["Serie A (Italie)", "Italian Serie A", "Serie A (Italia)", "Serie A (Italia)", "Serie A (Italië)", "Serie A (Italien)", "الدوري الإيطالي"], "German Bundesliga": ["Bundesliga (Allemagne)", "German Bundesliga", "Bundesliga (Alemania)", "Bundesliga (Germania)", "Bundesliga (Duitsland)", "Bundesliga (Deutschland)", "الدوري الألماني"], "French Ligue 1": ["Ligue 1 (France)", "French Ligue 1", "Ligue 1 (Francia)", "Ligue 1 (Francia)", "Ligue 1 (Frankrijk)", "Ligue 1 (Frankreich)", "الدوري الفرنسي"], "Portuguese Primeira Liga": ["Liga Portugal", "Portuguese Primeira Liga", "Liga Portugal", "Liga Portugal", "Liga Portugal", "Liga Portugal", "الدوري البرتغالي"], "Dutch Eredivisie": ["Eredivisie (Pays-Bas)", "Dutch Eredivisie", "Eredivisie (Países Bajos)", "Eredivisie (Paesi Bassi)", "Eredivisie", "Eredivisie (Niederlande)", "الدوري الهولندي"], "UEFA Champions League": ["Ligue des champions", "UEFA Champions League", "Liga de Campeones", "Champions League", "Champions League", "Champions League", "دوري أبطال أوروبا"], "UEFA Europa League": ["Ligue Europa", "UEFA Europa League", "Liga Europa", "Europa League", "Europa League", "Europa League", "الدوري الأوروبي"], "UEFA Conference League": ["Ligue Conférence", "UEFA Conference League", "Liga Conferencia", "Conference League", "Conference League", "Conference League", "دوري المؤتمر الأوروبي"]};
-  function compName(n) { var c = CN[n]; return c ? c[LANGS.indexOf(L)] : n; }
-  document.title = PT + " | FootLive Pro";
-  var md = document.querySelector('meta[name="description"]'); if (md) md.content = PM;
   var $ = function (s) { return document.querySelector(s); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   $("#back").textContent = "← " + D.back; $("#share").textContent = "↗ " + D.share;
@@ -125,7 +121,7 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
     var stTxt = state === "in" ? '<span class="badge">' + D.live + "</span>" + esc(S.clock || "") : state === "post" ? esc(D.ft) : esc(D.ko + (when ? " · " + when : ""));
     var f = favs(), fh = f.indexOf(th) >= 0, fa = f.indexOf(ta) >= 0;
     var img = function (u) { return u ? '<img alt="" src="' + esc(u) + '">' : '<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">'; };
-    el.innerHTML = '<div class="hero"><div class="comp">' + esc(compName(S.lg || "")) + '</div><div class="row">' +
+    el.innerHTML = '<div class="hero"><div class="comp">' + esc(S.lg || "") + '</div><div class="row">' +
       '<div class="tm">' + img(S.home.logo) + '<span>' + esc(th) + '</span><button class="fav ' + (fh ? "on" : "") + '" data-t="' + esc(th) + '" title="' + esc(D.fav) + '">' + (fh ? "★" : "☆") + '</button></div>' +
       '<div class="sc">' + (state === "pre" ? "–" : esc(S.home.score || 0) + " - " + esc(S.away.score || 0)) + '</div>' +
       '<div class="tm">' + img(S.away.logo) + '<span>' + esc(ta) + '</span><button class="fav ' + (fa ? "on" : "") + '" data-t="' + esc(ta) + '" title="' + esc(D.fav) + '">' + (fa ? "★" : "☆") + '</button></div>' +
@@ -145,14 +141,56 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
     el.innerHTML = tabs + content;
   }
   function render() { paintHero(); paintBody(); }
+  /* ===== Traduction des événements (la source ESPN les envoie en anglais). Type inconnu : texte d'origine conservé. ===== */
+  var LI = LANGS.indexOf(L);   /* ordre : fr, en, es, it, nl, de, ar */
+  var EVT = [
+    [/own goal/, "But contre son camp|Own goal|Gol en propia puerta|Autogol|Eigen doelpunt|Eigentor|هدف عكسي"],
+    [/penalty.*(saved|missed)/, "Penalty manqué|Penalty missed|Penalti fallado|Rigore sbagliato|Strafschop gemist|Elfmeter verschossen|ركلة جزاء ضائعة"],
+    [/penalty.*scored/, "But sur penalty|Penalty scored|Gol de penalti|Gol su rigore|Doelpunt uit strafschop|Elfmetertor|هدف من ركلة جزاء"],
+    [/(no goal|goal.*(disallow|cancel))/, "But refusé|Goal disallowed|Gol anulado|Gol annullato|Doelpunt afgekeurd|Tor aberkannt|هدف ملغى"],
+    [/^goal/, "But|Goal|Gol|Gol|Doelpunt|Tor|هدف"],
+    [/yellow.*red|second yellow/, "Deuxième carton jaune, expulsion|Second yellow card|Segunda amarilla|Doppia ammonizione|Tweede gele kaart|Gelb-Rot|إنذار ثانٍ وطرد"],
+    [/red card/, "Carton rouge|Red card|Tarjeta roja|Cartellino rosso|Rode kaart|Rote Karte|بطاقة حمراء"],
+    [/yellow card/, "Carton jaune|Yellow card|Tarjeta amarilla|Cartellino giallo|Gele kaart|Gelbe Karte|بطاقة صفراء"],
+    [/substitution/, "Remplacement|Substitution|Cambio|Sostituzione|Wissel|Auswechslung|تبديل"],
+    [/start 2nd half|second half begins/, "Début de la 2e mi-temps|Second half begins|Comienza la segunda parte|Inizia il secondo tempo|Start tweede helft|Beginn der 2. Halbzeit|بداية الشوط الثاني"],
+    [/halftime|half time|first half ends/, "Mi-temps|Half time|Descanso|Intervallo|Rust|Halbzeit|نهاية الشوط الأول"],
+    [/end delay|delay over/, "Reprise du jeu|Play resumes|Se reanuda el juego|Il gioco riprende|Spel hervat|Spiel läuft wieder|استئناف اللعب"],
+    [/injury/, "Jeu arrêté : blessure|Stoppage: injury|Juego detenido por lesión|Gioco fermo per infortunio|Spel stilgelegd: blessure|Unterbrechung: Verletzung|توقف بسبب إصابة"],
+    [/start delay|delay in match/, "Jeu interrompu|Play stopped|Juego detenido|Gioco interrotto|Spel stilgelegd|Spielunterbrechung|توقف اللعب"],
+    [/var\b|video (assistant|review)/, "Décision VAR|VAR review|Revisión del VAR|Controllo VAR|VAR-controle|VAR-Überprüfung|مراجعة الفيديو"],
+    [/^corner/, "Corner|Corner|Córner|Calcio d'angolo|Hoekschop|Ecke|ركلة ركنية"],
+    [/^offside/, "Hors-jeu|Offside|Fuera de juego|Fuorigioco|Buitenspel|Abseits|تسلل"],
+    [/^foul/, "Faute|Foul|Falta|Fallo|Overtreding|Foul|خطأ"],
+    [/shot on target|attempt saved/, "Tir arrêté|Shot saved|Disparo parado|Tiro parato|Schot gered|Schuss gehalten|تسديدة تم التصدي لها"],
+    [/shot off target|attempt missed/, "Tir non cadré|Shot off target|Disparo desviado|Tiro fuori|Schot naast|Schuss daneben|تسديدة خارج المرمى"],
+    [/shot blocked|attempt blocked/, "Tir contré|Shot blocked|Disparo bloqueado|Tiro respinto|Schot geblokt|Schuss geblockt|تسديدة تم اعتراضها"],
+    [/kickoff|first half begins/, "Coup d'envoi|Kick-off|Comienza el partido|Calcio d'inizio|Aftrap|Anpfiff|صافرة البداية"],
+    [/full time|match ends|end regular time|second half ends/, "Fin du match|Full time|Final del partido|Fine partita|Einde wedstrijd|Spielende|نهاية المباراة"]
+  ];
+  function evLabel(type, text) {
+    var keys = [String(type || "").toLowerCase(), String(text || "").toLowerCase()];
+    /* blessure : le type dit seulement « Start Delay », la cause est dans le texte */
+    if (/delay/.test(keys[0]) && !/end|over/.test(keys[0]) && /injury/.test(keys[1])) keys.shift();
+    for (var k = 0; k < keys.length; k++) for (var i = 0; i < EVT.length; i++) if (keys[k] && EVT[i][0].test(keys[k])) return EVT[i][1].split("|")[LI];
+    return "";
+  }
+  function evLine(e) {   /* « libellé — joueurs » ; "" si l'événement n'est pas reconnu */
+    var type = (e.type && e.type.text) || "", text = e.text || e.shortText || "", label = evLabel(type, text);
+    if (!label) return "";
+    var who = (e.participants || []).map(function (p) { return p.athlete && p.athlete.displayName; }).filter(Boolean);
+    if (/substitution/i.test(type) && who.length > 1) return label + " — ⬆ " + who[0] + " ⬇ " + who[1];
+    if (!who.length) { var m = String(text).match(/injury (?:to )?([^().]+?) \(/i); if (m) who = [m[1]]; }
+    if (e.scoringPlay || /goal|penalty/i.test(type)) who = who.slice(0, 1);
+    return label + (who.length ? " — " + who.join(", ") : "");
+  }
   function tSum(th, ta) {
     var ev = (data.keyEvents || []).filter(function (e) { return e.type && !/kickoff|halftime|end/i.test(e.type.text || "") || e.scoringPlay; });
     if (!ev.length) return '<div class="box"><h3>' + esc(D.ev) + '</h3><div class="empty">' + esc(D.none) + "</div></div>";
     var icon = function (e) { var t = ((e.type && e.type.text) || "") + (e.scoringPlay ? " goal" : ""); return /goal|penalty - scored/i.test(t) ? "⚽" : /red/i.test(t) ? "🟥" : /yellow/i.test(t) ? "🟨" : /substitution/i.test(t) ? "🔁" : /var/i.test(t) ? "📺" : "•"; };
     return '<div class="box"><h3>' + esc(D.ev) + "</h3>" + ev.map(function (e) {
-      var who = (e.participants || []).map(function (p) { return p.athlete && p.athlete.displayName; }).filter(Boolean).join(", ");
       var tm = e.team ? (String(e.team.id) === String((th.id)) ? th.displayName : String(e.team.id) === String(ta.id) ? ta.displayName : e.team.displayName) : "";
-      return '<div class="ev"><b>' + esc((e.clock && e.clock.displayValue) || "") + "</b><span>" + icon(e) + "</span><span>" + esc(e.shortText || e.text || (e.type && e.type.text) || "") + (who && String(e.shortText || e.text || "").indexOf(who) < 0 ? " — " + esc(who) : "") + (tm ? " <small>(" + esc(tm) + ")</small>" : "") + "</span></div>";
+      return '<div class="ev"><b>' + esc((e.clock && e.clock.displayValue) || "") + "</b><span>" + icon(e) + "</span><span>" + esc(evLine(e) || e.shortText || e.text || (e.type && e.type.text) || "") + (tm ? " <small>(" + esc(tm) + ")</small>" : "") + "</span></div>";
     }).join("") + "</div>";
   }
   function tLu() {
@@ -177,7 +215,7 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
   }
   function tComm() {
     var cm = data.commentary || []; if (!cm.length) return '<div class="empty">' + esc(D.nocm) + "</div>";
-    return '<div class="box cm">' + cm.slice(0, 80).map(function (c) { return "<div><b>" + esc((c.time && c.time.displayValue) || "") + "</b>" + esc(c.text || "") + "</div>"; }).join("") + "</div>";
+    return '<div class="box cm">' + cm.slice(0, 80).map(function (c) { return "<div><b>" + esc((c.time && c.time.displayValue) || "") + "</b>" + esc((L !== "en" && c.play && evLine(c.play)) || c.text || "") + "</div>"; }).join("") + "</div>";
   }
   function tInfo(c) {
     var gi = data.gameInfo || {}, v = gi.venue || c.venue || {}, off = (gi.officials || [])[0];
