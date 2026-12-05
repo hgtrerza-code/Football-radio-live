@@ -55,7 +55,10 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
   var Q = new URLSearchParams(location.search), ID = (Q.get("id") || "").replace(/\D/g, ""), SLUG = (Q.get("slug") || "all").replace(/[^a-z0-9.\-_]/gi, "");
   var PROXY = "https://footlive.hgtrerza.workers.dev/", ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/";
   var LANGS = ["fr", "en", "es", "it", "nl", "de", "ar"], nav = (navigator.language || "fr").slice(0, 2);
-  var L = LANGS.indexOf(Q.get("lang")) >= 0 ? Q.get("lang") : (LANGS.indexOf(nav) >= 0 ? nav : "fr");
+  /* ancien lien sans ?lang : on reprend la langue de la page du site d'où l'on vient */
+  var from = "";
+  try { var R = new URL(document.referrer); if (R.origin === location.origin) from = (R.pathname.match(/^\/(en|es|it|nl|de|ar)\//) || [0, /^\/(matchs\/|matchs-du-jour)/.test(R.pathname) ? "fr" : ""])[1]; } catch (e) { }
+  var L = LANGS.indexOf(Q.get("lang")) >= 0 ? Q.get("lang") : from || (LANGS.indexOf(nav) >= 0 ? nav : "fr");
   document.documentElement.lang = L; if (L === "ar") document.documentElement.dir = "rtl";
   var D = {
     fr: { back: "Accueil", share: "Partager", sum: "Résumé", lu: "Compos", stats: "Stats", comm: "Commentaires", info: "Infos", ev: "Événements du match", none: "Pas encore d'événement.", nolu: "Compositions pas encore disponibles.", nost: "Statistiques pas encore disponibles.", nocm: "Pas de commentaires pour ce match.", live: "DIRECT", ft: "Terminé", ko: "Coup d'envoi", err: "Impossible de charger ce match. Réessayez dans un instant.", venue: "Stade", att: "Affluence", ref: "Arbitre", date: "Date", poss: "Possession", shots: "Tirs", sot: "Tirs cadrés", corners: "Corners", fouls: "Fautes", yc: "Cartons jaunes", rc: "Cartons rouges", off: "Hors-jeu", saves: "Arrêts", pass: "Passes", start: "Titulaires", sub: "Remplaçants", fav: "Suivre cette équipe" },
@@ -103,6 +106,7 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
   }
   function applyS(n) {
     if (!n) return;
+    if (qn("lg")) n.lg = qn("lg");   /* nom de compétition déjà traduit, transmis par le lien */
     if (S) {
       if (rank(n.state) < rank(S.state)) return;
       if (rank(n.state) === rank(S.state) && n.state === "in" && tot(n) < tot(S)) return;
