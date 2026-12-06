@@ -795,8 +795,36 @@ function rx(){
   RX=new RegExp("(^|[^A-Za-z0-9\\u00C0-\\u024F])("+keys.join("|")+")(?=$|[^A-Za-z0-9\\u00C0-\\u024F])","g");
   return RX;
 }
+/* Bandeau défilant du haut : compétitions, états des matchs, équipes et résumé du jour en arabe. */
+var TKC={"Espagne":"إسبانيا","Pays-Bas":"هولندا","Angleterre":"إنجلترا","Écosse":"اسكتلندا","Pays de Galles":"ويلز","Irlande du Nord":"أيرلندا الشمالية","Allemagne":"ألمانيا","France":"فرنسا","Italie":"إيطاليا","Portugal":"البرتغال","Brésil":"البرازيل","Maroc":"المغرب","Belgique":"بلجيكا","Turquie":"تركيا","Argentine":"الأرجنتين","États-Unis":"الولايات المتحدة","Canada":"كندا","Mexique":"المكسيك","Japon":"اليابان","Arabie saoudite":"السعودية","Égypte":"مصر","Algérie":"الجزائر","Tunisie":"تونس","Afrique du Sud":"جنوب إفريقيا","Nigeria":"نيجيريا","Europe":"أوروبا","Suisse":"سويسرا","Autriche":"النمسا","Danemark":"الدنمارك","Suède":"السويد","Norvège":"النرويج","Pologne":"بولندا","Grèce":"اليونان","Russie":"روسيا","Ukraine":"أوكرانيا","Colombie":"كولومبيا","Chili":"تشيلي","Uruguay":"الأوروغواي","Paraguay":"باراغواي","Pérou":"بيرو","Équateur":"الإكوادور","Venezuela":"فنزويلا","Bolivie":"بوليفيا","Irlande":"أيرلندا","Australie":"أستراليا","Corée du Sud":"كوريا الجنوبية","Chine":"الصين","Qatar":"قطر","Émirats arabes unis":"الإمارات","Inde":"الهند","Indonésie":"إندونيسيا","Thaïlande":"تايلاند","Israël":"إسرائيل","Croatie":"كرواتيا","Serbie":"صربيا","Roumanie":"رومانيا","Tchéquie":"التشيك","Monde":"العالم","Afrique":"إفريقيا","Asie":"آسيا","Océanie":"أوقيانوسيا","Amérique du Nord":"أمريكا الشمالية","Amérique du Sud":"أمريكا الجنوبية"};
+var TKF={"Angleterre · Premier League":"الدوري الإنجليزي الممتاز","Espagne · LaLiga":"الدوري الإسباني","Allemagne · Bundesliga":"الدوري الألماني","Italie · Serie A":"الدوري الإيطالي","France · Ligue 1":"الدوري الفرنسي","France · Ligue 2":"الدوري الفرنسي الدرجة الثانية","Maroc · Botola Pro":"البطولة المغربية","Portugal · Liga Portugal (Primeira Liga)":"الدوري البرتغالي","Pays-Bas · Eredivisie":"الدوري الهولندي","Belgique · Jupiler Pro League":"الدوري البلجيكي","Turquie · Süper Lig":"الدوري التركي","Arabie saoudite · Saudi Pro League":"دوري روشن السعودي","Égypte · Premier League égyptienne":"الدوري المصري الممتاز","Algérie · Ligue 1":"الدوري الجزائري","Tunisie · Ligue 1":"الدوري التونسي"};
+var TKB={"UEFA Champions League":"دوري أبطال أوروبا","Champions League":"دوري الأبطال","Ligue des champions":"دوري الأبطال","UEFA Europa League":"الدوري الأوروبي","Europa League":"الدوري الأوروبي","UEFA Europa Conference League":"دوري المؤتمر","UEFA Conference League":"دوري المؤتمر","Conference League":"دوري المؤتمر","UEFA Nations League":"دوري الأمم الأوروبية","FIFA World Cup":"كأس العالم","World Cup":"كأس العالم","FIFA Club World Cup":"كأس العالم للأندية","CAF Champions League":"دوري أبطال إفريقيا","AFC Champions League":"دوري أبطال آسيا","AFC Champions League Elite":"دوري أبطال آسيا للنخبة","CONMEBOL Libertadores":"كوبا ليبرتادوريس","Copa Libertadores":"كوبا ليبرتادوريس","CONMEBOL Sudamericana":"كوبا سود أمريكانا","Copa Sudamericana":"كوبا سود أمريكانا","International Friendly":"مباريات ودية","Friendly":"مباريات ودية","Club Friendly":"مباريات ودية للأندية","FA Cup":"كأس الاتحاد","Carabao Cup (EFL Cup)":"كأس الرابطة","EFL Championship":"دوري الدرجة الأولى","Championship":"دوري الدرجة الأولى","League One":"الدرجة الثالثة","League Two":"الدرجة الرابعة","LaLiga 2":"الدرجة الثانية","2. Bundesliga":"الدرجة الثانية","Serie B":"الدرجة الثانية","Copa del Rey":"كأس الملك","Supercopa de España":"كأس السوبر","DFB-Pokal":"كأس ألمانيا","Coppa Italia":"كأس إيطاليا","Coupe de France":"كأس فرنسا","KNVB Beker":"كأس هولندا","Taça de Portugal":"كأس البرتغال","Premier League":"الدوري الممتاز","Premiership":"الدوري الممتاز","Scottish Premiership":"الدوري الممتاز","Pro League":"دوري المحترفين","Liga MX":"الدوري المكسيكي","MLS":"الدوري الأمريكي","Brasileirão Série A":"الدوري البرازيلي","Liga Profesional Argentina":"الدوري الأرجنتيني","Autres compétitions":"بطولات أخرى"};
+var TKS={"Terminé":"انتهت","Reporté":"مؤجلة","● HT":"● استراحة","● Halftime":"● استراحة","● FT":"● انتهت","matchs aujourd'hui ·":"مباريات اليوم ·","en direct · ⚽":"مباشرة · ⚽","buts marqués":"أهداف مسجلة","الأهداف المسجلة":"أهداف مسجلة"};
+function tkComp(q){
+  if(has.call(TKF,q))return TKF[q];
+  var i=q.indexOf(" · ");
+  if(i<0)return has.call(TKB,q)?TKB[q]:(has.call(TKC,q)?TKC[q]:null);
+  var c=q.slice(0,i),b=q.slice(i+3);
+  if(!has.call(TKC,c))return null;
+  return TKC[c]+" · "+(has.call(TKB,b)?TKB[b]:b);
+}
+function tkText(p,v){
+  var q=v.replace(/\s+/g," ").trim(),r=null;
+  if(!q)return v;
+  if(has.call(TKS,q))r=TKS[q];
+  else if(/^● \d[\d+' ]*$/.test(q))r="● \u2066"+q.slice(2)+"\u2069"; /* minute isolée : 55' et non '55 */
+  else if(p.classList&&p.classList.contains("t-comp"))r=tkComp(q);
+  else{
+    var m=/^(.+?) vs (.+)$/.exec(q);
+    if(m)r=(tr(m[1])||m[1])+" ضد "+(tr(m[2])||m[2]);
+    else r=tr(q);
+  }
+  if(r===null||r===q)return v;
+  return v.match(/^\s*/)[0]+r+v.match(/\s*$/)[0];
+}
 function fixText(n){
   var p=n.parentNode,v=n.nodeValue;
+  if(p&&v&&p.closest&&p.closest(".ticker-item")){var tk=tkText(p,v);if(tk!==v)n.nodeValue=tk;return;}
   if(!p||!v||SKIP[p.nodeName]||!/[A-Za-z\u00C0-\u024F]/.test(v))return;
   var t=tr(v);
   if(t===null){

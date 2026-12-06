@@ -2,6 +2,57 @@
  * Android / Chrome : le bouton ouvre l'invite d'installation du navigateur. iPhone : petite fenêtre avec les étapes.
  * Affiché au plus une fois par visite, et plus jamais après une installation, un refus (×) ou un clic sur « Compris ».
  * Chargé avec <script src="/install-app.js" defer>, après l'écouteur beforeinstallprompt placé dans le <head>. */
+/* Correctif ESPN : les plages « dates=AAAAMMJJ-AAAAMMJJ » renvoient HTTP 400. On les remplace par des requêtes
+ * par mois (ou par jour pour « all », trop volumineux au mois), puis on regroupe et filtre les matchs. */
+(function () {
+  if (!window.fetch || !window.Response) return;
+  var native = window.fetch, RANGE = /([?&])dates=(\d{8})-(\d{8})/, DAY = 86400000;
+  function toDate(s) { return new Date(Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8))); }
+  function ymd(d) { return d.toISOString().slice(0, 10).replace(/-/g, ""); }
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : "", m = url.match(RANGE);
+    if (!m || url.indexOf("scoreboard") < 0) return native.apply(this, arguments);
+    var a = m[2], b = m[3], byDay = /\/all\/scoreboard/.test(url) && toDate(b) - toDate(a) <= 31 * DAY, parts = [];
+    for (var t = +toDate(a); t <= +toDate(b); t += DAY) {
+      var p = ymd(new Date(t)); if (!byDay) p = p.slice(0, 6);
+      if (parts.indexOf(p) < 0) parts.push(p);
+    }
+    var out = [], next = 0, good = null, bad = null;
+    function worker() {
+      if (next >= parts.length) return Promise.resolve();
+      var i = next++, u = url.replace(RANGE, "$1dates=" + parts[i]).replace(/([?&]limit=)\d+/, "$1500");
+      return native.call(window, u, init).then(function (r) {
+        if (!r.ok) { bad = r; return; }
+        return r.json().then(function (j) { out[i] = j; good = j; });
+      }).then(worker);
+    }
+    var pool = []; for (var k = 0; k < 6; k++) pool.push(worker());
+    return Promise.all(pool).then(function () {
+      if (!good) return bad;
+      var events = [], leagues = [], seenE = {}, seenL = {};
+      out.forEach(function (j) {
+        if (!j) return;
+        (j.leagues || []).forEach(function (l) { if (!seenL[l.id]) { seenL[l.id] = 1; leagues.push(l); } });
+        (j.events || []).forEach(function (ev) {
+          var d = String(ev.date || "").slice(0, 10).replace(/-/g, "");
+          if (!seenE[ev.id] && d >= a && d <= b) { seenE[ev.id] = 1; events.push(ev); }
+        });
+      });
+      var body = {}; for (var key in good) body[key] = good[key];
+      body.events = events; if (leagues.length) body.leagues = leagues;
+      return new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } });
+    });
+  };
+})();
+
+/* Arabe (droite à gauche) : espace entre les logos et les noms partout (classements, bandeau, buteurs). */
+(function () {
+  var st = document.createElement("style");
+  // marge des deux côtés : certaines zones (liste des matchs) restent de gauche à droite même en arabe
+  st.textContent = "html[dir=rtl] .standings td.tn img,html[dir=rtl] .ticker-item .t-logo,html[dir=rtl] img.bt-tl,html[dir=rtl] img.cb-tl{margin-left:8px!important;margin-right:8px!important}";
+  document.head.appendChild(st);
+})();
+
 (function () {
   var KEY = "flp_install_done", SEEN = "flp_install_seen", DELAY = 4000, LIFE = 15000;
   function done() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
