@@ -61,9 +61,9 @@ def fetch_json(url, tries=3):
             with urllib.request.urlopen(req, timeout=25) as r:
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
-            # 403 / 404 : inutile de réessayer, on abandonne tout de suite cette URL
+            # 400 / 403 / 404 : inutile de réessayer, on abandonne tout de suite cette URL
             print("  ! échec", url[:110], "->", f"HTTP {e.code}", file=sys.stderr)
-            if e.code in (403, 404) or i == tries - 1:
+            if e.code in (400, 403, 404) or i == tries - 1:
                 return None
             time.sleep(1.5 * (i + 1))
         except Exception as e:  # noqa
@@ -150,18 +150,26 @@ def men_slugs(clubs, leagues):
 
 
 def load_matches(slug_names, days_back=10, days_fwd=14):
-    """Un appel par compétition (période complète) : chaque match arrive avec sa compétition exacte,
-    donc jamais de match féminin ou de division inférieure mélangé aux clubs masculins."""
+    """Un appel par compétition et par mois : chaque match arrive avec sa compétition exacte,
+    donc jamais de match féminin ou de division inférieure mélangé aux clubs masculins.
+    ESPN refuse les plages « dates=début-fin » (HTTP 400) : on demande des mois entiers (AAAAMM),
+    puis on ne garde que la période voulue."""
     today = datetime.now(PARIS).date()
-    d0 = (today - timedelta(days=days_back)).strftime("%Y%m%d")
-    d1 = (today + timedelta(days=days_fwd)).strftime("%Y%m%d")
+    first, last = today - timedelta(days=days_back), today + timedelta(days=days_fwd)
+    months = sorted({(first + timedelta(days=i)).strftime("%Y%m") for i in range((last - first).days + 1)})
 
     def one(slug):
-        return slug, fetch_json(f"{ESPN}/{slug}/scoreboard?dates={d0}-{d1}&limit=1000")
+        events = []
+        for month in months:
+            j = fetch_json(f"{ESPN}/{slug}/scoreboard?dates={month}&limit=500")
+            if j is None:  # un mois manquant : compétition considérée comme non lue
+                return slug, None
+            events += j.get("events") or []
+        return slug, {"events": events}
 
     with ThreadPoolExecutor(max_workers=8) as ex:
         results = list(ex.map(one, list(slug_names)))
-    ok = sum(1 for _, j in results if j)
+    ok = sum(1 for _, j in results if j is not None)
     print(f"{ok}/{len(results)} compétitions lues")
     seen = {}
     for slug, j in results:
@@ -184,7 +192,7 @@ def load_matches(slug_names, days_back=10, days_fwd=14):
                 hs=h.get("score"), as_=a.get("score"), hid=str(ht.get("id") or ""), aid=str(at.get("id") or ""),
                 slug=slug, lg=slug_names[slug],
             )
-    return [m for m in seen.values() if m["start"]]
+    return [m for m in seen.values() if m["start"] and first <= m["start"].date() <= last]
 
 
 def club_matches(club, matches, lg_names, own=()):
