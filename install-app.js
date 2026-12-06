@@ -54,6 +54,10 @@
   st.textContent += "html[dir=rtl] #tb-box th:nth-child(2),html[dir=rtl] #tb-box td:nth-child(2){text-align:right}" +
     "html[dir=rtl] #tb-box th:first-child,html[dir=rtl] #tb-box td:first-child,html[dir=rtl] #tb-box th:nth-child(2),html[dir=rtl] #tb-box td:nth-child(2){width:1%;white-space:nowrap}" +
     "html[dir=rtl] #tb-box td.tn img{margin-right:0!important}";
+  // badge « مباشر » détaché de la minute, et petites icônes détachées du texte
+  st.textContent += "html[dir=rtl] .m-dir{margin-left:6px!important;margin-right:6px!important}" +
+    "html[dir=rtl] .m-live{unicode-bidi:isolate}" +
+    "html[dir=rtl] svg.svgi{margin-left:3px;margin-right:3px}";
   document.head.appendChild(st);
 })();
 

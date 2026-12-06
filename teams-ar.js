@@ -1,6 +1,10 @@
 /* FootLive Pro - noms de clubs en arabe (pages /ar/). v2 : traduction sur TOUTES les pages (accueil, compétitions, classements, programme TV, sélections, matchs du jour...). Remplace seulement le texte exact d'un nom de club ; tout nom absent reste inchangé. Les données internes (favoris, vidéos, liens) ne sont pas modifiées : seul l'affichage change. */
 (function(){
 if((document.documentElement.lang||"").slice(0,2)!=="ar")return;
+/* Page « مباريات اليوم » : badge « مباشر » détaché de la minute. */
+var ST=document.createElement("style");
+ST.textContent="html[dir=rtl] .mm .mt small{margin-top:4px;unicode-bidi:plaintext}html[dir=rtl] .mm .mt .bd{margin-left:3px;margin-right:3px}";
+document.head.appendChild(ST);
 var T={
 "Baylor":"بايلور",
 "CD Estrella Roja":"إستريا روخا",
