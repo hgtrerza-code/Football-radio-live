@@ -149,11 +149,13 @@ function tp(p){
   if(L==='ar'){var xv=X4N[nrm(p)];if(xv!==undefined&&xv!==p)return xv;}
   return null;
 }
+var TL=null;
 function tr(v){
   var t=v.trim();if(!t)return null;
   if(L==='ar'&&CUR){var m1=/^(·\s*)?Ligue 1$/.exec(t);if(m1){var l1=l1Ctx(ctxText(CUR));if(l1)return v.replace(t,(m1[1]||'')+l1);}var ml=/^(·\s*)?Premier League$/.exec(t);if(ml){var lg=lgCtx(ctxText(CUR));if(lg)return v.replace(t,(ml[1]||'')+lg);}}
   var o=T[t];
   if(o===undefined){var tv=tp(t);if(tv!==null)o=tv;}
+  if(o===undefined){if(!TL){TL={};for(var tk0 in T){var lk=tk0.trim().toLowerCase();if(TL[lk]===undefined)TL[lk]=T[tk0];}}var tl=TL[t.toLowerCase()];if(tl!==undefined){o=(L!=='ar'&&t===t.toUpperCase()&&t!==t.toLowerCase())?tl.toUpperCase():tl;}}
   if(o===undefined){
     for(var k in T){if(k.slice(-2)===': '&&t.indexOf(k.trim())===0){o=T[k]+t.slice(k.trim().length).replace(/^\s+/,'');break;}}
   }

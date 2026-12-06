@@ -1091,8 +1091,11 @@ function tr(s){
   if(has.call(XL,l))return XL[l];
   var sl=strip(q).toLowerCase();
   if(sl!==l){if(has.call(L,sl))return L[sl];if(has.call(XL,sl))return XL[sl];}
+  /* Dernier recours : clubs marocains écrits autrement (Maghreb/Moghrib Tétouan, etc.) */
+  if(sl.length<45){for(var mi=0;mi<MK.length;mi++){if(MK[mi][0].test(sl))return MK[mi][1];}}
   return null;
 }
+var MK=[[/\btetouan\b/,"المغرب التطواني"],[/\bzemamra\b/,"نهضة الزمامرة"],[/\bberrechid\b/,"يوسفية برشيد"],[/\boujda\b/,"مولودية وجدة"],[/\bdcheira\b/,"أولمبيك الدشيرة"],[/\bsoualem\b/,"شباب السوالم"],[/\bkhouribga\b/,"أولمبيك خريبكة"],[/\bjadidi\b/,"الدفاع الحسني الجديدي"],[/\bsafi\b/,"أولمبيك آسفي"],[/\btang(?:er|ier)\b/,"اتحاد طنجة"],[/\bkawkab\b/,"الكوكب الرياضي المراكشي"],[/\btouarga\b/,"إتحاد تواركة"],[/\bagadir\b/,"حسنية أغادير"],[/\bberkane\b/,"نهضة بركان"],[/\bmohammedia\b/,"شباب المحمدية"],[/\byacoub\b/,"اتحاد يعقوب المنصور"],[/\boued ?-?zem\b/,"رابيد وادي زم"]];
 /* Zones où le nom du club est au milieu d'une phrase (BUT ! X 1-0 Y, titres de buteurs, stats...) */
 var PART=".sn-text,.tm,.pitch-teams,.sm-teams,.d-head,.d-h2h,.d-lineups h4,h4,caption";
 var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1,OPTION:1,TITLE:1};
