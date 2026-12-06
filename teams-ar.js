@@ -6,6 +6,165 @@ var ST=document.createElement("style");
 ST.textContent="html[dir=rtl] .mm .mt small{margin-top:4px;unicode-bidi:plaintext}html[dir=rtl] .mm .mt .bd{margin-left:3px;margin-right:3px}";
 document.head.appendChild(ST);
 var T={
+"1. FC Heidenheim 1846":"هايدنهايم",
+"ABB":"إيه بي بي",
+"AC Horsens":"هورسنس",
+"AEK Athens":"إيه إي كيه أثينا",
+"AFC Fylde":"فيلدي",
+"ASKO Kara":"أسكو كارا",
+"Académico de Viseu":"أكاديميكو فيزو",
+"Adelaide United FC":"أديلايد يونايتد",
+"Albacete":"ألباسيتي",
+"Always Ready":"أولويز ريدي",
+"América de Cali":"أمريكا دي كالي",
+"Aris":"أريس",
+"Arsenal Sarandi":"أرسنال ساراندي",
+"Associação Black Bulls":"بلاك بولز",
+"Asteras Tripoli":"أستيراس تريبوليس",
+"Atlanta":"أتلانتا",
+"Atlético Bucaramanga":"أتلتيكو بوكارامانغا",
+"Atlético Madrid":"أتلتيكو مدريد",
+"Austria Lustenau":"أوستريا لوستيناو",
+"Austria Vienna":"أوستريا فيينا",
+"Barcelona SC":"برشلونة غواياكيل",
+"Barnet":"بارنت",
+"Blackpool":"بلاكبول",
+"Bolívar":"بوليفار",
+"Brøndby IF":"بروندبي",
+"CD FAS":"فاس",
+"Canada":"كندا",
+"Catanzaro":"كاتانزارو",
+"Charlotte FC":"شارلوت",
+"Chennaiyin FC":"تشيناييان",
+"Churchill Brothers":"تشرشل براذرز",
+"Club Sportif Sfaxien":"النادي الصفاقسي",
+"Cobresal":"كوبريسال",
+"Colo Colo":"كولو كولو",
+"Colombe Sportiv Du Dja Et Lobo":"كولومب سبورتيف دو جا إي لوبو",
+"Columbus Crew":"كولومبوس كرو",
+"Coquimbo Unido":"كوكيمبو يونيدو",
+"Cornell":"كورنيل",
+"Crewe Alexandra":"كرو ألكسندرا",
+"Cruz Azul":"كروز أزول",
+"Delfín":"دلفين",
+"Deportivo Armenio":"ديبورتيفو أرمينيو",
+"Deportivo Cali":"ديبورتيفو كالي",
+"Deportivo Cuenca":"ديبورتيفو كوينكا",
+"Deportivo Madryn":"ديبورتيفو مادرين",
+"Deportivo Mixco":"ديبورتيفو ميكسكو",
+"Deportivo San Pedro":"ديبورتيفو سان بيدرو",
+"Dinamo Moscow":"دينامو موسكو",
+"Empoli":"إمبولي",
+"Esperance Sportive de Tunis":"الترجي الرياضي التونسي",
+"Estrela":"إستريلا",
+"F.C. København":"كوبنهاغن",
+"FC Den Bosch":"دين بوش",
+"FC Eindhoven":"آيندهوفن إف سي",
+"FC Emmen":"إيمن",
+"FC Famalicao":"فاماليكاو",
+"FC Midtjylland":"ميتييلاند",
+"FC Motagua":"موتاغوا",
+"FC Nordsjælland":"نوردشيلاند",
+"FC Nouadhibou":"نواذيبو",
+"FC Volendam":"فولندام",
+"Fagiano Okayama":"فاجيانو أوكاياما",
+"Fakel Voronezh":"فاكل فورونيج",
+"Fredrikstad":"فريدريكستاد",
+"GV San José":"خي في سان خوسيه",
+"Genclerbirligi":"غنجلربيرليغي",
+"Guabirá":"غواباريه",
+"Hamarkameratene":"هامركاميراتيني",
+"Hellas Verona":"هيلاس فيرونا",
+"Heracles Almelo":"هيراكليس ألميلو",
+"Horoya":"هورويا",
+"IK Start":"ستارت",
+"Internacional Santa Tecla":"إنترناسيونال سانتا تيكلا",
+"Iraklis":"إيراكليس",
+"Isidro Metapán":"إيسيدرو ميتابان",
+"Jamaica":"جامايكا",
+"Jong Ajax":"يونغ أياكس",
+"KFUM Oslo":"كيه إف يو إم أوسلو",
+"Kalamata":"كالاماتا",
+"Kansas":"كانساس",
+"Kansas City":"كانساس سيتي",
+"Kashiwa Reysol":"كاشيوا ريسول",
+"Kerala Blasters FC":"كيرالا بلاسترز",
+"Kifisia":"كيفيسيا",
+"Kongsvinger":"كونغسفينغر",
+"Krasnodar":"كراسنودار",
+"Kristiansund BK":"كريستيانسوند",
+"Levadiakos":"ليفادياكوس",
+"Lillestrom":"ليلستروم",
+"Luis Ángel Firpo":"لويس أنخيل فيربو",
+"Luton Town":"لوتون تاون",
+"Lyngby Boldklub":"لينغبي",
+"Macará":"ماكارا",
+"Marshall":"مارشال",
+"Melbourne Victory":"ملبورن فيكتوري",
+"Millonarios":"ميلوناريوس",
+"New England Revolution":"نيو إنغلاند ريفوليوشن",
+"NorthEast United FC":"نورث إيست يونايتد",
+"Notre Dame":"نوتردام",
+"O'Higgins":"أوهيغينز",
+"OFI Crete":"أو إف آي كريت",
+"Odense Boldklub":"أودنسه",
+"Orense":"أورينسي",
+"PAOK":"باوك",
+"Palermo":"باليرمو",
+"Palmeiras":"بالميراس",
+"Panathinaikos":"باناثينايكوس",
+"Petro de Luanda":"بترو لواندا",
+"Plymouth Argyle":"بليموث أرغايل",
+"Plymouth Parkway":"بليموث باركواي",
+"Preston North End":"بريستون نورث إند",
+"Purdue":"بيردو",
+"Pyramids FC":"بيراميدز",
+"RC Celta Fortuna":"سيلتا فورتونا",
+"Richards Bay FC":"ريتشاردز باي",
+"Roda JC Kerkrade":"رودا كيركرادي",
+"Rostov":"روستوف",
+"Rubin Kazan":"روبين كازان",
+"Réal Bamako":"ريال باماكو",
+"SC Cambuur":"كامبور",
+"SK Brann":"برون",
+"SK Sturm Graz":"شتورم غراتس",
+"SV Darmstadt 98":"دارمشتات",
+"SV Elversberg":"إلفرسبيرغ",
+"SV Josko Ried":"ريد",
+"Salisbury FC":"سالزبري",
+"Samsunspor":"سامسون سبور",
+"Sandefjord":"ساندفيورد",
+"Sanfrecce Hiroshima":"سانفريتشي هيروشيما",
+"Sarpsborg FK":"ساربسبورغ",
+"Silkeborg IF":"سيلكيبورغ",
+"Simba SC":"سيمبا",
+"Spartak Moscow":"سبارتاك موسكو",
+"Stabaek":"ستابايك",
+"Sydney FC":"سيدني",
+"TS Galaxy FC":"تي إس غالاكسي",
+"Trabzonspor":"طرابزون سبور",
+"Tromso":"ترومسو",
+"Técnico Universitario":"تيكنيكو أونيفرسيتاريو",
+"UCLA":"يو سي إل إيه",
+"UPNFM":"يو بي إن إف إم",
+"US Avellino":"أفيلينو",
+"USM Alger":"اتحاد العاصمة",
+"Universidad Católica":"يونيفرسيداد كاتوليكا",
+"Universidad de Chile":"يونيفرسيداد دي تشيلي",
+"Universidad de Concepción":"يونيفرسيداد دي كونسبسيون",
+"Unión La Calera":"يونيون لا كاليرا",
+"Varbergs BoIS FC":"فاربيرغ",
+"VfB Stuttgart":"شتوتغارت",
+"Virtus Entella":"فيرتوس إنتيلا",
+"Vissel Kobe":"فيسيل كوبي",
+"Vitória de Guimaraes":"فيتوريا غيماريش",
+"Volos NFC":"فولوس",
+"WSG Swarovski Tirol":"سواروفسكي تيرول",
+"Wake Forest":"ويك فورست",
+"Wellington Phoenix":"ويلينغتون فينيكس",
+"Wiliete SC":"ويليتي",
+"Wolfsberger":"فولفسبيرغر",
+"Örgryte IS":"أوريغريته",
 "Baylor":"بايلور",
 "CD Estrella Roja":"إستريا روخا",
 "CD Guastatoya":"غواستاتويا",
@@ -781,12 +940,16 @@ var T={
 };
 var has=Object.prototype.hasOwnProperty,L={},k;
 for(k in T)if(has.call(T,k))L[k.toLowerCase()]=T[k];
+var X={"Eredivisie":"الدوري الهولندي","Süper Lig":"الدوري التركي","J1 League":"الدوري الياباني","J2 League":"الدوري الياباني الدرجة الثانية","Championship":"دوري الدرجة الأولى الإنجليزي","Ligue 2":"الدوري الفرنسي الدرجة الثانية","LaLiga 2":"الدوري الإسباني الدرجة الثانية","Serie B":"الدوري الإيطالي الدرجة الثانية","2. Bundesliga":"الدوري الألماني الدرجة الثانية","FA Cup":"كأس الاتحاد الإنجليزي","MLS":"الدوري الأمريكي","Liga MX":"الدوري المكسيكي","Liga Portugal 2":"الدوري البرتغالي الدرجة الثانية","Eerste Divisie":"الدوري الهولندي الدرجة الثانية","Botola Pro":"البطولة المغربية","Saudi Pro League":"دوري روشن السعودي","Scottish Premiership":"الدوري الاسكتلندي الممتاز","Jupiler Pro League":"الدوري البلجيكي","Ligue des champions":"دوري أبطال أوروبا","Ligue Europa":"الدوري الأوروبي","Ligue Conférence":"دوري المؤتمر الأوروبي","League One":"الدرجة الثالثة الإنجليزية","League Two":"الدرجة الرابعة الإنجليزية","Coppa Italia":"كأس إيطاليا","Copa del Rey":"كأس ملك إسبانيا","DFB-Pokal":"كأس ألمانيا","Coupe de France":"كأس فرنسا","Autres matchs du jour":"مباريات أخرى اليوم","Football — autres compétitions":"كرة القدم — بطولات أخرى","Autres compétitions":"بطولات أخرى","États-Unis":"الولايات المتحدة","Pays-Bas":"هولندا","Angleterre":"إنجلترا","Écosse":"اسكتلندا","Pays de Galles":"ويلز","Irlande du Nord":"أيرلندا الشمالية","Irlande":"أيرلندا","Allemagne":"ألمانيا","Espagne":"إسبانيا","Italie":"إيطاليا","Portugal":"البرتغال","Brésil":"البرازيل","Maroc":"المغرب","Belgique":"بلجيكا","Turquie":"تركيا","Argentine":"الأرجنتين","Canada":"كندا","Mexique":"المكسيك","Japon":"اليابان","Arabie saoudite":"السعودية","Égypte":"مصر","Algérie":"الجزائر","Tunisie":"تونس","Libye":"ليبيا","Afrique du Sud":"جنوب إفريقيا","Cameroun":"الكاميرون","Côte d'Ivoire":"ساحل العاج","Sénégal":"السنغال","Nigeria":"نيجيريا","Ghana":"غانا","Mozambique":"موزمبيق","Mauritania":"موريتانيا","Mauritanie":"موريتانيا","Guinea":"غينيا","Guinée":"غينيا","Togo":"توغو","Suisse":"سويسرا","Autriche":"النمسا","Danemark":"الدنمارك","Suède":"السويد","Norvège":"النرويج","Finlande":"فنلندا","Pologne":"بولندا","Grèce":"اليونان","Russie":"روسيا","Ukraine":"أوكرانيا","Colombie":"كولومبيا","Chili":"تشيلي","Paraguay":"باراغواي","Pérou":"بيرو","Équateur":"الإكوادور","El Salvador":"السلفادور","Venezuela":"فنزويلا","Bolivie":"بوليفيا","Australie":"أستراليا","Corée du Sud":"كوريا الجنوبية","Chine":"الصين","Qatar":"قطر","Émirats arabes unis":"الإمارات","Inde":"الهند","Indonésie":"إندونيسيا","Thaïlande":"تايلاند","Israël":"إسرائيل","Croatie":"كرواتيا","Serbie":"صربيا","Roumanie":"رومانيا","Tchéquie":"التشيك","Slovaquie":"سلوفاكيا","Slovénie":"سلوفينيا","Hongrie":"المجر","Bulgarie":"بلغاريا","Islande":"أيسلندا","Chypre":"قبرص","Albanie":"ألبانيا","Géorgie":"جورجيا","Arménie":"أرمينيا","Azerbaïdjan":"أذربيجان","Kazakhstan":"كازاخستان","Cuba":"كوبا","Costa Rica":"كوستاريكا","Panama":"بنما","Jamaïque":"جامايكا","Haïti":"هايتي","Nouvelle-Zélande":"نيوزيلندا","Afrique":"إفريقيا","Europe":"أوروبا","Asie":"آسيا","Monde":"العالم"};
+var XL={};for(k in X)if(has.call(X,k))XL[k.toLowerCase()]=X[k];
 function tr(s){
   var q=(s||"").replace(/\s+/g," ").trim();
   if(!q)return null;
   if(has.call(T,q))return T[q];
   var l=q.toLowerCase();
-  return has.call(L,l)?L[l]:null;
+  if(has.call(L,l))return L[l];
+  if(has.call(X,q))return X[q];
+  return has.call(XL,l)?XL[l]:null;
 }
 /* Zones où le nom du club est au milieu d'une phrase (BUT ! X 1-0 Y, titres de buteurs, stats...) */
 var PART=".sn-text,.tm,.pitch-teams,.sm-teams,.d-head,.d-h2h,.d-lineups h4,h4,caption";
@@ -826,10 +989,24 @@ function tkText(p,v){
   if(r===null||r===q)return v;
   return v.match(/^\s*/)[0]+r+v.match(/\s*$/)[0];
 }
+/* Dates françaises résiduelles (« Hier : samedi 5 décembre 2026 ») */
+var DJ={lundi:"\u0627\u0644\u0627\u062b\u0646\u064a\u0646",mardi:"\u0627\u0644\u062b\u0644\u0627\u062b\u0627\u0621",mercredi:"\u0627\u0644\u0623\u0631\u0628\u0639\u0627\u0621",jeudi:"\u0627\u0644\u062e\u0645\u064a\u0633",vendredi:"\u0627\u0644\u062c\u0645\u0639\u0629",samedi:"\u0627\u0644\u0633\u0628\u062a",dimanche:"\u0627\u0644\u0623\u062d\u062f"};
+var DM={janvier:"\u064a\u0646\u0627\u064a\u0631","f\u00e9vrier":"\u0641\u0628\u0631\u0627\u064a\u0631",mars:"\u0645\u0627\u0631\u0633",avril:"\u0623\u0628\u0631\u064a\u0644",mai:"\u0645\u0627\u064a\u0648",juin:"\u064a\u0648\u0646\u064a\u0648",juillet:"\u064a\u0648\u0644\u064a\u0648","ao\u00fbt":"\u0623\u063a\u0633\u0637\u0633",septembre:"\u0633\u0628\u062a\u0645\u0628\u0631",octobre:"\u0623\u0643\u062a\u0648\u0628\u0631",novembre:"\u0646\u0648\u0641\u0645\u0628\u0631","d\u00e9cembre":"\u062f\u064a\u0633\u0645\u0628\u0631"};
+var DP={"matchs de foot aujourd'hui":"\u0645\u0628\u0627\u0631\u064a\u0627\u062a \u0643\u0631\u0629 \u0627\u0644\u0642\u062f\u0645 \u0627\u0644\u064a\u0648\u0645",hier:"\u0623\u0645\u0633","aujourd'hui":"\u0627\u0644\u064a\u0648\u0645",demain:"\u063a\u062f\u0627\u064b"};
+var DX=new RegExp("^(\\s*)(?:(Matchs de foot aujourd['\u2019]hui|Hier|Aujourd['\u2019]hui|Demain) : )?("+Object.keys(DJ).join("|")+") (\\d{1,2})(?:er)? ("+Object.keys(DM).join("|").replace(/\u00e9/g,"[\u00e9e]").replace(/\u00fb/g,"[\u00fbu]")+") (\\d{4})(\\s*)$","i");
+function frDate(v){
+  var m=DX.exec(v);if(!m)return null;
+  var mo=DM[m[5].toLowerCase().replace("fevrier","f\u00e9vrier").replace("decembre","d\u00e9cembre").replace("aout","ao\u00fbt")];if(!mo)return null;
+  var pre=m[2]?DP[m[2].toLowerCase().replace("\u2019","'")]+" : ":"";
+  return m[1]+pre+DJ[m[3].toLowerCase()]+" "+m[4]+" "+mo+" "+m[6]+m[7];
+}
 function fixText(n){
   var p=n.parentNode,v=n.nodeValue;
   if(p&&v&&p.closest&&p.closest(".ticker-item")){var tk=tkText(p,v);if(tk!==v)n.nodeValue=tk;return;}
   if(!p||!v||SKIP[p.nodeName]||!/[A-Za-z\u00C0-\u024F]/.test(v))return;
+  var fd=frDate(v);if(fd){n.nodeValue=fd;return;}
+  var fb=/^(\s*)Football \u00b7 (.+?)(\s*)$/.exec(v);
+  if(fb){n.nodeValue=fb[1]+"\u0643\u0631\u0629 \u0627\u0644\u0642\u062f\u0645 \u00b7 "+(tr(fb[2])||fb[2])+fb[3];return;}
   var t=tr(v);
   if(t===null){
     /* « تابع هذا الفريق : X », « كرة القدم · Pays » */
