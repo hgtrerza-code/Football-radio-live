@@ -91,7 +91,28 @@ var CT=[
 [['azerbaijan','azerbaidjan','أذربيجان'],'أذربيجان','الأذربيجاني'],
 [['armenia','armenie','أرمينيا'],'أرمينيا','الأرميني'],
 [['georgia','georgie','جورجيا'],'جورجيا','الجورجي'],
-[['belarus','bielorussie','بيلاروسيا'],'بيلاروسيا','البيلاروسي']
+[['belarus','bielorussie','بيلاروسيا'],'بيلاروسيا','البيلاروسي'],
+[['france','فرنسا'],'فرنسا','الفرنسي'],
+[['ivory coast','cote d\'ivoire','cote d’ivoire','كوت ديفوار','ساحل العاج'],'كوت ديفوار','الإيفواري'],
+[['senegal','السنغال'],'السنغال','السنغالي'],
+[['algeria','algerie','الجزائر'],'الجزائر','الجزائري'],
+[['tunisia','tunisie','تونس'],'تونس','التونسي'],
+[['morocco','maroc','المغرب'],'المغرب','المغربي'],
+[['mali','مالي'],'مالي','المالي'],
+[['cameroon','cameroun','الكاميرون'],'الكاميرون','الكاميروني'],
+[['burkina faso','burkina','بوركينا فاسو'],'بوركينا فاسو','البوركيني'],
+[['guinea','guinee','غينيا'],'غينيا','الغيني'],
+[['togo','توغو'],'توغو','التوغولي'],
+[['benin','bénin','بنين'],'بنين','البنيني'],
+[['niger','النيجر'],'النيجر','النيجري'],
+[['gabon','الغابون'],'الغابون','الغابوني'],
+[['congo','dr congo','rd congo','الكونغو'],'الكونغو','الكونغولي'],
+[['mauritania','mauritanie','موريتانيا'],'موريتانيا','الموريتاني'],
+[['madagascar','مدغشقر'],'مدغشقر','المدغشقري'],
+[['haiti','haïti','هايتي'],'هايتي','الهايتي'],
+[['burundi','بوروندي'],'بوروندي','البوروندي'],
+[['rwanda','رواندا'],'رواندا','الرواندي'],
+[['cape verde','cap-vert','الرأس الأخضر'],'الرأس الأخضر','الرأس أخضري']
 ];
 var CM={},CKEYS=[];
 (function(){for(var i=0;i<CT.length;i++){for(var j=0;j<CT[i][0].length;j++){var k=nrm(CT[i][0][j]);CM[k]=CT[i];CKEYS.push(k);}}CKEYS.sort(function(a,b){return b.length-a.length;});})();
@@ -100,6 +121,9 @@ function ctryFind(c){var n=' '+nrm(c)+' ';if(CM[nrm(c)])return CM[nrm(c)];for(va
 function lgFromCountry(c){var e=ctryFind(c);return e?'الدوري '+e[2]+' الممتاز':'الدوري الممتاز';}
 /* Contexte d'un nœud isolé : s'il contient « Pays · Premier League », on prend le pays ; sinon null (le dictionnaire s'applique). */
 function lgCtx(ctx){var c=(ctx||'').replace(/\s+/g,' ');var i=c.indexOf('·');if(i>0)return lgFromCountry(c.slice(0,i));var e=ctryFind(c);return e?'الدوري '+e[2]+' الممتاز':null;}
+/* « Ligue 1 » : nom réel selon le pays (France -> الدوري الفرنسي), jamais « français » par défaut. */
+function l1FromCountry(c){var e=ctryFind(c);return e?'الدوري '+e[2]:'الدوري الأول';}
+function l1Ctx(ctx){var c=(ctx||'').replace(/\s+/g,' ').replace(/Ligue 1/g,'');var i=c.indexOf('·');var e=ctryFind(i>0?c.slice(0,i):c);return e?'الدوري '+e[2]:null;}
 function ctxText(n){var p=n&&n.parentNode;if(!p)return '';var s=p.textContent||'';if(p.parentNode&&(p.parentNode.textContent||'').length<120)s=p.parentNode.textContent;return s;}
 /* Pages arabes : charge aussi les noms de clubs (teams-ar.js) si la page ne l'a pas déjà inclus (ex. pages de match). */
 if(L==='ar'&&!document.querySelector('script[src*="teams-ar"]')){var ts=document.createElement('script');ts.src='/teams-ar.js';ts.defer=true;(document.head||document.documentElement).appendChild(ts);}
@@ -127,7 +151,7 @@ function tp(p){
 }
 function tr(v){
   var t=v.trim();if(!t)return null;
-  if(L==='ar'&&CUR){var ml=/^(·\s*)?Premier League$/.exec(t);if(ml){var lg=lgCtx(ctxText(CUR));if(lg)return v.replace(t,(ml[1]||'')+lg);}}
+  if(L==='ar'&&CUR){var m1=/^(·\s*)?Ligue 1$/.exec(t);if(m1){var l1=l1Ctx(ctxText(CUR));if(l1)return v.replace(t,(m1[1]||'')+l1);}var ml=/^(·\s*)?Premier League$/.exec(t);if(ml){var lg=lgCtx(ctxText(CUR));if(lg)return v.replace(t,(ml[1]||'')+lg);}}
   var o=T[t];
   if(o===undefined){var tv=tp(t);if(tv!==null)o=tv;}
   if(o===undefined){
@@ -144,7 +168,7 @@ function tr(v){
   if(o===undefined&&t.indexOf('·')>0){
     /* « EN DIRECT · 81 matchs », « Ukraine · Premier League » : chaque morceau est traduit séparément. */
     var ps=t.split(/\s*·\s*/),ch=false;
-    for(var pi=0;pi<ps.length;pi++){var rp=null;if(L==='ar'&&pi>0&&ps[pi]==='Premier League')rp=lgFromCountry(ps[0]);if(rp===null)rp=tp(ps[pi]);if(rp!==null){ps[pi]=rp;ch=true;}}
+    for(var pi=0;pi<ps.length;pi++){var rp=null;if(L==='ar'&&pi>0&&ps[pi]==='Premier League')rp=lgFromCountry(ps[0]);if(L==='ar'&&pi>0&&ps[pi]==='Ligue 1')rp=l1FromCountry(ps[0]);if(rp===null)rp=tp(ps[pi]);if(rp!==null){ps[pi]=rp;ch=true;}}
     if(ch)o=ps.join(' · ');
   }
   if(o===undefined)return null;
