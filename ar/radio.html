@@ -4579,7 +4579,7 @@ document.addEventListener("click", function (e) { var s = e.target.closest && e.
   scan(document.body);
 })();
 </script>
-<script src="/i18n.js?v=1"></script>
+<script src="/i18n.js?v=2"></script>
 <script>(function(){var b=document.getElementById('lang-btn'),m=document.getElementById('lang-menu');if(!b||!m)return;function c(){m.hidden=true;b.setAttribute('aria-expanded','false')}b.addEventListener('click',function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false')});document.addEventListener('click',function(e){if(!m.contains(e.target))c()});document.addEventListener('keydown',function(e){if(e.key==='Escape')c()})})();</script>
 <script>
 /* Menu du bas (mobile) : bouton « Plus » + panneau Clubs / Buteurs / Actus / Women's Foot */
@@ -4643,6 +4643,6 @@ document.addEventListener("click",function(e){var c=e.target.closest&&e.target.c
 var box=document.getElementById("matches");if(box)new MutationObserver(function(){requestAnimationFrame(paint)}).observe(box,{childList:true});
 window.addEventListener("load",function(){setTimeout(paint,300)});})();</script>
 <script id="nav-fit-js">(function(){var b=document.getElementById("tabbar");if(!b)return;var c=b.querySelector(".container");if(!c)return;function fit(){b.removeAttribute("data-tight");if(window.innerWidth<701)return;if(c.scrollWidth>c.clientWidth+1)b.setAttribute("data-tight","1")}fit();addEventListener("resize",fit);addEventListener("load",function(){fit();setTimeout(fit,700)});if(window.MutationObserver)new MutationObserver(fit).observe(c,{childList:true,characterData:true,subtree:true})})();</script>
-<script src="/teams-ar.js?v=3" defer></script>
+<script src="/teams-ar.js?v=5" defer></script>
 </body>
 </html>
