@@ -50,6 +50,10 @@
   var st = document.createElement("style");
   // marge des deux côtés : certaines zones (liste des matchs) restent de gauche à droite même en arabe
   st.textContent = "html[dir=rtl] .standings td.tn img,html[dir=rtl] .ticker-item .t-logo,html[dir=rtl] img.bt-tl,html[dir=rtl] img.cb-tl{margin-left:8px!important;margin-right:8px!important}";
+  // page Classements : nom et logo collés au numéro (à droite), colonnes resserrées
+  st.textContent += "html[dir=rtl] #tb-box th:nth-child(2),html[dir=rtl] #tb-box td:nth-child(2){text-align:right}" +
+    "html[dir=rtl] #tb-box th:first-child,html[dir=rtl] #tb-box td:first-child,html[dir=rtl] #tb-box th:nth-child(2),html[dir=rtl] #tb-box td:nth-child(2){width:1%;white-space:nowrap}" +
+    "html[dir=rtl] #tb-box td.tn img{margin-right:0!important}";
   document.head.appendChild(st);
 })();
 
