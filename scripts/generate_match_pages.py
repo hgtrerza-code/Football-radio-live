@@ -511,7 +511,7 @@ def alternates(lang_urls):
 
 def head(lang, title, desc, url, ld, lang_urls, alt_urls):
     return HEAD.format(lang=lang, dir=T[lang]["dir"], title=esc(title), desc=esc(desc), url=url, site=SITE, css=CSS, ld=ld,
-                       locale=LOCALES[lang], fontar=FONT_AR if lang == "ar" else "", alts=alternates(lang_urls), flags=shell_parts()[1],
+                       locale=LOCALES[lang], fontar=FONT_AR + '<script src="/teams-ar.js?v=5" defer></script>' if lang == "ar" else "", alts=alternates(lang_urls), flags=shell_parts()[1],
                        header=header_html(lang, alt_urls))
 
 
@@ -602,8 +602,8 @@ def build_match(m, siblings, lang, today):
     rows = "".join(f"<tr><td>{esc(n)}</td><td dir=\"ltr\">{hhmm(start.astimezone(ZoneInfo(z)))}</td></tr>" for n, z in zip(t["zones"], ZONES))
     chips = []
     if cp: chips.append(f'<a href="{pre}/{cp}.html">{esc(t["c_comp"].format(lg=lg))}</a>')
-    if hl: chips.append(f'<a href="{hl}">{esc(t["c_club"].format(c=home))}</a>')
-    if al: chips.append(f'<a href="{al}">{esc(t["c_club"].format(c=away))}</a>')
+    if hl: chips.append(f'<a href="{hl}">{esc(t["c_club"].format(c=ar_name(home, lang)))}</a>')
+    if al: chips.append(f'<a href="{al}">{esc(t["c_club"].format(c=ar_name(away, lang)))}</a>')
     chips += [f'<a href="{pre}/programme-tv.html">{esc(t["c_tv"])}</a>', f'<a href="{pre}/radio.html">{esc(t["c_radio"])}</a>',
               f'<a href="{pre}/classements.html">{esc(t["c_table"])}</a>', f'<a href="{pre}/matchs-du-jour.html">{esc(t["c_all"])}</a>']
     sib = "".join(

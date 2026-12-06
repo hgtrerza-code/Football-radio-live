@@ -734,7 +734,7 @@ def build_apropos(lang, fr_src, D, home):
     s = s.replace('id="cb-yes">Accepter</button>', 'id="cb-yes">%s</button>' % esc(tr("Accepter")), 1)
     # libellés « Plus » du menu mobile : le script les choisit déjà par langue (<html lang>) ; i18n.js traduit le reste
     if lang != "fr" and "/i18n.js" not in s:   # en fin de <body> : i18n.js observe document.body
-        s = s.replace("</body>", '<script src="/i18n.js?v=1"></script>\n</body>', 1)
+        s = s.replace("</body>", '<script src="/i18n.js?v=2"></script>\n</body>', 1)
     return s
 
 
