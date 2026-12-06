@@ -70,6 +70,10 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
     ar: { back: "الرئيسية", share: "مشاركة", sum: "الملخص", lu: "التشكيلات", stats: "الإحصائيات", comm: "التعليق", info: "معلومات", ev: "أحداث المباراة", none: "لا أحداث بعد.", nolu: "التشكيلات غير متاحة بعد.", nost: "الإحصائيات غير متاحة بعد.", nocm: "لا تعليق لهذه المباراة.", live: "مباشر", ft: "انتهت", ko: "صافرة البداية", err: "تعذّر تحميل المباراة. حاول مجدداً بعد قليل.", venue: "الملعب", att: "الحضور", ref: "الحكم", date: "التاريخ", poss: "الاستحواذ", shots: "التسديدات", sot: "على المرمى", corners: "ركنيات", fouls: "أخطاء", yc: "بطاقات صفراء", rc: "بطاقات حمراء", off: "تسلل", saves: "تصديات", pass: "تمريرات", start: "التشكيلة الأساسية", sub: "البدلاء", fav: "تابع هذا الفريق" }
   }[L];
   var $ = function (s) { return document.querySelector(s); };
+  /* Noms arabes des clubs et joueurs : fichier chargé en différé, uniquement en arabe. Nom inconnu = nom d'origine. */
+  function nm(n) { try { return (L === "ar" && window.FLAR && window.FLAR.club(n)) || n; } catch (e) { return n; } }
+  function pn(n) { try { return (L === "ar" && window.FLAR && window.FLAR.player(n)) || n; } catch (e) { return n; } }
+  if (L === "ar") { var ns = document.createElement("script"); ns.src = "/names-ar.js?v=2"; ns.async = true; ns.onload = function () { try { render(); } catch (e) { } }; document.head.appendChild(ns); }
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   $("#back").textContent = "← " + D.back; $("#share").textContent = "↗ " + D.share;
   var tab = "sum", data = null, timer = null;
@@ -126,9 +130,9 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
     var f = favs(), fh = f.indexOf(th) >= 0, fa = f.indexOf(ta) >= 0;
     var img = function (u) { return u ? '<img alt="" src="' + esc(u) + '">' : '<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">'; };
     el.innerHTML = '<div class="hero"><div class="comp">' + esc(S.lg || "") + '</div><div class="row">' +
-      '<div class="tm">' + img(S.home.logo) + '<span>' + esc(th) + '</span><button class="fav ' + (fh ? "on" : "") + '" data-t="' + esc(th) + '" title="' + esc(D.fav) + '">' + (fh ? "★" : "☆") + '</button></div>' +
+      '<div class="tm">' + img(S.home.logo) + '<span>' + esc(nm(th)) + '</span><button class="fav ' + (fh ? "on" : "") + '" data-t="' + esc(th) + '" title="' + esc(D.fav) + '">' + (fh ? "★" : "☆") + '</button></div>' +
       '<div class="sc">' + (state === "pre" ? "–" : esc(S.home.score || 0) + " - " + esc(S.away.score || 0)) + '</div>' +
-      '<div class="tm">' + img(S.away.logo) + '<span>' + esc(ta) + '</span><button class="fav ' + (fa ? "on" : "") + '" data-t="' + esc(ta) + '" title="' + esc(D.fav) + '">' + (fa ? "★" : "☆") + '</button></div>' +
+      '<div class="tm">' + img(S.away.logo) + '<span>' + esc(nm(ta)) + '</span><button class="fav ' + (fa ? "on" : "") + '" data-t="' + esc(ta) + '" title="' + esc(D.fav) + '">' + (fa ? "★" : "☆") + '</button></div>' +
       '</div><div class="st ' + (state === "in" ? "live" : "") + '">' + stTxt + '</div></div>';
   }
   function paintBody() {
@@ -182,9 +186,9 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
   function evLine(e) {   /* « libellé — joueurs » ; "" si l'événement n'est pas reconnu */
     var type = (e.type && e.type.text) || "", text = e.text || e.shortText || "", label = evLabel(type, text);
     if (!label) return "";
-    var who = (e.participants || []).map(function (p) { return p.athlete && p.athlete.displayName; }).filter(Boolean);
+    var who = (e.participants || []).map(function (p) { return p.athlete && p.athlete.displayName; }).filter(Boolean).map(pn);
     if (/substitution/i.test(type) && who.length > 1) return label + " — ⬆ " + who[0] + " ⬇ " + who[1];
-    if (!who.length) { var m = String(text).match(/injury (?:to )?([^().]+?) \(/i); if (m) who = [m[1]]; }
+    if (!who.length) { var m = String(text).match(/injury (?:to )?([^().]+?) \(/i); if (m) who = [pn(m[1])]; }
     if (e.scoringPlay || /goal|penalty/i.test(type)) who = who.slice(0, 1);
     return label + (who.length ? " — " + who.join(", ") : "");
   }
@@ -194,15 +198,15 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
     var icon = function (e) { var t = ((e.type && e.type.text) || "") + (e.scoringPlay ? " goal" : ""); return /goal|penalty - scored/i.test(t) ? "⚽" : /red/i.test(t) ? "🟥" : /yellow/i.test(t) ? "🟨" : /substitution/i.test(t) ? "🔁" : /var/i.test(t) ? "📺" : "•"; };
     return '<div class="box"><h3>' + esc(D.ev) + "</h3>" + ev.map(function (e) {
       var tm = e.team ? (String(e.team.id) === String((th.id)) ? th.displayName : String(e.team.id) === String(ta.id) ? ta.displayName : e.team.displayName) : "";
-      return '<div class="ev"><b>' + esc((e.clock && e.clock.displayValue) || "") + "</b><span>" + icon(e) + "</span><span>" + esc(evLine(e) || e.shortText || e.text || (e.type && e.type.text) || "") + (tm ? " <small>(" + esc(tm) + ")</small>" : "") + "</span></div>";
+      return '<div class="ev"><b>' + esc((e.clock && e.clock.displayValue) || "") + "</b><span>" + icon(e) + "</span><span>" + esc(evLine(e) || e.shortText || e.text || (e.type && e.type.text) || "") + (tm ? " <small>(" + esc(nm(tm)) + ")</small>" : "") + "</span></div>";
     }).join("") + "</div>";
   }
   function tLu() {
     var r = data.rosters || []; if (!r.length) return '<div class="empty">' + esc(D.nolu) + "</div>";
     var col = function (t) {
       var pl = t.roster || [], s = pl.filter(function (p) { return p.starter; }), b = pl.filter(function (p) { return !p.starter; });
-      var line = function (p) { return "<div><em>" + esc(p.jersey || "") + "</em>" + esc((p.athlete && p.athlete.displayName) || "") + (p.position && p.position.abbreviation ? " <small style=\"color:var(--mut)\">" + esc(p.position.abbreviation) + "</small>" : "") + "</div>"; };
-      return "<div><h4>" + esc((t.team && t.team.displayName) || "") + (t.formation ? " · " + esc(t.formation) : "") + "</h4>" + s.map(line).join("") + (b.length ? '<h4 style="margin-top:10px;color:var(--mut)">' + esc(D.sub) + "</h4>" + b.map(line).join("") : "") + "</div>";
+      var line = function (p) { return "<div><em>" + esc(p.jersey || "") + "</em>" + esc(pn((p.athlete && p.athlete.displayName) || "")) + (p.position && p.position.abbreviation ? " <small style=\"color:var(--mut)\">" + esc(p.position.abbreviation) + "</small>" : "") + "</div>"; };
+      return "<div><h4>" + esc(nm((t.team && t.team.displayName) || "")) + (t.formation ? " · " + esc(t.formation) : "") + "</h4>" + s.map(line).join("") + (b.length ? '<h4 style="margin-top:10px;color:var(--mut)">' + esc(D.sub) + "</h4>" + b.map(line).join("") : "") + "</div>";
     };
     return '<div class="box"><div class="lu">' + r.map(col).join("") + "</div></div>";
   }
