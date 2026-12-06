@@ -20,6 +20,19 @@ var X2={
 "de":{"To Be Resumed":"Wird fortgesetzt","Postponed":"Verschoben","Delayed":"Verzögert","Suspended":"Unterbrochen","Canceled":"Abgesagt","Cancelled":"Abgesagt","Halftime":"Halbzeit","Half Time":"Halbzeit","Full Time":"Beendet","Final":"Beendet","Not Started":"Nicht begonnen","Scheduled":"Angesetzt","In Progress":"Läuft","Extra Time":"Verlängerung","Penalties":"Elfmeterschießen"}
 };
 for(var xl2 in X2){if(D[xl2]){for(var xk2 in X2[xl2]){if(D[xl2][xk2]===undefined)D[xl2][xk2]=X2[xl2][xk2];}}}
+var X3={
+"ar":{"Terminé":"انتهت","TERMINÉ":"انتهت","match(s)":"مباريات","Thai League 1":"الدوري التايلاندي","Thai League 2":"الدوري التايلاندي الدرجة الثانية","Premier Soccer League":"الدوري الجنوب إفريقي الممتاز","Sudan Premier League":"الدوري السوداني الممتاز"},
+"en":{"Terminé":"Finished","TERMINÉ":"FINISHED","match(s)":"matches"},
+"es":{"Terminé":"Finalizado","TERMINÉ":"FINALIZADO","match(s)":"partidos"},
+"it":{"Terminé":"Terminata","TERMINÉ":"TERMINATA","match(s)":"partite"},
+"nl":{"Terminé":"Afgelopen","TERMINÉ":"AFGELOPEN","match(s)":"wedstrijden"},
+"de":{"Terminé":"Beendet","TERMINÉ":"BEENDET","match(s)":"Spiele"}
+};
+for(var xl3 in X3){if(D[xl3]){for(var xk3 in X3[xl3]){if(D[xl3][xk3]===undefined)D[xl3][xk3]=X3[xl3][xk3];}}}
+/* Pays, ligues et compétitions (arabe) : noms français et anglais. N'écrase jamais une entrée existante ; la casse et les accents sont ignorés. */
+var X4={"Albanie":"ألبانيا","Albania":"ألبانيا","Allemagne":"ألمانيا","Germany":"ألمانيا","Andorre":"أندورا","Andorra":"أندورا","Angleterre":"إنجلترا","England":"إنجلترا","Arménie":"أرمينيا","Armenia":"أرمينيا","Autriche":"النمسا","Austria":"النمسا","Azerbaïdjan":"أذربيجان","Azerbaijan":"أذربيجان","Belgique":"بلجيكا","Belgium":"بلجيكا","Biélorussie":"بيلاروسيا","Belarus":"بيلاروسيا","Bosnie-Herzégovine":"البوسنة والهرسك","Bosnia and Herzegovina":"البوسنة والهرسك","Bulgarie":"بلغاريا","Bulgaria":"بلغاريا","Chypre":"قبرص","Cyprus":"قبرص","Croatie":"كرواتيا","Croatia":"كرواتيا","Danemark":"الدنمارك","Denmark":"الدنمارك","Écosse":"اسكتلندا","Scotland":"اسكتلندا","Espagne":"إسبانيا","Spain":"إسبانيا","Estonie":"إستونيا","Estonia":"إستونيا","Finlande":"فنلندا","Finland":"فنلندا","France":"فرنسا","Géorgie":"جورجيا","Georgia":"جورجيا","Grèce":"اليونان","Greece":"اليونان","Hongrie":"المجر","Hungary":"المجر","Irlande":"أيرلندا","Ireland":"أيرلندا","Irlande du Nord":"أيرلندا الشمالية","Northern Ireland":"أيرلندا الشمالية","Islande":"آيسلندا","Iceland":"آيسلندا","Israël":"إسرائيل","Israel":"إسرائيل","Italie":"إيطاليا","Italy":"إيطاليا","Kazakhstan":"كازاخستان","Kosovo":"كوسوفو","Lettonie":"لاتفيا","Latvia":"لاتفيا","Liechtenstein":"ليختنشتاين","Lituanie":"ليتوانيا","Lithuania":"ليتوانيا","Luxembourg":"لوكسمبورغ","Macédoine du Nord":"مقدونيا الشمالية","North Macedonia":"مقدونيا الشمالية","Malte":"مالطا","Malta":"مالطا","Moldavie":"مولدوفا","Moldova":"مولدوفا","Monténégro":"الجبل الأسود","Montenegro":"الجبل الأسود","Norvège":"النرويج","Norway":"النرويج","Pays-Bas":"هولندا","Netherlands":"هولندا","Pays de Galles":"ويلز","Wales":"ويلز","Pologne":"بولندا","Poland":"بولندا","Portugal":"البرتغال","République tchèque":"التشيك","Czech Republic":"التشيك","Tchéquie":"التشيك","Czechia":"التشيك","Roumanie":"رومانيا","Romania":"رومانيا","Royaume-Uni":"المملكة المتحدة","United Kingdom":"المملكة المتحدة","Russie":"روسيا","Russia":"روسيا","Saint-Marin":"سان مارينو","San Marino":"سان مارينو","Serbie":"صربيا","Serbia":"صربيا","Slovaquie":"سلوفاكيا","Slovakia":"سلوفاكيا","Slovénie":"سلوفينيا","Slovenia":"سلوفينيا","Suède":"السويد","Sweden":"السويد","Suisse":"سويسرا","Switzerland":"سويسرا","Turquie":"تركيا","Turkey":"تركيا","Türkiye":"تركيا","Ukraine":"أوكرانيا","Afrique du Sud":"جنوب إفريقيا","South Africa":"جنوب إفريقيا","Algérie":"الجزائر","Algeria":"الجزائر","Angola":"أنغولا","Bénin":"بنين","Benin":"بنين","Botswana":"بوتسوانا","Burkina Faso":"بوركينا فاسو","Burundi":"بوروندي","Cameroun":"الكاميرون","Cameroon":"الكاميرون","Cap-Vert":"الرأس الأخضر","Cape Verde":"الرأس الأخضر","Comores":"جزر القمر","Comoros":"جزر القمر","Congo":"الكونغو","RD Congo":"الكونغو الديمقراطية","DR Congo":"الكونغو الديمقراطية","Côte d'Ivoire":"كوت ديفوار","Ivory Coast":"كوت ديفوار","Djibouti":"جيبوتي","Égypte":"مصر","Egypt":"مصر","Érythrée":"إريتريا","Eritrea":"إريتريا","Eswatini":"إسواتيني","Éthiopie":"إثيوبيا","Ethiopia":"إثيوبيا","Gabon":"الغابون","Gambie":"غامبيا","Gambia":"غامبيا","Ghana":"غانا","Guinée":"غينيا","Guinea":"غينيا","Guinée équatoriale":"غينيا الاستوائية","Equatorial Guinea":"غينيا الاستوائية","Guinée-Bissau":"غينيا بيساو","Guinea-Bissau":"غينيا بيساو","Kenya":"كينيا","Lesotho":"ليسوتو","Liberia":"ليبيريا","Libye":"ليبيا","Libya":"ليبيا","Madagascar":"مدغشقر","Malawi":"ملاوي","Mali":"مالي","Maroc":"المغرب","Morocco":"المغرب","Maurice":"موريشيوس","Mauritius":"موريشيوس","Mauritanie":"موريتانيا","Mauritania":"موريتانيا","Mozambique":"موزمبيق","Namibie":"ناميبيا","Namibia":"ناميبيا","Niger":"النيجر","Nigeria":"نيجيريا","Ouganda":"أوغندا","Uganda":"أوغندا","Rwanda":"رواندا","Sénégal":"السنغال","Senegal":"السنغال","Sierra Leone":"سيراليون","Somalie":"الصومال","Somalia":"الصومال","Soudan":"السودان","Sudan":"السودان","Soudan du Sud":"جنوب السودان","South Sudan":"جنوب السودان","Tanzanie":"تنزانيا","Tanzania":"تنزانيا","Tchad":"تشاد","Chad":"تشاد","Togo":"توغو","Tunisie":"تونس","Tunisia":"تونس","Zambie":"زامبيا","Zambia":"زامبيا","Zimbabwe":"زيمبابوي","Centrafrique":"جمهورية أفريقيا الوسطى","Central African Republic":"جمهورية أفريقيا الوسطى","Seychelles":"سيشل","Afghanistan":"أفغانستان","Arabie saoudite":"السعودية","Saudi Arabia":"السعودية","Bahreïn":"البحرين","Bahrain":"البحرين","Bangladesh":"بنغلاديش","Birmanie":"ميانمار","Myanmar":"ميانمار","Cambodge":"كمبوديا","Cambodia":"كمبوديا","Chine":"الصين","China":"الصين","Corée du Sud":"كوريا الجنوبية","South Korea":"كوريا الجنوبية","Corée du Nord":"كوريا الشمالية","North Korea":"كوريا الشمالية","Émirats arabes unis":"الإمارات","United Arab Emirates":"الإمارات","Hong Kong":"هونغ كونغ","Inde":"الهند","India":"الهند","Indonésie":"إندونيسيا","Indonesia":"إندونيسيا","Irak":"العراق","Iraq":"العراق","Iran":"إيران","Japon":"اليابان","Japan":"اليابان","Jordanie":"الأردن","Jordan":"الأردن","Koweït":"الكويت","Kuwait":"الكويت","Laos":"لاوس","Liban":"لبنان","Lebanon":"لبنان","Malaisie":"ماليزيا","Malaysia":"ماليزيا","Mongolie":"منغوليا","Mongolia":"منغوليا","Népal":"نيبال","Nepal":"نيبال","Oman":"عُمان","Ouzbékistan":"أوزبكستان","Uzbekistan":"أوزبكستان","Pakistan":"باكستان","Palestine":"فلسطين","Philippines":"الفلبين","Qatar":"قطر","Singapour":"سنغافورة","Singapore":"سنغافورة","Sri Lanka":"سريلانكا","Syrie":"سوريا","Syria":"سوريا","Tadjikistan":"طاجيكستان","Tajikistan":"طاجيكستان","Taïwan":"تايوان","Taiwan":"تايوان","Thaïlande":"تايلاند","Thailand":"تايلاند","Turkménistan":"تركمانستان","Turkmenistan":"تركمانستان","Vietnam":"فيتنام","Yémen":"اليمن","Yemen":"اليمن","Kirghizistan":"قيرغيزستان","Kyrgyzstan":"قيرغيزستان","Australie":"أستراليا","Australia":"أستراليا","Nouvelle-Zélande":"نيوزيلندا","New Zealand":"نيوزيلندا","Argentine":"الأرجنتين","Argentina":"الأرجنتين","Bolivie":"بوليفيا","Bolivia":"بوليفيا","Brésil":"البرازيل","Brazil":"البرازيل","Canada":"كندا","Chili":"تشيلي","Chile":"تشيلي","Colombie":"كولومبيا","Colombia":"كولومبيا","Costa Rica":"كوستاريكا","Cuba":"كوبا","Équateur":"الإكوادور","Ecuador":"الإكوادور","États-Unis":"الولايات المتحدة","United States":"الولايات المتحدة","USA":"الولايات المتحدة","Guatemala":"غواتيمالا","Haïti":"هايتي","Haiti":"هايتي","Honduras":"هندوراس","Jamaïque":"جامايكا","Jamaica":"جامايكا","Mexique":"المكسيك","Mexico":"المكسيك","Nicaragua":"نيكاراغوا","Panama":"بنما","Paraguay":"باراغواي","Pérou":"بيرو","Peru":"بيرو","Salvador":"السلفادور","El Salvador":"السلفادور","Trinité-et-Tobago":"ترينيداد وتوباغو","Trinidad and Tobago":"ترينيداد وتوباغو","Uruguay":"أوروغواي","Venezuela":"فنزويلا","République dominicaine":"جمهورية الدومينيكان","Dominican Republic":"جمهورية الدومينيكان","Suriname":"سورينام","Europe":"أوروبا","Afrique":"إفريقيا","Africa":"إفريقيا","Asie":"آسيا","Asia":"آسيا","Amérique du Sud":"أمريكا الجنوبية","South America":"أمريكا الجنوبية","Amérique du Nord":"أمريكا الشمالية","North America":"أمريكا الشمالية","Océanie":"أوقيانوسيا","Oceania":"أوقيانوسيا","International":"دولي","Monde":"العالم","World":"العالم","English Premier League":"الدوري الإنجليزي الممتاز","Spanish LaLiga":"الدوري الإسباني","Spanish La Liga":"الدوري الإسباني","German Bundesliga":"الدوري الألماني","Italian Serie A":"الدوري الإيطالي","French Ligue 1":"الدوري الفرنسي","French Ligue 2":"الدوري الفرنسي الدرجة الثانية","UEFA Champions League":"دوري أبطال أوروبا","UEFA Europa League":"الدوري الأوروبي","UEFA Conference League":"دوري المؤتمر","UEFA Europa Conference League":"دوري المؤتمر","UEFA Nations League":"دوري الأمم الأوروبية","UEFA European Championship":"بطولة أمم أوروبا","Dutch Eredivisie":"الدوري الهولندي","Eredivisie":"الدوري الهولندي","Portuguese Primeira Liga":"الدوري البرتغالي","Primeira Liga":"الدوري البرتغالي","Belgian Pro League":"الدوري البلجيكي","Jupiler Pro League":"الدوري البلجيكي","Scottish Premiership":"الدوري الاسكتلندي الممتاز","Turkish Super Lig":"الدوري التركي","Super Lig":"الدوري التركي","Süper Lig":"الدوري التركي","Saudi Pro League":"دوري روشن السعودي","Major League Soccer":"الدوري الأمريكي","Liga MX":"الدوري المكسيكي","Brazilian Serie A":"الدوري البرازيلي","Brasileirão":"الدوري البرازيلي","Argentine Liga Profesional":"الدوري الأرجنتيني","Egyptian Premier League":"الدوري المصري الممتاز","CAF Champions League":"دوري أبطال إفريقيا","CAF Confederation Cup":"كأس الكونفدرالية الإفريقية","AFC Champions League":"دوري أبطال آسيا","AFC Champions League Elite":"دوري أبطال آسيا للنخبة","AFC Champions League Two":"دوري أبطال آسيا 2","Copa Libertadores":"كأس ليبرتادوريس","Copa Sudamericana":"كأس سود أمريكانا","CONCACAF Champions Cup":"دوري أبطال الكونكاكاف","FIFA World Cup":"كأس العالم","FIFA Club World Cup":"كأس العالم للأندية","Africa Cup of Nations":"كأس أمم إفريقيا","Copa America":"كوبا أمريكا","AFC Asian Cup":"كأس آسيا","Club Friendlies":"مباريات ودية للأندية","International Friendly":"مباراة ودية دولية","Friendlies":"مباريات ودية","FA Cup":"كأس الاتحاد الإنجليزي","EFL Cup":"كأس الرابطة الإنجليزية","Carabao Cup":"كأس الرابطة الإنجليزية","Copa del Rey":"كأس ملك إسبانيا","DFB-Pokal":"كأس ألمانيا","Coppa Italia":"كأس إيطاليا","Taça de Portugal":"كأس البرتغال","KNVB Cup":"كأس هولندا","Qatar Stars League":"دوري نجوم قطر","UAE Pro League":"دوري المحترفين الإماراتي","A-League Men":"الدوري الأسترالي","K League 1":"الدوري الكوري","Indian Super League":"الدوري الهندي الممتاز","Chinese Super League":"الدوري الصيني الممتاز","Liga Profesional":"الدوري الأرجنتيني","Thai League 3":"الدوري التايلاندي الدرجة الثالثة","Ukrainian Premier League":"الدوري الأوكراني الممتاز","Russian Premier League":"الدوري الروسي الممتاز","Greek Super League":"الدوري اليوناني الممتاز","Swiss Super League":"الدوري السويسري","Austrian Bundesliga":"الدوري النمساوي","Danish Superliga":"الدوري الدنماركي","Swedish Allsvenskan":"الدوري السويدي","Norwegian Eliteserien":"الدوري النرويجي","Polish Ekstraklasa":"الدوري البولندي","Czech First League":"الدوري التشيكي","Romanian Liga I":"الدوري الروماني","Croatian HNL":"الدوري الكرواتي","Serbian SuperLiga":"الدوري الصربي","Israeli Premier League":"الدوري الإسرائيلي الممتاز","Moroccan Botola Pro":"البطولة المغربية","Algerian Ligue 1":"الدوري الجزائري","Tunisian Ligue 1":"الدوري التونسي","South African Premiership":"الدوري الجنوب إفريقي الممتاز","Nigerian Premier League":"الدوري النيجيري الممتاز","Ghana Premier League":"الدوري الغاني الممتاز","Kenyan Premier League":"الدوري الكيني الممتاز","Japanese J1 League":"الدوري الياباني","Standings":"الترتيب","Fixtures":"المباريات","Results":"النتائج","Quarterfinals":"ربع النهائي","Semifinals":"نصف النهائي","Round of 16":"دور الـ16","Group Stage":"دور المجموعات","Knockout Stage":"الأدوار الإقصائية","Mi-temps":"استراحة","Prolongation":"وقت إضافي","Tirs au but":"ركلات الترجيح","Reporté":"مؤجلة","Annulé":"ملغاة","Interrompu":"متوقفة مؤقتاً","À suivre":"قريباً"};
+if(D.ar){for(var xk4 in X4){if(D.ar[xk4]===undefined)D.ar[xk4]=X4[xk4];}}
+var X4N={};(function(){function n(x){return (x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();}for(var k in X4){var kk=n(k);if(X4N[kk]===undefined)X4N[kk]=X4[k];}})();
 var L=(document.documentElement.lang||'fr').slice(0,2),T=D[L];
 /* Noms de clubs (latin -> arabe) pour les pages arabes : complète le dictionnaire sans écraser les entrées existantes. */
 var TM={};
@@ -29,8 +42,64 @@ if(L==='ar'&&T){TM={"Chelsea":"تشيلسي","Liverpool":"ليفربول","AFC B
 if(L==='ar'){var TMX={"Kharkiv":"خاركيف","Metalist Kharkiv":"ميتاليست خاركيف","Metalist 1925 Kharkiv":"ميتاليست 1925 خاركيف","Karpaty Lviv":"كارباتي لفيف","Dynamo Kyiv":"دينامو كييف","Dynamo Kiev":"دينامو كييف","Shakhtar Donetsk":"شاختار دونيتسك","Zorya Luhansk":"زوريا لوغانسك","Dnipro-1":"دنيبرو-1","Oleksandriya":"أولكسندريا","Kryvbas Kryvyi Rih":"كريفباس كريفي ريه","Kryvbas":"كريفباس","Polissya Zhytomyr":"بوليسيا جيتومير","Polissya":"بوليسيا","Rukh Lviv":"روخ لفيف","Veres Rivne":"فيريس ريفني","Obolon Kyiv":"أوبولون كييف","Obolon":"أوبولون","Kolos Kovalivka":"كولوس كوفاليفكا","LNZ Cherkasy":"إل إن زد تشيركاسي","LNZ":"إل إن زد","SC Poltava":"بولتافا","Epitsentr":"إبيتسنتر","Epitsentr Kamianets-Podilskyi":"إبيتسنتر كامياني","Inhulets Petrove":"إنهوليتس","Chornomorets Odesa":"تشورنومورتس أوديسا","Vorskla Poltava":"فورسكلا بولتافا","Lviv":"لفيف","Kolos":"كولوس"};
 for(var tk in TMX){if(TM[tk]===undefined)TM[tk]=TMX[tk];}}
 /* « Premier League » : nom réel selon le pays (affichage « Pays · Premier League »). */
-var LGX=[[/أوكرانيا|Ukrain/i,"الدوري الأوكراني الممتاز"],[/روسيا|Russi/i,"الدوري الروسي الممتاز"],[/مصر|Egypt|Égypte/i,"الدوري المصري الممتاز"],[/اسكتلندا|إسكتلندا|Scotland|Écosse/i,"الدوري الاسكتلندي الممتاز"],[/غانا|Ghana/i,"الدوري الغاني الممتاز"],[/كازاخستان|Kazakh/i,"الدوري الكازاخستاني الممتاز"],[/كينيا|Kenya/i,"الدوري الكيني الممتاز"],[/إنجلترا|England|Angleterre/i,"الدوري الإنجليزي الممتاز"]];
-function lgCtx(c){for(var i=0;i<LGX.length;i++){if(LGX[i][0].test(c))return LGX[i][1];}return null;}
+/* Pays : nom en arabe + adjectif pour « Premier League » (ex. Soudan -> الدوري السوداني الممتاز). */
+function nrm(x){return (x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();}
+var CT=[
+[['england','angleterre','إنجلترا'],'إنجلترا','الإنجليزي'],
+[['ukraine','أوكرانيا'],'أوكرانيا','الأوكراني'],
+[['russia','russie','روسيا'],'روسيا','الروسي'],
+[['egypt','egypte','مصر'],'مصر','المصري'],
+[['scotland','ecosse','اسكتلندا','إسكتلندا'],'اسكتلندا','الاسكتلندي'],
+[['wales','pays de galles','ويلز'],'ويلز','الويلزي'],
+[['northern ireland','irlande du nord','أيرلندا الشمالية'],'أيرلندا الشمالية','الأيرلندي الشمالي'],
+[['ireland','irlande','أيرلندا'],'أيرلندا','الأيرلندي'],
+[['ghana','غانا'],'غانا','الغاني'],
+[['kazakhstan','كازاخستان'],'كازاخستان','الكازاخستاني'],
+[['kenya','كينيا'],'كينيا','الكيني'],
+[['sudan','soudan','السودان'],'السودان','السوداني'],
+[['thailand','thailande','تايلاند'],'تايلاند','التايلاندي'],
+[['south africa','afrique du sud','جنوب إفريقيا','جنوب أفريقيا'],'جنوب إفريقيا','الجنوب إفريقي'],
+[['nigeria','نيجيريا'],'نيجيريا','النيجيري'],
+[['zambia','zambie','زامبيا'],'زامبيا','الزامبي'],
+[['zimbabwe','زيمبابوي'],'زيمبابوي','الزيمبابوي'],
+[['uganda','ouganda','أوغندا'],'أوغندا','الأوغندي'],
+[['tanzania','tanzanie','تنزانيا'],'تنزانيا','التنزاني'],
+[['ethiopia','ethiopie','إثيوبيا'],'إثيوبيا','الإثيوبي'],
+[['cyprus','chypre','قبرص'],'قبرص','القبرصي'],
+[['malta','malte','مالطا'],'مالطا','المالطي'],
+[['israel','israël','إسرائيل'],'إسرائيل','الإسرائيلي'],
+[['jordan','jordanie','الأردن'],'الأردن','الأردني'],
+[['kuwait','koweit','الكويت'],'الكويت','الكويتي'],
+[['bahrain','bahrein','البحرين'],'البحرين','البحريني'],
+[['qatar','قطر'],'قطر','القطري'],
+[['united arab emirates','emirats arabes unis','الإمارات'],'الإمارات','الإماراتي'],
+[['oman','عمان','عُمان'],'عُمان','العُماني'],
+[['iraq','irak','العراق'],'العراق','العراقي'],
+[['syria','syrie','سوريا'],'سوريا','السوري'],
+[['lebanon','liban','لبنان'],'لبنان','اللبناني'],
+[['libya','libye','ليبيا'],'ليبيا','الليبي'],
+[['iran','إيران'],'إيران','الإيراني'],
+[['hong kong','هونغ كونغ'],'هونغ كونغ','الهونغ كونغي'],
+[['singapore','singapour','سنغافورة'],'سنغافورة','السنغافوري'],
+[['vietnam','فيتنام'],'فيتنام','الفيتنامي'],
+[['indonesia','indonesie','إندونيسيا'],'إندونيسيا','الإندونيسي'],
+[['bangladesh','بنغلاديش'],'بنغلاديش','البنغلاديشي'],
+[['india','inde','الهند'],'الهند','الهندي'],
+[['pakistan','باكستان'],'باكستان','الباكستاني'],
+[['nepal','نيبال'],'نيبال','النيبالي'],
+[['uzbekistan','ouzbekistan','أوزبكستان'],'أوزبكستان','الأوزبكي'],
+[['azerbaijan','azerbaidjan','أذربيجان'],'أذربيجان','الأذربيجاني'],
+[['armenia','armenie','أرمينيا'],'أرمينيا','الأرميني'],
+[['georgia','georgie','جورجيا'],'جورجيا','الجورجي'],
+[['belarus','bielorussie','بيلاروسيا'],'بيلاروسيا','البيلاروسي']
+];
+var CM={},CKEYS=[];
+(function(){for(var i=0;i<CT.length;i++){for(var j=0;j<CT[i][0].length;j++){var k=nrm(CT[i][0][j]);CM[k]=CT[i];CKEYS.push(k);}}CKEYS.sort(function(a,b){return b.length-a.length;});})();
+function ctryFind(c){var n=' '+nrm(c)+' ';if(CM[nrm(c)])return CM[nrm(c)];for(var i=0;i<CKEYS.length;i++){if(n.indexOf(' '+CKEYS[i]+' ')>=0)return CM[CKEYS[i]];}return null;}
+/* Nom de la ligue « Premier League » selon le pays : jamais « anglaise » par défaut. */
+function lgFromCountry(c){var e=ctryFind(c);return e?'الدوري '+e[2]+' الممتاز':'الدوري الممتاز';}
+/* Contexte d'un nœud isolé : s'il contient « Pays · Premier League », on prend le pays ; sinon null (le dictionnaire s'applique). */
+function lgCtx(ctx){var c=(ctx||'').replace(/\s+/g,' ');var i=c.indexOf('·');if(i>0)return lgFromCountry(c.slice(0,i));var e=ctryFind(c);return e?'الدوري '+e[2]+' الممتاز':null;}
 function ctxText(n){var p=n&&n.parentNode;if(!p)return '';var s=p.textContent||'';if(p.parentNode&&(p.parentNode.textContent||'').length<120)s=p.parentNode.textContent;return s;}
 /* Pages arabes : charge aussi les noms de clubs (teams-ar.js) si la page ne l'a pas déjà inclus (ex. pages de match). */
 if(L==='ar'&&!document.querySelector('script[src*="teams-ar"]')){var ts=document.createElement('script');ts.src='/teams-ar.js';ts.defer=true;(document.head||document.documentElement).appendChild(ts);}
@@ -50,8 +119,10 @@ function tp(p){
   p=p.trim();if(!p)return null;
   if(T[p]!==undefined)return T[p];
   if(L==='ar'&&TM[p]!==undefined)return TM[p];
-  var m=/^(\d+)\s+match(?:s|es)?$/i.exec(p);
+  var m=/^(\d+)\s+match(?:s|es|\(s\)|\(es\))?$/i.exec(p);
   if(m&&CNT[L])return CNT[L](m[1]);
+  if(L==='ar'){var ce=CM[nrm(p)];if(ce&&ce[1]!==p)return ce[1];}
+  if(L==='ar'){var xv=X4N[nrm(p)];if(xv!==undefined&&xv!==p)return xv;}
   return null;
 }
 function tr(v){
@@ -73,7 +144,7 @@ function tr(v){
   if(o===undefined&&t.indexOf('·')>0){
     /* « EN DIRECT · 81 matchs », « Ukraine · Premier League » : chaque morceau est traduit séparément. */
     var ps=t.split(/\s*·\s*/),ch=false;
-    for(var pi=0;pi<ps.length;pi++){var rp=null;if(L==='ar'&&pi>0&&ps[pi]==='Premier League')rp=lgCtx(ps[0]+' '+t);if(rp===null)rp=tp(ps[pi]);if(rp!==null){ps[pi]=rp;ch=true;}}
+    for(var pi=0;pi<ps.length;pi++){var rp=null;if(L==='ar'&&pi>0&&ps[pi]==='Premier League')rp=lgFromCountry(ps[0]);if(rp===null)rp=tp(ps[pi]);if(rp!==null){ps[pi]=rp;ch=true;}}
     if(ch)o=ps.join(' · ');
   }
   if(o===undefined)return null;
