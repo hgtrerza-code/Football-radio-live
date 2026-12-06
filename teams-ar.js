@@ -2,6 +2,64 @@
 (function(){
 if((document.documentElement.lang||"").slice(0,2)!=="ar")return;
 var T={
+"Baylor":"بايلور",
+"CD Estrella Roja":"إستريا روخا",
+"CD Guastatoya":"غواستاتويا",
+"CD Primeiro de Agosto":"بريميرو دي أغوستو",
+"Camioneros":"كاميونيروس",
+"Carolina Ascent FC":"كارولاينا أسنت",
+"DC Power FC":"دي سي باور",
+"Duke":"ديوك",
+"Dukla Prague II":"دوكلا براغ الثاني",
+"Everton CD":"إيفرتون التشيلي",
+"FC Sellier & Bellot Vla'im":"فلاشيم",
+"Independiente Petrolero":"إنديبندينتي بتروليرو",
+"Indiana":"إنديانا",
+"Inter Kashi":"إنتر كاشي",
+"Kruger United":"كروغر يونايتد",
+"Lexington SC":"ليكسينغتون",
+"Manta F.C.":"مانتا",
+"Milford FC":"ميلفورد",
+"Mushuc Runa":"موشوك رونا",
+"Nacional Asunción":"ناسيونال أسونسيون",
+"Oregon State":"ولاية أوريغون",
+"Oriente Petrolero":"أورينتي بتروليرو",
+"Perth Glory FC":"بيرث غلوري",
+"Polokwane City FC":"بولوكواني سيتي",
+"Punjab FC":"البنجاب",
+"Real España":"ريال إسبانيا",
+"Real Oruro":"ريال أورورو",
+"Real Tomayapo":"ريال تومايابو",
+"Red Arrows":"ريد أروز",
+"Red Star FC 93":"ريد ستار",
+"SMU":"جامعة ساذرن ميثوديست",
+"South Carolina":"ساوث كارولاينا",
+"Sport Huancayo":"سبورت هوانكايو",
+"Sporting Jax":"سبورتينغ جاكس",
+"Sportivo Ameliano":"سبورتيفو أميليانو",
+"Sportivo San Lorenzo":"سبورتيفو سان لورينزو",
+"Sportivo Trinidense":"سبورتيفو ترينيدينسي",
+"Stanford":"ستانفورد",
+"Stenhousemuir":"ستينهاوسموير",
+"Talleres de Remedios":"تاييريس دي ريميديوس",
+"Universidad Católica (Quito)":"الجامعة الكاثوليكية (كيتو)",
+"Universitario de Vinto":"أونيفرسيتاريو دي فينتو",
+"Vanderbilt":"فاندربيلت",
+"Vantaan Jalkapalloseura":"فانتان",
+"Wealdstone":"ويلدستون",
+"Wimborne Town":"ويمبورن تاون",
+"Worthing":"ورذينغ",
+"Xelajú MC":"شيلاخو",
+"Ñublense":"نيوبلينسي",
+"Belgium":"بلجيكا",
+"Bolivia":"بوليفيا",
+"Egypt":"مصر",
+"Honduras":"هندوراس",
+"China PR":"الصين",
+"Angola":"أنغولا",
+"Guatemala":"غواتيمالا",
+"Dublin":"دبلن",
+"Qatar":"قطر",
 "1. FC Köln":"كولن",
 "1. FC Magdeburg":"ماغدبورغ",
 "AC Milan":"ميلان",
@@ -741,6 +799,11 @@ function fixText(n){
   var p=n.parentNode,v=n.nodeValue;
   if(!p||!v||SKIP[p.nodeName]||!/[A-Za-z\u00C0-\u024F]/.test(v))return;
   var t=tr(v);
+  if(t===null){
+    /* « تابع هذا الفريق : X », « كرة القدم · Pays » */
+    var s=/^([\s\S]*[\u0600-\u06FF][\s\S]*?(?: : | · ))([^\u0600-\u06FF]+?)\s*$/.exec(v),n2=s&&tr(s[2]);
+    if(n2){n.nodeValue=s[1]+n2;return;}
+  }
   if(t!==null){
     var m=v.match(/^(\s*)[\s\S]*?(\s*)$/);
     n.nodeValue=(m?m[1]:"")+t+(m?m[2]:"");
@@ -759,14 +822,26 @@ function walk(root){
   while((x=w.nextNode()))a.push(x);
   for(var i=0;i<a.length;i++)fixText(a[i]);
 }
+/* Attributs (infobulles, lecteurs d'écran, images) */
+function fixAttrs(root){
+  if(!root||root.nodeType!==1)return;
+  var els=[root].concat([].slice.call(root.querySelectorAll("[title],[aria-label],[alt]")));
+  els.forEach(function(e){["title","aria-label","alt"].forEach(function(a){
+    var v=e.getAttribute(a);if(!v)return;
+    var r=tr(v);
+    if(r===null){var s=/^(.*[\u0600-\u06FF].*?(?: : | · ))([^\u0600-\u06FF]+?)\s*$/.exec(v),n=s&&tr(s[2]);if(n)r=s[1]+n;}
+    if(r!==null&&r!==v)e.setAttribute(a,r);
+  });});
+}
 function start(){
+  fixAttrs(document.body);
   walk(document.body);
   if(!window.MutationObserver)return;
   new MutationObserver(function(ms){
     for(var i=0;i<ms.length;i++){
       var m=ms[i];
       if(m.type==="characterData"){fixText(m.target);continue;}
-      for(var j=0;j<m.addedNodes.length;j++)walk(m.addedNodes[j]);
+      for(var j=0;j<m.addedNodes.length;j++){walk(m.addedNodes[j]);fixAttrs(m.addedNodes[j]);}
     }
   }).observe(document.body,{childList:true,subtree:true,characterData:true});
 }
