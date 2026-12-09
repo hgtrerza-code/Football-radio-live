@@ -1,0 +1,51 @@
+# FootLive Pro
+
+> FootLive Pro (https://www.footlivepro.com) est un site gratuit, pensé pour le téléphone et sans inscription, pour suivre le football mondial : scores en direct, heures des matchs du jour, classements, meilleurs buteurs, programme TV et radios sport en direct. Il couvre la Ligue des champions, la Premier League, LaLiga, la Serie A, la Bundesliga, la Ligue 1, la Botola Pro (Maroc) et de nombreux autres championnats. Les scores, classements et statistiques sont générés automatiquement à partir de sources de données ; le contenu éditorial est rédigé par la rédaction. Le site existe en 7 langues : français (par défaut), anglais, espagnol, italien, néerlandais, allemand et arabe.
+
+## Pages principales
+
+- [Scores en direct (accueil)](https://www.footlivepro.com/): scores en direct, résultats et heures des matchs des grandes compétitions.
+- [Radios](https://www.footlivepro.com/radio.html): radios foot et sport à écouter en direct, classées par compétition.
+- [Classements](https://www.footlivepro.com/classements.html): classements en direct des principaux championnats et de la Ligue des champions.
+- [Buteurs](https://www.footlivepro.com/buteurs/): meilleurs buteurs de chaque championnat et compétition, avec le nombre de buts.
+
+## Matchs et programme
+
+- [Matchs du jour](https://www.footlivepro.com/matchs-du-jour.html): tous les matchs de la journée avec heure, score et statut ; chaque match a sa propre page (heure dans plusieurs pays, suivi en direct, FAQ).
+- [Programme TV football](https://www.footlivepro.com/programme-tv.html): les matchs importants du jour et la chaîne qui les diffuse (beIN SPORTS, Arryadia, etc.).
+- [Sélections nationales](https://www.footlivepro.com/selections.html): Coupe du monde, CAN, Euro, Ligue des nations et qualifications.
+- [Actualités football](https://www.footlivepro.com/actualites.html): les infos du jour issues de grands médias sportifs.
+
+## Compétitions
+
+- [Ligue des champions](https://www.footlivepro.com/ligue-des-champions.html)
+- [Premier League](https://www.footlivepro.com/premier-league.html)
+- [LaLiga](https://www.footlivepro.com/laliga.html)
+- [Serie A](https://www.footlivepro.com/serie-a.html)
+- [Bundesliga](https://www.footlivepro.com/bundesliga.html)
+- [Ligue 1](https://www.footlivepro.com/ligue-1.html)
+- [Botola Pro](https://www.footlivepro.com/botola-pro.html)
+- [Europa League](https://www.footlivepro.com/europa-league.html)
+- [Conference League](https://www.footlivepro.com/conference-league.html)
+- [Liga Portugal](https://www.footlivepro.com/liga-portugal.html)
+- [Eredivisie](https://www.footlivepro.com/eredivisie.html)
+- [Football féminin](https://www.footlivepro.com/football-feminin.html)
+
+## Informations sur le site
+
+- [À propos](https://www.footlivepro.com/a-propos.html): qui édite le site, d'où viennent les données, comment il est financé.
+- [Contact](https://www.footlivepro.com/contact.html): questions, suggestions, score erroné, demandes sur les données.
+
+## Autres langues
+
+- [English](https://www.footlivepro.com/en/)
+- [Español](https://www.footlivepro.com/es/)
+- [Italiano](https://www.footlivepro.com/it/)
+- [Nederlands](https://www.footlivepro.com/nl/)
+- [Deutsch](https://www.footlivepro.com/de/)
+- [العربية](https://www.footlivepro.com/ar/)
+
+## Optional
+
+- [Plan du site](https://www.footlivepro.com/sitemap-index.xml)
+- [Données des matchs du jour (JSON)](https://www.footlivepro.com/matchs-du-jour.json)
