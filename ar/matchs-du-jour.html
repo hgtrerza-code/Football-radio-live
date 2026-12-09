@@ -207,7 +207,7 @@ function fromWorker(ev,LG){var c=(ev.competitions&&ev.competitions[0]||{}).compe
 var s=(ev.status&&ev.status.type)||{},off=/postponed|cancel|suspend|abandon/i.test((s.name||'')+' '+(s.description||''));
 return{id:String(ev.id),state:off?'off':(s.state||'pre'),label:(ev.status&&ev.status.displayClock)||'',h:h&&h.score!==''?Number(h.score):null,a:a&&a.score!==''?Number(a.score):null,hl:h&&h.team&&h.team.logo,al:a&&a.team&&a.team.logo,ll:(LG||{})[((ev.uid||'').match(/l:(\d+)/)||[])[1]]}}
 function get(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
-function live(){return Promise.all([ymd(0),ymd(-1)].map(function(d){return get(WK+'all/scoreboard?dates='+d+'&limit=1000').catch(function(){return null})})).then(function(r){
+function live(){return Promise.all([ymd(0),ymd(-1)].map(function(d){var q='all/scoreboard?dates='+d+'&limit=1000';return get('https://site.api.espn.com/apis/site/v2/sports/soccer/'+q).catch(function(){return get(WK+q)}).catch(function(){return null})})).then(function(r){
 var out=[];r.forEach(function(j){var LG=lgl(j);if(j&&j.events)j.events.forEach(function(e){out.push(fromWorker(e,LG))})});if(!out.length)throw 0;return out})}
 function stat(){return get('/matchs-du-jour.json?t='+(Date.now()/60000|0)).then(function(d){return d.matches||[]})}
 function lgl(j){var o={};(j&&j.leagues||[]).forEach(function(l){var a=l.logos||[],d=a.filter(function(x){return(x.rel||[]).indexOf('dark')>-1})[0]||a[0];if(d&&d.href)o[String(l.id)]=d.href});return o}
@@ -224,6 +224,6 @@ function run(){if(document.hidden)return;live().catch(stat).then(function(ms){va
 list.forEach(function(li){var m=by[li.dataset.id];if(!m)return;li._m=m;if(li._s||!io)logos(li,m);else if(!li._o){li._o=1;io.observe(li)}});
 apply(by);save(ms);if(window.__hubAfter)window.__hubAfter()}).catch(function(){})}
 var c0=cached();if(c0){apply(c0);if(window.__hubAfter)window.__hubAfter()}
-setInterval(run,30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)run()});run();
+setInterval(run,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)run()});run();
 })();
 </script>
