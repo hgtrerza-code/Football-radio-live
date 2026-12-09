@@ -76,5 +76,6 @@ footer{border-top:1px solid var(--border);padding:1.5rem 0;text-align:center;col
 document.getElementById("contact-form").addEventListener("submit",function(e){e.preventDefault();var q=encodeURIComponent,g=function(i){return document.getElementById(i).value};
 location.href="mailto:contact@footlivepro.com?subject="+q("[FootLive Pro] "+g("cf-subj"))+"&body="+q(g("cf-msg")+"\n\n— "+g("cf-name")+" ("+g("cf-mail")+")")});
 </script>
+<script src="/radio-lite.js" defer></script>
 </body>
 </html>
