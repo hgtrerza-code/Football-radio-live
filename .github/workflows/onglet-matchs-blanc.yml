@@ -1,0 +1,51 @@
+name: Onglet Matchs du jour en blanc
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remplacer le vert par le blanc
+        run: |
+          python3 - <<'PY'
+          import re, glob
+          W = "var(--text-main,#fff)"
+          R = [
+            ("a[data-mj]{color:#86efac}", "a[data-mj]{color:" + W + ";font-weight:700}"),
+            ("a[data-mj]:hover{color:#bbf7d0}", "a[data-mj]:hover{color:" + W + "}"),
+            ("a[data-mj].on{color:#86efac;border-bottom-color:#86efac}", "a[data-mj].on{color:" + W + ";border-bottom-color:" + W + "}"),
+            ("a[data-mj].on::before{background:#86efac}", "a[data-mj].on::before{background:" + W + "}"),
+            ("a[data-mj]{background:rgba(134,239,172,.10);border-bottom-color:rgba(134,239,172,.45)}", "a[data-mj]{background:transparent;border-bottom-color:transparent}"),
+            ("a[data-mj]:hover{background:rgba(134,239,172,.18)}", "a[data-mj]:hover{background:rgba(127,127,127,.12)}"),
+            ("a[data-mj].on{background:rgba(134,239,172,.16);border-bottom-color:#86efac}", "a[data-mj].on{background:transparent;border-bottom-color:" + W + "}"),
+          ]
+          n = 0
+          files = [f for e in ("html", "css", "js", "py") for f in glob.glob("**/*." + e, recursive=True)]
+          for p in files:
+              s = open(p, encoding="utf-8").read()
+              t = s
+              for a, b in R:
+                  t = t.replace(a, b)
+              if p.endswith(".html"):
+                  t = re.sub(r'((?:site-shell|competition)\.css)(\?v=[\w.-]+)?"', r'\1?v=mj2"', t)
+              if t != s:
+                  open(p, "w", encoding="utf-8").write(t)
+                  n += 1
+          print("fichiers modifiés :", n)
+          PY
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          if ! git diff --cached --quiet; then
+            git commit -m "Onglet Matchs du jour : texte blanc"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi
