@@ -500,7 +500,7 @@ def footer_html(lang, alt_urls):
                       "goalOnT": t["goal_on_t"], "goalOffT": t["goal_off_t"]}, ensure_ascii=False)
     return ('<footer><div class="c"><nav class="lang-links" aria-label="%s">%s</nav><nav class="legal-links" aria-label="%s">%s</nav>'
             '<p>%s</p></div></footer>\n' % (esc(t["footer_lang_aria"]), langs, esc(t["footer_legal_aria"]), legal, esc(t["footer_copy"]))
-            + SHELL_JS.replace("__CFG__", cfg))
+            + SHELL_JS.replace("__CFG__", cfg) + '\n<script src="/radio-lite.js" defer></script>\n')
 
 
 def alternates(lang_urls):

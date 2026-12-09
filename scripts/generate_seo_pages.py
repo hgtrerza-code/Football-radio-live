@@ -438,6 +438,7 @@ def page(title, desc, path, body, ld, noindex=False):
 </main>
 <footer><div class="c"><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="/contact.html">Contact</a>
 <p>FootLive Pro © {now.year} — {ts}</p></div></footer>
+<script src="/radio-lite.js" defer></script>
 </body></html>
 """
 
