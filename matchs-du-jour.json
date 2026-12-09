@@ -1,6 +1,6 @@
 {
  "date": "2026-12-09",
- "generated": "2026-12-09T01:09:40.816Z",
+ "generated": "2026-12-09T05:21:29.522Z",
  "extra": 24,
  "matches": [
   {
@@ -378,12 +378,12 @@
    "start": "2026-12-09T01:15Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/8109.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/6137.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+6'",
    "home": "América de Cali",
    "away": "Atlético Bucaramanga",
-   "h": 0,
-   "a": 0,
+   "h": 1,
+   "a": 2,
    "venue": "Pascual Guerrero",
    "place": "Cali, Colombia"
   },
@@ -394,12 +394,12 @@
    "start": "2026-12-09T01:15Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/5484.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/2672.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+6'",
    "home": "Millonarios",
    "away": "Deportivo Cali",
-   "h": 0,
-   "a": 0,
+   "h": 2,
+   "a": 2,
    "venue": "Estadio Nemesio Camacho El Campín",
    "place": "Bogota, Colombia"
   },
