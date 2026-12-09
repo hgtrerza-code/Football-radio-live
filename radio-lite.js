@@ -1,0 +1,116 @@
+/* FootLive Pro : lecteur radio persistant pour les pages sans lecteur intégré
+ * (pages de matchs, buteurs, clubs, mentions légales, contact…).
+ * Reprend automatiquement la radio lancée sur une autre page (sessionStorage "fl_radio"),
+ * affiche le lecteur en bas et se reconnecte sans fin en cas de coupure.
+ * Si le navigateur bloque la reprise automatique, un simple toucher sur l'écran la relance. */
+(function () {
+  "use strict";
+  if (window.__radLite || document.getElementById("radio-mini")) return;
+  window.__radLite = 1;
+  var saved; try { saved = JSON.parse(sessionStorage.getItem("fl_radio") || "null"); } catch (e) { }
+  if (!saved || !saved.s) return;
+
+  var R = { au: new Audio(), want: true, src: saved.s, name: saved.n || "Radio", url: saved.u || "", hls: null, timer: null, retries: 0, pausedAt: 0, state: "connecting", t0: 0, hn: 0 };
+  var au = R.au; au.preload = "none"; au.setAttribute("playsinline", "");
+  var bar;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function css() {
+    var st = document.createElement("style");
+    st.textContent = "#radio-mini{position:fixed;left:0;right:0;bottom:0;z-index:1500;display:none;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(13,21,36,.99);border-top:2px solid #22c55e;color:#e8edf5;font:14px system-ui,sans-serif}" +
+      "#radio-mini.on{display:flex}#radio-mini .rav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#334155,#475569);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}" +
+      "#radio-mini .in{flex:1;min-width:0}#radio-mini b{display:block;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#radio-mini small{display:block;color:#94a3b8;font-size:.7rem}" +
+      "#radio-mini .rlive{background:#ef4444;color:#fff;border-radius:4px;padding:0 5px;font-weight:800;font-size:.62rem;margin-right:4px}" +
+      "#radio-mini button{background:#1e293b;color:#e8edf5;border:1px solid #334155;border-radius:16px;padding:7px 14px;font-weight:700;font-size:.75rem;cursor:pointer;font-family:inherit}" +
+      "body.radio-on{padding-bottom:76px}";
+    document.head.appendChild(st);
+  }
+  function paint() {
+    if (!bar) return;
+    var st = { playing: "🔊 En lecture", connecting: "⏳ Connexion…", blocked: "👆 Touchez l'écran pour reprendre", error: "⚠️ Reconnexion…" }[R.state] || "⏳ Connexion…";
+    var h = '<div class="rav">📻</div><div class="in"><b>' + esc(R.name) + '</b><small><span class="rlive">LIVE</span>' + st + '</small></div><button type="button" id="rl-stop">■ Arrêter</button>';
+    if (bar.dataset.h !== h) { bar.innerHTML = h; bar.dataset.h = h; }
+    bar.classList.toggle("on", R.want); document.body.classList.toggle("radio-on", R.want);
+  }
+  function media() {
+    if (!("mediaSession" in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: R.name, artist: "FootLive Pro — Radio en direct", album: "Football" });
+      navigator.mediaSession.setActionHandler("play", function () { resume(); });
+      navigator.mediaSession.setActionHandler("pause", stop);
+      navigator.mediaSession.setActionHandler("stop", stop);
+    } catch (e) { }
+  }
+  var hlsP;
+  function loadHls() {
+    if (window.Hls) return Promise.resolve(window.Hls);
+    return hlsP || (hlsP = new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"; s.onload = function () { ok(window.Hls); }; s.onerror = function () { ko(new Error("hls")); }; document.head.appendChild(s); }));
+  }
+  function load() {
+    var src = R.src; if (!src) return;
+    if (R.hls) { try { R.hls.destroy(); } catch (e) { } R.hls = null; }
+    R.pausedAt = 0; R.state = "connecting"; R.t0 = Date.now(); R.hn = 0; paint();
+    function go() { var p = au.play(); if (p && p.catch) p.catch(function (err) { if (!R.want || (err && err.name === "AbortError")) return; if (err && err.name === "NotAllowedError") { R.state = "blocked"; paint(); } else reconnect(); }); }
+    if (/\.m3u8(\?|$)/i.test(src) && !au.canPlayType("application/vnd.apple.mpegurl")) {
+      loadHls().then(function (Hls) {
+        if (!R.want || R.src !== src) return;
+        if (!Hls || !Hls.isSupported()) { R.state = "error"; return paint(); }
+        var h = new Hls(); R.hls = h; h.loadSource(src); h.attachMedia(au);
+        h.on(Hls.Events.MANIFEST_PARSED, go);
+        h.on(Hls.Events.ERROR, function (_, d) {
+          if (!d.fatal) return;
+          if (d.type === Hls.ErrorTypes.NETWORK_ERROR) { if (++R.hn <= 3) setTimeout(function () { if (R.hls === h && R.want) h.startLoad(); }, 1000 * R.hn); else reconnect(); }
+          else if (d.type === Hls.ErrorTypes.MEDIA_ERROR) h.recoverMediaError(); else reconnect();
+        });
+      }).catch(reconnect);
+    } else { au.src = src; au.load(); go(); }
+  }
+  function reconnect() {
+    if (!R.want || R.timer) return;
+    R.state = R.retries >= 6 ? "error" : "connecting"; paint();
+    var delay = Math.min(15000, 500 * Math.pow(2, Math.min(R.retries++, 10)));
+    R.timer = setTimeout(function () { R.timer = null; if (R.want) load(); }, delay);
+  }
+  function resume() {
+    if (!R.want || R.timer) return;
+    if (au.paused || au.ended) {
+      if (au.ended || au.error || (R.pausedAt && Date.now() - R.pausedAt > 5000) || !au.src && !R.hls) load();
+      else { var p = au.play(); if (p && p.catch) p.catch(function (err) { if (err && err.name === "NotAllowedError") { R.state = "blocked"; paint(); } else if (!err || err.name !== "AbortError") reconnect(); }); }
+    }
+  }
+  function kick(force) {
+    if (!R.want) return;
+    if (R.state !== "playing" && (force || Date.now() - R.t0 > 3000)) { R.retries = 0; if (R.timer) { clearTimeout(R.timer); R.timer = null; } load(); } else resume();
+  }
+  function stop() {
+    try { sessionStorage.removeItem("fl_radio"); } catch (e) { }
+    R.want = false; if (R.timer) { clearTimeout(R.timer); R.timer = null; }
+    if (R.hls) { try { R.hls.destroy(); } catch (e) { } R.hls = null; }
+    au.pause(); au.removeAttribute("src"); au.load(); R.state = ""; paint();
+    if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "none";
+  }
+  function init() {
+    css();
+    bar = document.createElement("div"); bar.id = "radio-mini"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Lecteur radio");
+    document.body.appendChild(bar);
+    bar.addEventListener("click", function (e) { if (e.target.closest("#rl-stop")) stop(); });
+    au.addEventListener("playing", function () { R.retries = 0; R.hn = 0; R.pausedAt = 0; R.state = "playing"; paint(); if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing"; });
+    au.addEventListener("pause", function () { if (!R.want) return; R.pausedAt = R.pausedAt || Date.now(); setTimeout(resume, 300); });
+    au.addEventListener("ended", reconnect);
+    au.addEventListener("error", function () { if (R.want) reconnect(); });
+    var lastT = -1, same = 0;
+    setInterval(function () {   // chien de garde : relance si coupé, figé ou coincé en connexion
+      if (!R.want) { same = 0; return; }
+      if (R.timer) return;
+      if (au.paused) { same = 0; resume(); return; }
+      if (R.state === "playing") { if (au.currentTime === lastT) { if (++same >= 3) { same = 0; reconnect(); } } else same = 0; }
+      else if (Date.now() - R.t0 > 15000) { same = 0; reconnect(); }
+      lastT = au.currentTime;
+    }, 4000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) kick(); });
+    window.addEventListener("pageshow", function () { kick(); }); window.addEventListener("focus", function () { kick(); }); window.addEventListener("online", function () { kick(true); });
+    ["pointerdown", "touchend", "keydown"].forEach(function (ev) { document.addEventListener(ev, function () { if (R.want && au.paused) resume(); }, { passive: true }); });
+    media(); load();
+  }
+  if (document.body) init(); else document.addEventListener("DOMContentLoaded", init);
+})();

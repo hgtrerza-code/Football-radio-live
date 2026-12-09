@@ -4,11 +4,11 @@
  * - Jamais de cache pour les API (Workers, ESPN, 365Scores, YouTube), les flux radio ni les requêtes non GET.
  * Pour forcer une mise à jour chez tous les visiteurs, changer VERSION.
  */
-const VERSION = "2026-12-06-6";
+const VERSION = "2026-12-09-1";
 const STATIC_CACHE = "flp-static-" + VERSION;
 const PAGE_CACHE = "flp-pages-" + VERSION;
 const MAX_PAGES = 40;   // le cache des pages visitées ne grossit pas sans limite
-const PRECACHE = ["/favicon-192x192.png", "/competition.css", "/competition.js", "/i18n.js", "/install-app.js", "/404.html"];
+const PRECACHE = ["/favicon-192x192.png", "/competition.css", "/competition.js", "/i18n.js", "/install-app.js", "/radio-lite.js", "/404.html"];
 
 self.addEventListener("install", function (event) {
   event.waitUntil(

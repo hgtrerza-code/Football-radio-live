@@ -2212,7 +2212,7 @@ html[data-selpage] #compbar{display:none!important}
         }
         // ===== Radio persistante : un seul lecteur global, jamais détruit par les rafraîchissements de la page,
         // et relancé automatiquement s'il est interrompu (notification, appel, perte de focus audio, coupure réseau…) =====
-        const RAD = { au: new Audio(), want: false, src: "", name: "", url: "", hls: null, timer: null, retries: 0, pausedAt: 0, state: "" };
+        const RAD = { au: new Audio(), want: false, src: "", name: "", url: "", hls: null, timer: null, retries: 0, pausedAt: 0, state: "", t0: 0, hn: 0 };
         RAD.au.preload = "none"; RAD.au.setAttribute("playsinline", "");
         function radPaint() {
             document.querySelectorAll(".radio-btn[data-stream]").forEach(b => b.classList.toggle("on", RAD.want && b.dataset.stream === RAD.src));
@@ -2242,7 +2242,7 @@ html[data-selpage] #compbar{display:none!important}
         function radLoad() {
             const au = RAD.au, src = RAD.src; if (!src) return;
             if (RAD.hls) { try { RAD.hls.destroy(); } catch (e) { } RAD.hls = null; }
-            RAD.pausedAt = 0; RAD.state = "connecting"; radPaint();
+            RAD.pausedAt = 0; RAD.state = "connecting"; RAD.t0 = Date.now(); RAD.hn = 0; radPaint();
             const go = () => { const p = au.play(); if (p && p.catch) p.catch(err => { if (!RAD.want || (err && err.name === "AbortError")) return; if (err && err.name === "NotAllowedError") { RAD.state = "blocked"; radPaint(); } else radReconnect(); }); };
             if (/\.m3u8(\?|$)/i.test(src) && !au.canPlayType("application/vnd.apple.mpegurl")) {
                 loadHls().then(Hls => {
@@ -2250,15 +2250,15 @@ html[data-selpage] #compbar{display:none!important}
                     if (!Hls || !Hls.isSupported()) { RAD.state = "error"; return radPaint(); }
                     const h = new Hls(); RAD.hls = h; h.loadSource(src); h.attachMedia(au);
                     h.on(Hls.Events.MANIFEST_PARSED, go);
-                    h.on(Hls.Events.ERROR, (_, d) => { if (!d.fatal) return; if (d.type === Hls.ErrorTypes.NETWORK_ERROR) h.startLoad(); else if (d.type === Hls.ErrorTypes.MEDIA_ERROR) h.recoverMediaError(); else radReconnect(); });
+                    h.on(Hls.Events.ERROR, (_, d) => { if (!d.fatal) return; if (d.type === Hls.ErrorTypes.NETWORK_ERROR) { if (++RAD.hn <= 3) setTimeout(() => { if (RAD.hls === h && RAD.want) h.startLoad(); }, 1000 * RAD.hn); else radReconnect(); } else if (d.type === Hls.ErrorTypes.MEDIA_ERROR) h.recoverMediaError(); else radReconnect(); });
                 }).catch(() => radReconnect());
             } else { au.src = src; au.load(); go(); }
         }
         function radReconnect() {
             if (!RAD.want || RAD.timer) return;
-            if (RAD.retries >= 10) { RAD.state = "error"; radPaint(); return; }
-            RAD.state = "connecting"; radPaint();
-            const delay = Math.min(8000, 500 * Math.pow(2, RAD.retries++));
+            // Ne jamais abandonner tant que l'utilisateur veut écouter (coupure réseau, veille de l'écran…) : on réessaie sans fin, avec un délai plafonné
+            RAD.state = RAD.retries >= 6 ? "error" : "connecting"; radPaint();
+            const delay = Math.min(15000, 500 * Math.pow(2, Math.min(RAD.retries++, 10)));
             RAD.timer = setTimeout(() => { RAD.timer = null; if (RAD.want) radLoad(); }, delay);
         }
         function radResume() {
@@ -2284,19 +2284,23 @@ html[data-selpage] #compbar{display:none!important}
         }
         (function radInit() {
             const au = RAD.au;
-            au.addEventListener("playing", () => { RAD.retries = 0; RAD.pausedAt = 0; RAD.state = "playing"; radPaint(); if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing"; });
+            au.addEventListener("playing", () => { RAD.retries = 0; RAD.hn = 0; RAD.pausedAt = 0; RAD.state = "playing"; radPaint(); if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing"; });
             au.addEventListener("pause", () => { if (!RAD.want) return; RAD.pausedAt = RAD.pausedAt || Date.now(); setTimeout(radResume, 300); });   // pause imposée par le système (notification…) → on relance
             au.addEventListener("ended", () => radReconnect());
             au.addEventListener("error", () => { if (RAD.want) radReconnect(); });
             let lastT = -1, same = 0;
             setInterval(() => {   // chien de garde : relance si coupé ou figé
                 if (!RAD.want) { same = 0; return; }
+                if (RAD.timer) return;
                 if (au.paused) { same = 0; radResume(); return; }
-                if (RAD.state === "playing" && au.currentTime === lastT) { if (++same >= 3) { same = 0; radReconnect(); } } else same = 0;
+                if (RAD.state === "playing") { if (au.currentTime === lastT) { if (++same >= 3) { same = 0; radReconnect(); } } else same = 0; }
+                else if (Date.now() - RAD.t0 > 15000) { same = 0; radReconnect(); }   // coincé en « connexion » ou en « erreur » : on relance
                 lastT = au.currentTime;
             }, 4000);
-            document.addEventListener("visibilitychange", () => { if (!document.hidden) radResume(); });
-            window.addEventListener("pageshow", radResume); window.addEventListener("focus", radResume); window.addEventListener("online", () => { RAD.retries = 0; radResume(); });
+            // Retour sur la page / réseau retrouvé : si la lecture n'est pas active, on repart de zéro (compteur d'essais remis à 0)
+            const kick = force => { if (!RAD.want) return; if (RAD.state !== "playing" && (force || Date.now() - RAD.t0 > 3000)) { RAD.retries = 0; if (RAD.timer) { clearTimeout(RAD.timer); RAD.timer = null; } radLoad(); } else radResume(); };
+            document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
+            window.addEventListener("pageshow", () => kick()); window.addEventListener("focus", () => kick()); window.addEventListener("online", () => kick(true));
             document.addEventListener("pointerdown", () => { if (RAD.want && au.paused) radResume(); }, { passive: true });
         })();
         function stopRadio() { radStop(); }
