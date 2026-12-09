@@ -97,11 +97,11 @@ header .brand{white-space:nowrap}
 @media(max-width:700px){#tabbar .container{overflow:hidden!important;gap:0!important;padding:0 4px!important;justify-content:stretch!important}#tabbar .container>a,#tabbar .container>.more-btn{flex:1 1 0!important;min-width:0!important;max-width:none!important}#tabbar .container>a::after,#tabbar .container>.more-btn::after{max-width:100%;overflow:hidden;text-overflow:ellipsis}#tabbar .container:not(:has(.more-btn))::after{content:"";flex:1 1 0;order:6}#tabbar .container>a[data-sel],#tabbar .container>a[data-go="clubs"],#tabbar .container>a[data-go="table"],#tabbar .container>a[data-go="buteurs"],#tabbar .container>a[data-go="news"],#tabbar .container>a[data-go="women"]{display:none!important}}
 
 /* onglet Matchs du jour : vert doux */
-#tabbar .container>a[data-mj]{color:#86efac}
-#tabbar .container>a[data-mj]:hover{color:#bbf7d0}
-#tabbar .container>a[data-mj].on{color:#86efac;border-bottom-color:#86efac}
-#tabbar .container>a[data-mj].on::before{background:#86efac}
-@media(min-width:701px){#tabbar .container>a[data-mj]{background:rgba(134,239,172,.10);border-bottom-color:rgba(134,239,172,.45)}#tabbar .container>a[data-mj]:hover{background:rgba(134,239,172,.18)}#tabbar .container>a[data-mj].on{background:rgba(134,239,172,.16);border-bottom-color:#86efac}}
+#tabbar .container>a[data-mj]{color:var(--text-main,#fff);font-weight:700}
+#tabbar .container>a[data-mj]:hover{color:var(--text-main,#fff)}
+#tabbar .container>a[data-mj].on{color:var(--text-main,#fff);border-bottom-color:var(--text-main,#fff)}
+#tabbar .container>a[data-mj].on::before{background:var(--text-main,#fff)}
+@media(min-width:701px){#tabbar .container>a[data-mj]{background:transparent;border-bottom-color:transparent}#tabbar .container>a[data-mj]:hover{background:rgba(127,127,127,.12)}#tabbar .container>a[data-mj].on{background:transparent;border-bottom-color:var(--text-main,#fff)}}
 /* point rouge « direct » sur l'onglet Matchs du jour */
 @keyframes mjdot{0%,100%{opacity:1}50%{opacity:.35}}
 @media(min-width:701px){#tabbar .container>a[data-mj]::after{content:"";width:7px;height:7px;border-radius:50%;background:#ef4444;flex:0 0 7px;margin-left:1px;animation:mjdot 1.2s infinite}}
