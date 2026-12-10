@@ -894,6 +894,32 @@ def build_hub(items, today, upcoming, lang, others=(), yday=(), gen_ms=0):
     live_hidden = "" if any(m["state"] == "in" for m in list(items) + list(others)) else " hidden"
     crumb_sep = "‹" if t["dir"] == "rtl" else "›"
     seo = seo_block(t["seo_h_h2"], t["seo_h"], t["seo_h_h2"])
+    # ── Données structurées : SportsEvent (matchs du jour, dans un ItemList) + FAQPage (questions visibles du bloc SEO)
+    ld = [crumbs]
+    evs = []
+    for m in sorted(list(items), key=match_order) + sorted(list(others), key=others_order):
+        try:
+            st = datetime.fromisoformat(m["start"].replace("Z", "+00:00"))
+        except Exception:
+            continue
+        lgn = m.get("lg") or ""
+        cpg = comp_page(lgn)
+        evs.append({"@type": "SportsEvent", "name": f"{m['home']} – {m['away']}", "sport": "Football", "startDate": m["start"],
+                    "endDate": (st + timedelta(hours=2)).isoformat().replace("+00:00", "Z"),
+                    "eventStatus": "https://schema.org/EventPostponed" if m.get("state") == "off" else "https://schema.org/EventScheduled",
+                    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                    "location": {"@type": "Place", "name": m.get("venue") or lgn, "address": m.get("place") or m.get("venue") or lgn or "—"},
+                    "organizer": {"@type": "Organization", "name": lgn, "url": f"{SITE}{pre}/{cpg}.html" if cpg else SITE + (pre or "") + "/"},
+                    "image": [SITE + "/og-image.png"],
+                    "homeTeam": {"@type": "SportsTeam", "name": m["home"]}, "awayTeam": {"@type": "SportsTeam", "name": m["away"]},
+                    "url": SITE + match_href(m, lang, today)})
+    if evs:
+        ld.append({"@type": "ItemList", "name": title, "numberOfItems": len(evs),
+                   "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": e} for i, e in enumerate(evs)]})
+    faq_h = [{"@type": "Question", "name": q.format(**kw), "acceptedAnswer": {"@type": "Answer", "text": a.format(**kw)}}
+             for q, a in t["seo_h"] if q]
+    if faq_h:
+        ld.append({"@type": "FAQPage", "mainEntity": faq_h})
     body = f"""<main class="c">
 <p class="crumbs"><a href="{pre}/">{esc(t['home'])}</a> {crumb_sep} {esc(t['mj'])}</p>
 <h1 class="hv"><span class="lvd" aria-hidden="true"{live_hidden}></span>{esc(t['h_h1'].format(**kw))}</h1>
@@ -907,7 +933,7 @@ def build_hub(items, today, upcoming, lang, others=(), yday=(), gen_ms=0):
     hub_js = (HUB_JS.replace("__D__", today).replace("__W__", WORKER).replace("__G__", str(int(gen_ms)))
               .replace("__L__", json.dumps({k: t[k] for k in ("s_pre", "s_in", "s_post", "s_off")}, ensure_ascii=False)))
     ui_js = HUB_UI_JS.replace("__D__", today).replace("__U__", json.dumps({k: t[k] for k in ("fav_h", "fav_t")}, ensure_ascii=False))
-    return head(lang, title, desc, url, ld_script([crumbs]), lang_urls, alt_urls) + body + footer_html(lang, alt_urls) + ui_js + hub_js
+    return head(lang, title, desc, url, ld_script(ld), lang_urls, alt_urls) + body + footer_html(lang, alt_urls) + ui_js + hub_js
 
 
 def ping_indexnow(urls):
