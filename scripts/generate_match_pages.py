@@ -449,19 +449,38 @@ def _sel_label(lang):
         return None
 
 
+_LBL = {}
+def _lang_labels(lang):
+    """{clé d'onglet: libellé} lu dans la barre de <langue>/index.html (déjà traduite) : source de vérité des libellés."""
+    if lang in _LBL:
+        return _LBL[lang]
+    out = {}
+    try:
+        t = open(("" if lang == "fr" else lang + "/") + "index.html", encoding="utf-8").read()
+        for a in re.findall(r'<a [^>]*>.*?</a>', NAV_RE.search(t).group(0), re.S):
+            k = re.search(r'data-go="([^"]+)"', a)
+            key = k.group(1) if k else ("mj" if "data-mj" in a else "sel" if "data-sel" in a else "x")
+            out[key] = html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<span>.*?</span>', '', a, flags=re.S))).strip()
+    except Exception:
+        pass
+    _LBL[lang] = out
+    return out
+
+
 def nav_html(lang, active="mj"):
     """Barre d'onglets de l'accueil, dans la langue de la page ; « Matchs du jour » est actif sur le hub et sur les pages match."""
     t, p, D = T[lang], prefix(lang), _i18n_dict().get(lang, {})
+    LB = _lang_labels(lang)
     out = []
     for key, a in shell_parts()[2]:
         label = re.search(r'</span>([^<]*)</a>', a)
         label = label.group(1).strip() if label else ""
-        if key == "scores": href, new = p + "/", D.get(label, label)
+        if key == "scores": href, new = p + "/", LB.get(key) or D.get(label, label)
         elif key == "mj": href, new = p + "/matchs-du-jour.html", t["mj"]
-        elif key == "clubs": href, new = p + "/#clubs", D.get(label, label)
-        elif key == "buteurs": href, new = p + "/#buteurs", D.get(label, label)
+        elif key == "clubs": href, new = p + "/#clubs", LB.get(key) or D.get(label, label)
+        elif key == "buteurs": href, new = p + "/#buteurs", LB.get(key) or D.get(label, label)
         elif key == "sel": href, new = p + "/selections.html", _sel_label(lang) or label
-        else: href, new = (p if key in ("tv", "radio", "table", "news", "women") else "") + ROOT_PAGES.get(key, "/"), D.get(label, label)   # Radio, Classements, Programme TV : pages traduites (/en/radio.html…)
+        else: href, new = (p if key in ("tv", "radio", "table", "news", "women") else "") + ROOT_PAGES.get(key, "/"), LB.get(key) or D.get(label, label)   # Radio, Classements, Programme TV : pages traduites (/en/radio.html…)
         a = re.sub(r'href="[^"]*"', 'href="%s"' % href, a, count=1)
         a = re.sub(r'(</span>)[^<]*(</a>)', lambda m: m.group(1) + esc(new) + m.group(2), a, count=1)
         if key == "mj":
