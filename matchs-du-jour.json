@@ -1,6 +1,6 @@
 {
  "date": "2026-12-12",
- "generated": "2026-12-12T22:20:14.286Z",
+ "generated": "2026-12-12T22:24:42.305Z",
  "extra": 77,
  "matches": [
   {
@@ -379,7 +379,7 @@
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/14.png",
    "state": "in",
-   "label": "88'",
+   "label": "90'+2'",
    "home": "Gil Vicente",
    "away": "Sporting CP",
    "h": 0,
@@ -555,7 +555,7 @@
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/16.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/1.png",
    "state": "in",
-   "label": "19'",
+   "label": "23'",
    "home": "Rosario Central",
    "away": "River Plate",
    "h": 0,
@@ -2234,7 +2234,7 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/6037.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/4818.png",
    "state": "in",
-   "label": "45'+2'",
+   "label": "45'+4'",
    "home": "Carabobo",
    "away": "Deportivo Táchira",
    "h": 1,
