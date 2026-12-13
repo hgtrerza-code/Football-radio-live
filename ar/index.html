@@ -1090,7 +1090,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
 <symbol id="f-nl" viewBox="0 0 20 20"><g clip-path="url(#flcc)"><rect width="20" height="7" fill="#c8323c"/><rect y="6.67" width="20" height="6.67" fill="#fff"/><rect y="13.33" width="20" height="6.67" fill="#2a4fa0"/></g></symbol>
 <symbol id="f-de" viewBox="0 0 20 20"><g clip-path="url(#flcc)"><rect width="20" height="7" fill="#222"/><rect y="6.67" width="20" height="6.67" fill="#d33"/><rect y="13.33" width="20" height="6.67" fill="#f2b705"/></g></symbol>
 <symbol id="f-ar" viewBox="0 0 20 20"><g clip-path="url(#flcc)"><rect width="20" height="20" fill="#1f8a4c"/><circle cx="10" cy="10" r="4.6" fill="#fff"/><circle cx="11.4" cy="10" r="3.9" fill="#1f8a4c"/></g></symbol></defs></svg>
-<script>try{if(sessionStorage.getItem("fl_splash"))document.documentElement.classList.add("nosplash");else sessionStorage.setItem("fl_splash","1")}catch(e){}</script><div id="splash"><div class="lg"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="c12s"><rect width="512" height="512" rx="112"/></clipPath></defs><g clip-path="url(#c12s)"><rect x="0" y="0" width="512" height="512" rx="0" fill="#0a0f1e" /><g fill="none" stroke="#22c55e" stroke-width="6"><circle cx="256" cy="210" r="150" stroke-opacity=".25"/><circle cx="256" cy="210" r="115" stroke-opacity=".5"/></g><g transform="translate(124.0 82.4) scale(2.2)"><circle cx="60" cy="58" r="34" fill="#fff"/><polygon points="60,40 74,50 69,67 51,67 46,50" fill="#0a0f1e"/><path d="M60 40V24M74 50l14-6M69 67l9 13M51 67l-9 13M46 50l-14-6" stroke="#0a0f1e" stroke-width="3" stroke-linecap="round" fill="none"/></g><text x="256" y="420" font-size="62" fill="#fff" letter-spacing="0" font-family="Inter,Arial,sans-serif" font-weight="900" text-anchor="middle">FootLive Pro</text><text x="256" y="474" font-size="28" fill="#22c55e" letter-spacing="8" font-family="Inter,Arial,sans-serif" font-weight="900" text-anchor="middle">EN DIRECT</text></g></svg></div><div class="nm">Footlive <span>Pro</span></div><div class="tg">النتائج المباشرة · الراديو الرياضي</div><div class="ld"><i></i></div></div>
+<script>try{if(sessionStorage.getItem("fl_splash"))document.documentElement.classList.add("nosplash");else sessionStorage.setItem("fl_splash","1")}catch(e){}</script><div id="splash"><div class="lg"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="c12s"><rect width="512" height="512" rx="112"/></clipPath></defs><g clip-path="url(#c12s)"><rect x="0" y="0" width="512" height="512" rx="0" fill="#0a0f1e" /><g fill="none" stroke="#22c55e" stroke-width="6"><circle cx="256" cy="210" r="150" stroke-opacity=".25"/><circle cx="256" cy="210" r="115" stroke-opacity=".5"/></g><g transform="translate(124.0 82.4) scale(2.2)"><circle cx="60" cy="58" r="34" fill="#fff"/><polygon points="60,40 74,50 69,67 51,67 46,50" fill="#0a0f1e"/><path d="M60 40V24M74 50l14-6M69 67l9 13M51 67l-9 13M46 50l-14-6" stroke="#0a0f1e" stroke-width="3" stroke-linecap="round" fill="none"/></g><text x="256" y="420" font-size="62" fill="#fff" letter-spacing="0" font-family="Inter,Arial,sans-serif" font-weight="900" text-anchor="middle">FootLive Pro</text><text x="256" y="474" font-size="28" fill="#22c55e" letter-spacing="8" font-family="Inter,Arial,sans-serif" font-weight="900" text-anchor="middle">EN DIRECT</text></g></svg></div><div class="nm">FootLive <span>Pro</span></div><div class="tg">النتائج المباشرة · الراديو الرياضي</div><div class="ld"><i></i></div></div>
 <div id="goal-toasts" aria-live="polite"></div>
 
     <header>
@@ -4661,17 +4661,19 @@ window.addEventListener("load",function(){setTimeout(paint,300)});})();</script>
 <script id="nav-fit-js">(function(){var b=document.getElementById("tabbar");if(!b)return;var c=b.querySelector(".container");if(!c)return;function fit(){b.removeAttribute("data-tight");if(window.innerWidth<701)return;if(c.scrollWidth>c.clientWidth+1)b.setAttribute("data-tight","1")}fit();addEventListener("resize",fit);addEventListener("load",function(){fit();setTimeout(fit,700)});if(window.MutationObserver)new MutationObserver(fit).observe(c,{childList:true,characterData:true,subtree:true})})();</script>
 <script src="/teams-ar.js?v=6" defer></script>
 <style id="hero-radio">
-.hl-radio{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:0 10px;border:1px solid var(--accent);border-radius:999px;cursor:pointer;font:inherit;font-size:.66rem;font-weight:600;letter-spacing:.2px;line-height:1;color:var(--accent);background:transparent;transition:background .15s,transform .15s;-webkit-tap-highlight-color:transparent}
-.hl-radio:hover{background:rgba(46,229,157,.12)}
+.hl-radio{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:0 10px;border:1px solid var(--border);border-radius:999px;cursor:pointer;font:inherit;font-size:.66rem;font-weight:600;letter-spacing:.2px;line-height:1;color:var(--text-main);background:var(--bg-detail);transition:background .15s,transform .15s;-webkit-tap-highlight-color:transparent}
+.hl-radio:hover{background:var(--bg-card-hover)}
 .hl-radio:active{transform:scale(.96)}
 .hl-radio:focus-visible{outline:2px solid var(--text-main);outline-offset:2px}
-.hl-radio svg{width:13px;height:13px;flex-shrink:0}
+.hl-radio svg{width:13px;height:13px;flex-shrink:0;color:var(--accent)}
+.hl-radio::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--live-red);flex-shrink:0;animation:rq-dot 1.4s ease-in-out infinite}
+@keyframes rq-dot{50%{opacity:.3}}
 .hl-radio .eq{display:none;align-items:flex-end;gap:2px;height:12px}
-.hl-radio .eq i{width:3px;height:3px;background:currentColor;border-radius:1px;animation:rq-eq 1s ease-in-out infinite}
+.hl-radio .eq i{width:3px;height:3px;background:var(--accent);border-radius:1px;animation:rq-eq 1s ease-in-out infinite}
 .hl-radio .eq i:nth-child(2){animation-delay:.2s}.hl-radio .eq i:nth-child(3){animation-delay:.4s}
 .hl-radio{margin-inline-start:auto;flex-shrink:0}
 body.radio-on .hl-radio .eq{display:inline-flex}body.radio-on .hl-radio svg{display:none}
-@media(prefers-reduced-motion:reduce){.hl-radio{transition:none}.hl-radio .eq i{animation:none;height:8px}}
+@media(prefers-reduced-motion:reduce){.hl-radio{transition:none}.hl-radio .eq i{animation:none;height:8px}.hl-radio::after{animation:none}}
 </style>
 <script>
 /* Bouton d'accès rapide « Radio » sur les matchs phares (carrousel du haut) */
