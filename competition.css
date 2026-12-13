@@ -369,7 +369,7 @@ footer{margin-top:1.5rem;padding-bottom:1rem}
 @keyframes sp-ld{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
 
 
-/* ===== Footlive Pro v3 : thème clair/sombre, décor, composants ===== */
+/* ===== FootLive Pro v3 : thème clair/sombre, décor, composants ===== */
 :root{--glass:rgba(13,21,36,.72);--shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}
 body{font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased}
 

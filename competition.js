@@ -388,12 +388,12 @@
 (function () {
   try {
     var img = document.querySelector('#compbar a[href="botola-pro.html"] .cl');
-    if (!img || img.getAttribute("src")) return;
+    if (!img || (img.getAttribute("src") && !img.dataset.ph)) return;
     var st = {}; try { st = JSON.parse(localStorage.getItem("fl_cl") || "{}"); } catch (e) { }
-    if (st["botola-pro"]) { img.classList.add("lt"); img.src = st["botola-pro"]; return; }
+    if (st["botola-pro"]) { img.classList.add("lt"); img.removeAttribute("data-ph"); img.src = st["botola-pro"]; return; }
     fetch("https://www.thesportsdb.com/api/v1/json/3/lookupleague.php?id=4520").then(function (r) { return r.json(); }).then(function (j) {
       var l = j && j.leagues && j.leagues[0], u = l && (l.strBadge || l.strLogo);
-      if (u && /^https?:/i.test(u)) { img.classList.add("lt"); img.src = u; st["botola-pro"] = u; try { localStorage.setItem("fl_cl", JSON.stringify(st)); } catch (e) { } }
+      if (u && /^https?:/i.test(u)) { img.classList.add("lt"); img.removeAttribute("data-ph"); img.src = u; st["botola-pro"] = u; try { localStorage.setItem("fl_cl", JSON.stringify(st)); } catch (e) { } }
     }).catch(function () { });
   } catch (e) { }
 })();
