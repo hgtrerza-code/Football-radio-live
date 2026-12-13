@@ -450,7 +450,7 @@ footer{margin-top:1.5rem;padding-bottom:1rem}
 @keyframes sp-ld{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
 </style>
 <style id="pro-theme-v3">
-/* ===== Footlive Pro v3 : thème clair/sombre, décor, composants ===== */
+/* ===== FootLive Pro v3 : thème clair/sombre, décor, composants ===== */
 :root{--glass:rgba(13,21,36,.72);--shadow:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}
 body{font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased}
 
@@ -624,6 +624,17 @@ h1 .brand-mark{width:44px;height:44px}
 #compbar a .cl.lt{background:#fff}
 @media(min-width:700px){#compbar .container{flex-wrap:wrap;justify-content:center;overflow:visible}}
 #compbar a .cl:not([src]){display:none}
+/* Sections longues repliables (accueil mobile) */
+details.fold{margin:.8rem 0 0;border:1px solid var(--border);border-radius:12px;background:var(--bg-card)}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:.7rem .9rem;min-height:44px;color:var(--text-main)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"\25BE";color:var(--accent);font-size:1.1rem;flex-shrink:0;transition:transform .2s}
+details.fold[open]>summary::after{transform:rotate(180deg)}
+details.fold>summary>h2{margin:0!important;font-size:1rem!important;font-weight:700!important;color:var(--text-main)!important}
+details.fold>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.fold>.fold-body{padding:0 .9rem .9rem}
+details.fold>.fold-body>:first-child{margin-top:0}
+@media(prefers-reduced-motion:reduce){details.fold>summary::after{transition:none}}
 </style>
 <style id="perf">
 /* Performance : pas de flou d'arrière-plan, rendu différé des lignes hors écran */
@@ -1093,7 +1104,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
             </div>
         </div>
     </header>
-    <nav id="compbar" aria-label="Top competitions"><div class="container"><a href="ligue-des-champions.html"><span>⭐</span><img class="cl" alt="" data-lgre="champions league|ligue des champions" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/2.png&w=40&h=40" width="20" height="20" data-id="2">Champions League</a><a href="premier-league.html"><span>🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><img class="cl" alt="" data-lgre="^(english )?premier league" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/23.png&w=40&h=40" width="20" height="20" data-id="23">Premier League</a><a href="laliga.html"><span>🇪🇸</span><img class="cl" alt="" data-lgre="laliga|la liga|spanish primera" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/15.png&w=40&h=40" width="20" height="20" data-id="15">LaLiga</a><a href="serie-a.html"><span>🇮🇹</span><img class="cl" alt="" data-lgre="^(italian )?serie a" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/12.png&w=40&h=40" width="20" height="20" data-id="12">Serie A</a><a href="bundesliga.html"><span>🇩🇪</span><img class="cl" alt="" data-lgre="^(german )?bundesliga" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/10.png&w=40&h=40" width="20" height="20" data-id="10">Bundesliga</a><a href="ligue-1.html"><span>🇫🇷</span><img class="cl" alt="" data-lgre="^(french )?ligue 1" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/9.png&w=40&h=40" width="20" height="20" data-id="9">Ligue 1</a><a href="europa-league.html"><span>🟠</span><img class="cl" alt="" data-lgre="europa league" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/2310.png&w=40&h=40" width="20" height="20" data-id="2310">Europa League</a><a href="conference-league.html"><span>🟢</span><img class="cl" alt="" data-lgre="conference league" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/20296.png&w=40&h=40" width="20" height="20" data-id="20296">Conference League</a><a href="liga-portugal.html"><span>🇵🇹</span><img class="cl" alt="" data-lgre="liga portugal|primeira liga|portuguese" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/14.png&w=40&h=40" width="20" height="20" data-id="14">Liga Portugal</a><a href="eredivisie.html"><span>🇳🇱</span><img class="cl" alt="" data-lgre="eredivisie|dutch (?!eerste)" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/11.png&w=40&h=40" width="20" height="20" data-id="11">Eredivisie</a><a href="botola-pro.html"><span>🇲🇦</span><img class="cl" alt="" data-lgre="botola|moroccan">Botola Pro</a></div></nav>
+    <nav id="compbar" aria-label="Top competitions"><div class="container"><a href="ligue-des-champions.html"><span>⭐</span><img class="cl" alt="" data-lgre="champions league|ligue des champions" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/2.png&w=40&h=40" width="20" height="20" data-id="2">Champions League</a><a href="premier-league.html"><span>🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><img class="cl" alt="" data-lgre="^(english )?premier league" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/23.png&w=40&h=40" width="20" height="20" data-id="23">Premier League</a><a href="laliga.html"><span>🇪🇸</span><img class="cl" alt="" data-lgre="laliga|la liga|spanish primera" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/15.png&w=40&h=40" width="20" height="20" data-id="15">LaLiga</a><a href="serie-a.html"><span>🇮🇹</span><img class="cl" alt="" data-lgre="^(italian )?serie a" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/12.png&w=40&h=40" width="20" height="20" data-id="12">Serie A</a><a href="bundesliga.html"><span>🇩🇪</span><img class="cl" alt="" data-lgre="^(german )?bundesliga" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/10.png&w=40&h=40" width="20" height="20" data-id="10">Bundesliga</a><a href="ligue-1.html"><span>🇫🇷</span><img class="cl" alt="" data-lgre="^(french )?ligue 1" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/9.png&w=40&h=40" width="20" height="20" data-id="9">Ligue 1</a><a href="europa-league.html"><span>🟠</span><img class="cl" alt="" data-lgre="europa league" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/2310.png&w=40&h=40" width="20" height="20" data-id="2310">Europa League</a><a href="conference-league.html"><span>🟢</span><img class="cl" alt="" data-lgre="conference league" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/20296.png&w=40&h=40" width="20" height="20" data-id="20296">Conference League</a><a href="liga-portugal.html"><span>🇵🇹</span><img class="cl" alt="" data-lgre="liga portugal|primeira liga|portuguese" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/14.png&w=40&h=40" width="20" height="20" data-id="14">Liga Portugal</a><a href="eredivisie.html"><span>🇳🇱</span><img class="cl" alt="" data-lgre="eredivisie|dutch (?!eerste)" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/11.png&w=40&h=40" width="20" height="20" data-id="11">Eredivisie</a><a href="botola-pro.html"><span>🇲🇦</span><img class="cl" alt="" data-lgre="botola|moroccan" data-ph="1" src="/botola-pro.png" width="20" height="20">Botola Pro</a></div></nav>
 
     <main class="container">
     <noscript><p class="note">Enable JavaScript to see FootLive Pro’s live football scores.</p></noscript>
@@ -1129,7 +1140,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
     <div id="radio-mini" role="region" aria-label="Radio player"></div>
 
     </main>
-    <section class="container" aria-label="FootLive Pro" style="margin:2rem auto 1rem;padding:1rem 16px;color:var(--text-muted);font-size:.85rem;line-height:1.7;border-top:1px solid var(--border)"><h2 style="font-size:1rem;font-weight:700;color:var(--text-main);margin-bottom:.5rem">FootLive Pro: live football scores, standings, news and sports radio</h2><p>FootLive Pro is a free website for following world football in real time. Find live scores, results and fixtures for Ligue 1, the Premier League, LaLiga, Serie A, the Bundesliga, the Champions League, the Europa League and many other competitions.</p><p>Check the standings of each competition, read the latest football news from trusted sources (ESPN, BBC Sport, The Guardian, Sky Sports, L’Équipe) and listen to live sports radio from around the world, straight from your phone or computer. Data updates automatically.</p><div class="faq"><h2 style="font-size:1rem;font-weight:700;color:var(--text-main);margin-top:1.2rem">Frequently asked questions</h2><h3>How can I follow a football match live?</h3><p>Open the “Live” tab: ongoing matches are shown with an automatically updated score. Tap a match to see its detailed statistics.</p><h3>Is FootLive Pro free?</h3><p>Yes, FootLive Pro is free: scores, results, standings, news and sports radio.</p><h3>Can I listen to live sports radio?</h3><p>Yes, the Radio tab offers football radio stations from around the world, sorted by type of competition. Listening continues even if you go back to the scores page.</p><h3>Can I install FootLive Pro on my phone?</h3><p>Yes, you can add it to your phone’s home screen to open it like an app.</p></div></section>
+    <section class="container" aria-label="FootLive Pro" style="margin:2rem auto 1rem;padding:1rem 16px;color:var(--text-muted);font-size:.85rem;line-height:1.7;border-top:1px solid var(--border)"><h2 style="font-size:1rem;font-weight:700;color:var(--text-main);margin-bottom:.5rem">FootLive Pro: live football scores, standings, news and sports radio</h2><p>FootLive Pro is a free website for following world football in real time. Find live scores, results and fixtures for Ligue 1, the Premier League, LaLiga, Serie A, the Bundesliga, the Champions League, the Europa League and many other competitions.</p><p>Check the standings of each competition, read the latest football news from trusted sources (ESPN, BBC Sport, The Guardian, Sky Sports, L’Équipe) and listen to live sports radio from around the world, straight from your phone or computer. Data updates automatically.</p><div class="faq"><details class="fold"><summary><h2 style="font-size:1rem;font-weight:700;color:var(--text-main);margin-top:1.2rem">Frequently asked questions</h2></summary><div class="fold-body"><h3>How can I follow a football match live?</h3><p>Open the “Live” tab: ongoing matches are shown with an automatically updated score. Tap a match to see its detailed statistics.</p><h3>Is FootLive Pro free?</h3><p>Yes, FootLive Pro is free: scores, results, standings, news and sports radio.</p><h3>Can I listen to live sports radio?</h3><p>Yes, the Radio tab offers football radio stations from around the world, sorted by type of competition. Listening continues even if you go back to the scores page.</p><h3>Can I install FootLive Pro on my phone?</h3><p>Yes, you can add it to your phone’s home screen to open it like an app.</p></div></details></div></section>
 
     <footer><div class="container"><nav class="lang-links" aria-label="Language"><a href="/" hreflang="fr" lang="fr">Français</a><a href="/en/" hreflang="en" lang="en" aria-current="true">English</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a></nav><nav class="legal-links" aria-label="Legal information"><a href="a-propos.html">About</a><a href="mentions-legales.html">Legal notice</a><a href="confidentialite.html">Privacy</a><a href="contact.html">Contact</a></nav><p>FootLive Pro © 2026 — <span id="updated"></span></p></div></footer>
 
@@ -2808,7 +2819,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
 })();
 </script>
 <script>
-/* ===== Footlive Pro v3 : modules additionnels (favoris, actualités, classements, radios, réglages) ===== */
+/* ===== FootLive Pro v3 : modules additionnels (favoris, actualités, classements, radios, réglages) ===== */
 (function () {
   "use strict";
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -4536,10 +4547,10 @@ document.addEventListener("click", function (e) { var s = e.target.closest && e.
     document.querySelectorAll('#compbar .cl').forEach(function(img){
       if(img.dataset.done) return;
       if(!img.dataset.bound){ img.dataset.bound='1'; img.addEventListener('error',function(){ if(/\/500-dark\//.test(img.src)){ img.classList.add('lt'); img.src=img.src.replace('/500-dark/','/500/'); } else { img.removeAttribute('src'); img.dataset.err='1'; } }); }
-      if(img.getAttribute('src') && !img.dataset.err) { if(img.complete&&img.naturalWidth>0) img.dataset.done='1'; return; }
+      if(img.getAttribute('src') && !img.dataset.err && !img.dataset.ph) { if(img.complete&&img.naturalWidth>0) img.dataset.done='1'; return; }
       try{
         var re=new RegExp(img.dataset.lgre,'i'), m=all().find(function(x){return !x.off&&re.test(x.lg||'');});
-        if(m){ var u=lgLogoURLs([m]); if(u.length){ img.dataset.err=''; img.classList.add('lt'); img.src=u[0]; try{ var st=JSON.parse(localStorage.getItem('fl_cl')||'{}'); st[img.closest('a').getAttribute('href').replace('../','').replace('.html','')]=u[0]; localStorage.setItem('fl_cl',JSON.stringify(st)); }catch(e){} } }
+        if(m){ var u=lgLogoURLs([m]); if(u.length){ img.dataset.err=''; img.removeAttribute('data-ph'); img.classList.add('lt'); img.src=u[0]; try{ var st=JSON.parse(localStorage.getItem('fl_cl')||'{}'); st[img.closest('a').getAttribute('href').replace('../','').replace('.html','')]=u[0]; localStorage.setItem('fl_cl',JSON.stringify(st)); }catch(e){} } }
       }catch(e){}
     });
   }
@@ -4550,12 +4561,12 @@ document.addEventListener("click", function (e) { var s = e.target.closest && e.
 (function () {
   try {
     var img = document.querySelector('#compbar a[href="botola-pro.html"] .cl');
-    if (!img || img.getAttribute("src")) return;
+    if (!img || (img.getAttribute("src") && !img.dataset.ph)) return;
     var st = {}; try { st = JSON.parse(localStorage.getItem("fl_cl") || "{}"); } catch (e) { }
-    if (st["botola-pro"]) { img.src = st["botola-pro"]; return; }
+    if (st["botola-pro"]) { img.removeAttribute("data-ph"); img.src = st["botola-pro"]; return; }
     new Promise(function (ok) { if (window.requestIdleCallback) requestIdleCallback(ok, { timeout: 6000 }); else setTimeout(ok, 3000); }).then(function () { return fetch("https://www.thesportsdb.com/api/v1/json/3/lookupleague.php?id=4520"); }).then(function (r) { return r.json(); }).then(function (j) {
       var l = j && j.leagues && j.leagues[0], u = l && (l.strBadge || l.strLogo);
-      if (u && /^https?:/i.test(u)) { img.classList.add('lt'); img.src = u; st["botola-pro"] = u; try { localStorage.setItem("fl_cl", JSON.stringify(st)); } catch (e) { } }
+      if (u && /^https?:/i.test(u)) { img.classList.add('lt'); img.removeAttribute("data-ph"); img.src = u; st["botola-pro"] = u; try { localStorage.setItem("fl_cl", JSON.stringify(st)); } catch (e) { } }
     }).catch(function () { });
   } catch (e) { }
 })();
