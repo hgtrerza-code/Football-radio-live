@@ -348,7 +348,7 @@
         .rB .in b { display: block; font-size: .9rem; }
         .rB .in small { color: var(--text-muted); font-size: .72rem; }
         .rlive { background: var(--live-red); color: #fff; font-size: .58rem; font-weight: 800; letter-spacing: 1px; padding: 1px 6px; border-radius: 8px; }
-        .rB .site { color: var(--text-muted); text-decoration: none; font-size: .9rem; padding: 4px 8px; }
+        .rB .site { color: var(--text-muted); text-decoration: none; font-size: .9rem; padding: 4px 8px; display: inline-flex; align-items: center; }
         .rB .site:hover { color: var(--accent); }
         .rB .eq { display: none; align-items: flex-end; gap: 2px; height: 14px; }
         .rB .eq i { width: 3px; background: var(--accent); border-radius: 1px; animation: rq-eq 1s ease-in-out infinite; }
@@ -358,8 +358,8 @@
         .rB.playing .in b { color: var(--accent); }
         .rB.playing .eq { display: flex; }
         .rB .pb.radio-btn, .rB .pb.radio-btn.on { width: 38px; height: 38px; padding: 0; border-radius: 50%; background: var(--accent); color: #000; border-color: var(--accent); font-size: .9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .rB .pb::before { content: "▶"; }
-        .rB.playing .pb::before { content: "■"; }
+        .rB .pb::before { content: ""; display: block; width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent currentColor; margin-left: 3px; }
+        .rB.playing .pb::before { content: ""; width: 12px; height: 12px; border: 0; border-radius: 2px; background: currentColor; margin: 0; }
         .rB .pb.radio-btn:hover { transform: scale(1.08); background: #16a34a; }
         #radio-mini { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; background: rgba(20,28,43,.97); border-top: 2px solid var(--accent); padding: 10px 16px; display: none; align-items: center; gap: 12px; backdrop-filter: blur(10px); }
         #radio-mini.on { display: flex !important; z-index: 1500 !important; }
@@ -1080,7 +1080,8 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
 <style id="nav-fit">@media(min-width:701px){#tabbar .container{gap:0;justify-content:space-between}#tabbar a{padding:11px 10px;gap:6px;font-size:.86rem}#tabbar[data-tight] a{padding:11px 7px;gap:5px;font-size:.82rem}}</style>
 <style id="nav-stable">@media(max-width:700px){#tabbar .container{overflow:hidden!important;gap:0!important;padding:0 4px!important;justify-content:stretch!important}#tabbar .container>a,#tabbar .container>.more-btn{flex:1 1 0!important;min-width:0!important;max-width:none!important}#tabbar .container>a::after,#tabbar .container>.more-btn::after{max-width:100%;overflow:hidden;text-overflow:ellipsis}#tabbar .container:not(:has(.more-btn))::after{content:"";flex:1 1 0;order:6}#tabbar .container>a[data-sel],#tabbar .container>a[data-go="clubs"],#tabbar .container>a[data-go="table"],#tabbar .container>a[data-go="buteurs"],#tabbar .container>a[data-go="news"],#tabbar .container>a[data-go="women"]{display:none!important}}</style>
 <style id="rf-fix">.rf .rf-row{flex-wrap:wrap}.rf .rf-row #rb-q{flex:1 1 100%;width:100%;box-sizing:border-box}.rf .rf-row .region-select{flex:1 1 100%;width:100%;box-sizing:border-box;padding:11px 14px;font-size:.88rem;border-radius:14px}@media(min-width:700px){.rf .rf-row #rb-q{flex:1 1 0;width:auto}.rf .rf-row .region-select{flex:0 0 230px;width:230px}}.rgt{flex-wrap:wrap;row-gap:2px}</style>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style id="font-ar">html[lang=ar] body,html[lang=ar] button,html[lang=ar] input,html[lang=ar] select,html[lang=ar] textarea{font-family:'Cairo','Inter',sans-serif}</style></head>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style id="font-ar">html[lang=ar] body,html[lang=ar] button,html[lang=ar] input,html[lang=ar] select,html[lang=ar] textarea{font-family:'Cairo','Inter',sans-serif}</style><noscript><style>main.container::before{content:"فعّل جافاسكريبت لعرض نتائج كرة القدم المباشرة على FootLive Pro.";display:block;font-size:.75rem;color:var(--text-muted);margin:.4rem 0}</style></noscript>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="flcc"><circle cx="10" cy="10" r="10"/></clipPath>
 <symbol id="f-fr" viewBox="0 0 20 20"><g clip-path="url(#flcc)"><rect width="7" height="20" fill="#2a4fa0"/><rect x="6.67" width="6.67" height="20" fill="#fff"/><rect x="13.33" width="6.67" height="20" fill="#e03c3c"/></g></symbol>
@@ -1108,7 +1109,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
     <nav id="compbar" aria-label="أهم البطولات"><div class="container"><a href="ligue-des-champions.html"><span>⭐</span><img class="cl" alt="" data-lgre="champions league|ligue des champions" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/2.png&w=40&h=40" width="20" height="20" data-id="2">دوري أبطال أوروبا</a><a href="premier-league.html"><span>🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><img class="cl" alt="" data-lgre="^(english )?premier league" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/23.png&w=40&h=40" width="20" height="20" data-id="23">الدوري الإنجليزي</a><a href="laliga.html"><span>🇪🇸</span><img class="cl" alt="" data-lgre="laliga|la liga|spanish primera" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/15.png&w=40&h=40" width="20" height="20" data-id="15">الدوري الإسباني</a><a href="serie-a.html"><span>🇮🇹</span><img class="cl" alt="" data-lgre="^(italian )?serie a" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/12.png&w=40&h=40" width="20" height="20" data-id="12">الدوري الإيطالي</a><a href="bundesliga.html"><span>🇩🇪</span><img class="cl" alt="" data-lgre="^(german )?bundesliga" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/10.png&w=40&h=40" width="20" height="20" data-id="10">الدوري الألماني</a><a href="ligue-1.html"><span>🇫🇷</span><img class="cl" alt="" data-lgre="^(french )?ligue 1" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/9.png&w=40&h=40" width="20" height="20" data-id="9">الدوري الفرنسي</a><a href="europa-league.html"><span>🟠</span><img class="cl" alt="" data-lgre="europa league" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/2310.png&w=40&h=40" width="20" height="20" data-id="2310">الدوري الأوروبي</a><a href="conference-league.html"><span>🟢</span><img class="cl" alt="" data-lgre="conference league" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/20296.png&w=40&h=40" width="20" height="20" data-id="20296">دوري المؤتمر</a><a href="liga-portugal.html"><span>🇵🇹</span><img class="cl" alt="" data-lgre="liga portugal|primeira liga|portuguese" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/14.png&w=40&h=40" width="20" height="20" data-id="14">الدوري البرتغالي</a><a href="eredivisie.html"><span>🇳🇱</span><img class="cl" alt="" data-lgre="eredivisie|dutch (?!eerste)" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/11.png&w=40&h=40" width="20" height="20" data-id="11">Eredivisie</a><a href="botola-pro.html"><span>🇲🇦</span><img class="cl" alt="" data-lgre="botola|moroccan" data-ph="1" src="/botola-pro.png" width="20" height="20">البطولة الاحترافية</a></div></nav>
 
     <main class="container">
-    <noscript><p class="note">فعّل جافاسكريبت لعرض نتائج كرة القدم المباشرة على FootLive Pro.</p></noscript>
+    
     <div id="scores-view">
         <div id="hero"></div>
         <div class="sec-title">📅 المباريات والنتائج <small>المس مباراة لعرض الإحصاءات التفصيلية</small></div>
@@ -1132,7 +1133,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
 
     <div id="radio-view" hidden>
         <div class="sec-title">📻 راديو كرة القدم <small>استمع إلى الإذاعات المباشرة مصنّفة حسب نوع البطولة</small></div>
-        <p class="note">يستمر التشغيل حتى لو عدت إلى صفحة النتائج. إذا كان البث محجوباً فاستخدم الرابط «↗» لفتح موقع الإذاعة.</p>
+        <p class="note">يستمر التشغيل حتى لو عدت إلى صفحة النتائج. إذا كان البث محجوباً فاستخدم الرابط «↗︎» لفتح موقع الإذاعة.</p>
         <div id="radio-groups"></div>
         
     </div>
@@ -1915,7 +1916,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
             A.id = id; if (!A.att) A.att = "home";
             const m = all().find(x => x.id === id) || { home: "Domicile", away: "Extérieur" }, LD = lineData[id] || {};
             if (A.shown === null) A.shown = st === "in" ? Math.max(0, data.length - 10) : data.length;
-            box.innerHTML = `<div class="pitch-teams"><span class="pa">◀ ${esc(m.away)}${LD.af ? " (" + esc(LD.af) + ")" : ""}</span><span class="ph">${esc(m.home)}${LD.hf ? " (" + esc(LD.hf) + ")" : ""} ▶</span></div>${pitchSVG(A)}<div class="pitch-cap">${A.cap || (data.length ? "En attente des prochaines actions…" : "Pas encore de commentaires pour animer ce match.")}</div>` + (st === "post" ? '<button class="radio-btn pitch-replay">▶ Rejouer les derniers événements</button>' : "");
+            box.innerHTML = `<div class="pitch-teams"><span class="pa">◀︎ ${esc(m.away)}${LD.af ? " (" + esc(LD.af) + ")" : ""}</span><span class="ph">${esc(m.home)}${LD.hf ? " (" + esc(LD.hf) + ")" : ""} ▶︎</span></div>${pitchSVG(A)}<div class="pitch-cap">${A.cap || (data.length ? "En attente des prochaines actions…" : "Pas encore de commentaires pour animer ce match.")}</div>` + (st === "post" ? '<button class="radio-btn pitch-replay">▶︎ Rejouer les derniers événements</button>' : "");
             if (A.shown < data.length) pitchRun(id);
         }
         function pitchApply(ev, A) {
@@ -1970,7 +1971,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
             if (!N.home.n && !N.away.n) return title + `<div class="note">Aucun tir enregistré pour le moment : la carte se remplit au fil du match.</div>`;
             const dots = ["home", "away"].map(sd => SH[sd].map(p => `<circle class="sd ${sd === "home" ? "h" : "a"} ${p.res}" cx="${p.x}" cy="${p.y}" r="${p.res === "goal" ? 2.6 : 1.9}"><title>${esc((p.min ? p.min + " — " : "") + p.text)}</title></circle>`).join("")).join("");
             const cnt = (sd, nm2) => `<span class="${sd === "home" ? "sh" : "sa"}"><b>${esc(nm2)}</b> · ${N[sd].n} tirs · ⚽ ${N[sd].goal} · ${N[sd].saved} arrêtés · ${N[sd].blocked} contrés · ${N[sd].miss} ratés</span>`;
-            return title + `<div class="sm-box"><div class="sm-teams"><span class="sa">◀ ${esc(m.away)}</span><span class="sh">${esc(m.home)} ▶</span></div>
+            return title + `<div class="sm-box"><div class="sm-teams"><span class="sa">◀︎ ${esc(m.away)}</span><span class="sh">${esc(m.home)} ▶︎</span></div>
                 <svg class="sm-svg" viewBox="0 0 105 68" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Carte des tirs du match">
                 <rect ${L} x="0.3" y="0.3" width="104.4" height="67.4"/><line ${L} x1="52.5" y1="0" x2="52.5" y2="68"/><circle ${L} cx="52.5" cy="34" r="9.15"/>
                 <rect ${L} x="0.3" y="13.85" width="16.5" height="40.3"/><rect ${L} x="88.2" y="13.85" width="16.5" height="40.3"/><rect ${L} x="0.3" y="24.85" width="5.5" height="18.3"/><rect ${L} x="99.2" y="24.85" width="5.5" height="18.3"/>${dots}</svg>
@@ -2017,13 +2018,13 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
                     const last = normName(who.split(",")[0]).split(/\s+/).filter(w => w.length >= 3).pop() || "";
                     const mv = last && vids.find(v => normName(v.title).includes(last));
                     const gv0 = mv || (YT_FILTER ? vids.find(v => vidHas(vnorm(v.title), VID_HL)) : vids[0]);
-                    if (gv0) goalBtn = `<a href="#" class="goal-video" data-src="${esc(gv0.src)}" data-poster="${esc(gv0.poster)}">${mv ? "▶ Voir le but" : "▶ Voir le résumé"}</a>`;
-                    else goalBtn = `<a href="#" class="goal-video" data-yq="${esc((who ? who.split(",")[0] + " " : "") + m.home + " " + m.away + " goal")}" data-who="${esc(who ? who.split(",")[0] : "")}" ${ytMeta(m)}>▶ Voir le but</a>`;
+                    if (gv0) goalBtn = `<a href="#" class="goal-video" data-src="${esc(gv0.src)}" data-poster="${esc(gv0.poster)}">${mv ? "▶︎ Voir le but" : "▶︎ Voir le résumé"}</a>`;
+                    else goalBtn = `<a href="#" class="goal-video" data-yq="${esc((who ? who.split(",")[0] + " " : "") + m.home + " " + m.away + " goal")}" data-who="${esc(who ? who.split(",")[0] : "")}" ${ytMeta(m)}>▶︎ Voir le but</a>`;
                 }
                 return `<div class="d-ev"><span class="min">${esc((e.clock && e.clock.displayValue) || "")}</span><span>${icon(ty + " " + (e.scoringPlay ? "goal" : ""))}</span><span>${esc(txt)}${who && !txt.includes(who) ? " — " + esc(who) : ""} <span class="tm">${e.team ? "(" + esc(tname[String(e.team.id)] || "") + ")" : ""}</span>${goalBtn}</span></div>`;
             }).join("");
             // Vidéos (résumés / buts fournis par la source)
-            if (vids.length) out += `<div class="section-title">🎬 Vidéos du match</div><div class="vid-list">` + vids.slice(0, 12).map((v, i) => `<details${i === 0 ? " open" : ""}><summary>▶ ${esc(v.title)}</summary><video controls preload="metadata" playsinline ${v.poster ? `poster="${esc(v.poster)}"` : ""}><source src="${esc(v.src)}" type="video/mp4"></video></details>`).join("") + `</div>`;
+            if (vids.length) out += `<div class="section-title">🎬 Vidéos du match</div><div class="vid-list">` + vids.slice(0, 12).map((v, i) => `<details${i === 0 ? " open" : ""}><summary>▶︎ ${esc(v.title)}</summary><video controls preload="metadata" playsinline ${v.poster ? `poster="${esc(v.poster)}"` : ""}><source src="${esc(v.src)}" type="video/mp4"></video></details>`).join("") + `</div>`;
             if (m.state !== "pre") out += ytBox(m);
             // Statistiques d'équipe
             const teams = (s.boxscore && s.boxscore.teams) || [];
@@ -2084,7 +2085,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
                 if (on) {
                     if (RAD.state === "playing") h = `<div class="note">🔊 ${esc(RAD.name)} — en lecture (reste actif malgré les notifications). Touchez le bouton pour arrêter.</div>`;
                     else if (RAD.state === "blocked") h = `<div class="note">👆 Touchez l'écran pour reprendre « ${esc(RAD.name)} ».</div>`;
-                    else if (RAD.state === "error") h = `<div class="note">⚠️ Flux indisponible pour « ${esc(RAD.name)} » (bloqué par la radio ou hors de votre pays). <a class="radio-btn" href="${esc(RAD.url)}" target="_blank" rel="noopener">Ouvrir le site de la radio ↗</a></div>`;
+                    else if (RAD.state === "error") h = `<div class="note">⚠️ Flux indisponible pour « ${esc(RAD.name)} » (bloqué par la radio ou hors de votre pays). <a class="radio-btn" href="${esc(RAD.url)}" target="_blank" rel="noopener">Ouvrir le site de la radio ↗︎</a></div>`;
                     else h = `<div class="note">⏳ Connexion à ${esc(RAD.name)}…</div>`;
                 }
                 if (pl.dataset.h !== h) { pl.innerHTML = h; pl.dataset.h = h; }
@@ -2188,9 +2189,9 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
             if (m.state === "post" && Date.now() - new Date(m.start).getTime() > 6 * 3600e3) return "";
             const rs = radiosFor(m.lg), q = encodeURIComponent(m.home + " " + m.away + " radio directo commentaire live");
             return `<div class="section-title">📻 Radio en direct <span class="note">(écoute directe sur le site)</span></div><div class="radio-box">` + rs.map(r => r.stream
-                ? `<button class="radio-btn" data-stream="${esc(r.stream)}" data-name="${esc(r.name)}" data-url="${esc(r.url)}">▶ ${esc(r.name)}</button>`
-                : `<a class="radio-btn" href="${esc(r.url)}" target="_blank" rel="noopener">📻 ${esc(r.name)} ↗</a>`).join("")
-                + `<a class="radio-btn" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">🔎 Autre radio ↗</a><div class="radio-player"></div></div>`;
+                ? `<button class="radio-btn" data-stream="${esc(r.stream)}" data-name="${esc(r.name)}" data-url="${esc(r.url)}">▶︎ ${esc(r.name)}</button>`
+                : `<a class="radio-btn" href="${esc(r.url)}" target="_blank" rel="noopener">📻 ${esc(r.name)} ↗︎</a>`).join("")
+                + `<a class="radio-btn" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">🔎 Autre radio ↗︎</a><div class="radio-player"></div></div>`;
         }
         function summaryUrl(m) {
             const base = CFG.PROXY_URL ? CFG.PROXY_URL.replace(/\/?$/, "/") + "soccer/" + m.slug + "/summary" : "https://site.api.espn.com/apis/site/v2/sports/soccer/" + m.slug + "/summary";
@@ -2551,7 +2552,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
             box.innerHTML = RADIO_GROUPS.map(g => {
                 const rs = g.keys.flatMap(k => [...(RADIOS[k] || []), ...(RADIO_EXTRA[k] || [])]);
                 return `<div class="rgt">${esc(g.t)}</div><div class="rgs">${esc(g.sub)}</div><div class="rlist">` +
-                    rs.map((r, i) => { const m = rmeta(r.name); return `<div class="rB"${r.stream ? ` data-stream="${esc(r.stream)}"` : ""}><span class="n">${i + 1}</span><div class="rav" style="background:linear-gradient(135deg,${m[3]})">${esc(m[0])}<span class="fl">${m[1]}</span></div><div class="in"><b>${esc(r.name)}</b><small>${esc(m[2])} · ${r.stream ? '<span class="rlive">LIVE</span>' : "Site officiel"}</small></div><span class="eq"><i></i><i></i><i></i></span>${r.stream ? `<a class="site" href="${esc(r.url)}" target="_blank" rel="noopener" title="Ouvrir le site de la radio">↗</a><button class="radio-btn pb" data-stream="${esc(r.stream)}" data-name="${esc(r.name)}" data-url="${esc(r.url)}" aria-label="Lecture / arrêt ${esc(r.name)}"></button>` : `<a class="pb-link" href="${esc(r.url)}" target="_blank" rel="noopener">Écouter sur le site ↗</a>`}</div>`; }).join("") +
+                    rs.map((r, i) => { const m = rmeta(r.name); return `<div class="rB"${r.stream ? ` data-stream="${esc(r.stream)}"` : ""}><span class="n">${i + 1}</span><div class="rav" style="background:linear-gradient(135deg,${m[3]})">${esc(m[0])}<span class="fl">${m[1]}</span></div><div class="in"><b>${esc(r.name)}</b><small>${esc(m[2])} · ${r.stream ? '<span class="rlive">LIVE</span>' : "Site officiel"}</small></div><span class="eq"><i></i><i></i><i></i></span>${r.stream ? `<a class="site" href="${esc(r.url)}" target="_blank" rel="noopener" title="Ouvrir le site de la radio"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a><button class="radio-btn pb" data-stream="${esc(r.stream)}" data-name="${esc(r.name)}" data-url="${esc(r.url)}" aria-label="Lecture / arrêt ${esc(r.name)}"></button>` : `<a class="pb-link" href="${esc(r.url)}" target="_blank" rel="noopener">Écouter sur le site ↗︎</a>`}</div>`; }).join("") +
                     `</div>`;
             }).join("");
             radPaint();
@@ -2690,7 +2691,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
                 .finally(() => { delete ytPromises[k]; });
             return (ytPromises[k] = p);
         }
-        const ytExt = q => `<a class="yt-ext" style="display:inline-block;margin:6px 10px 0 0;font-size:.74rem;color:var(--accent)" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">Chercher sur YouTube (non filtré) ↗</a>`;
+        const ytExt = q => `<a class="yt-ext" style="display:inline-block;margin:6px 10px 0 0;font-size:.74rem;color:var(--accent)" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">Chercher sur YouTube (non filtré) ↗︎</a>`;
         const ytMeta = m => `data-h="${esc(m.home)}" data-a="${esc(m.away)}" data-s="${esc(m.start)}"`;
         function ytBox(m) {
             const y = new Date(m.start).getFullYear();
@@ -2707,7 +2708,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
             const draw = r => {
                 if (!box.isConnected || box.dataset.playing) return;
                 if (!r.length) { box.innerHTML = '<div class="note">Pas encore de vraie vidéo de buts / résumé fiable pour ce match (les résumés sortent en général dans l\'heure qui suit le coup de sifflet final).</div>' + ytExt(q) + '<button class="yt-retry">↻ Réessayer</button>'; return; }
-                box.innerHTML = r.map(v => `<div class="yt-card" data-id="${esc(v.id)}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy"><div><b>▶ ${esc(v.title)}</b><small>${esc(v.by || "")}</small></div></div>`).join("");
+                box.innerHTML = r.map(v => `<div class="yt-card" data-id="${esc(v.id)}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy"><div><b>▶︎ ${esc(v.title)}</b><small>${esc(v.by || "")}</small></div></div>`).join("");
             };
             const c = ytCached(k); if (c) return draw(c);
             box.innerHTML = '<div class="note">Recherche des vidéos…</div>';
@@ -3546,7 +3547,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
         return '<div class="rB" data-stream="' + esc(s.url_resolved) + '"><span class="n">' + (i + 1) + '</span><div class="rav" style="background:linear-gradient(135deg,#334155,#475569)">' +
           (httpUrl(s.favicon) && /^https:/i.test(s.favicon) ? '<img src="' + esc(s.favicon) + '" data-i="' + esc(ini) + '" alt="" loading="lazy" onerror="rbImg(this)">' : esc(ini)) + (fl ? '<span class="fl">' + fl + '</span>' : "") + '</div>' +
           '<div class="in"><b>' + esc(nm) + '</b><small>' + esc([s.country, s.language, s.bitrate ? s.bitrate + " kbps" : ""].filter(Boolean).join(" · ")) + ' · <span class="rlive">LIVE</span></small></div><span class="eq"><i></i><i></i><i></i></span>' +
-          (httpUrl(s.homepage) ? '<a class="site" href="' + esc(s.homepage) + '" target="_blank" rel="noopener" title="Site de la radio">↗</a>' : "") +
+          (httpUrl(s.homepage) ? '<a class="site" href="' + esc(s.homepage) + '" target="_blank" rel="noopener" title="Site de la radio">↗︎</a>' : "") +
           '<button class="radio-btn pb" data-stream="' + esc(s.url_resolved) + '" data-name="' + esc(nm) + '" data-url="' + esc(httpUrl(s.homepage) || s.url_resolved) + '" aria-label="Lecture / arrêt ' + esc(nm) + '"></button></div>';
       }).join("") : '<div class="empty" style="margin:12px">Aucune radio trouvée. Essayez un autre nom, un autre pays ou décochez « sport ».</div>';
       radPaint();
@@ -4200,7 +4201,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
       (facts.length ? '<div class="pc-facts">' + facts.map(f => '<div><small>' + esc(f[0]) + '</small><b>' + esc(f[1]) + '</b></div>').join("") + '</div>' : "") +
       '<div class="pc-title">📊 Statistiques' + (d.season ? " · saison " + esc(d.season) : " de la compétition") + '</div>' +
       '<div class="pc-stats">' + tiles.map(t => '<div><b>' + esc(t[1]) + '</b><small>' + esc(t[0]) + '</small></div>').join("") + '</div>' +
-      (r.pid ? '<a class="pc-link" href="https://www.espn.com/soccer/player/_/id/' + esc(r.pid) + '" target="_blank" rel="noopener">Fiche complète ESPN ↗</a>' : "");
+      (r.pid ? '<a class="pc-link" href="https://www.espn.com/soccer/player/_/id/' + esc(r.pid) + '" target="_blank" rel="noopener">Fiche complète ESPN ↗︎</a>' : "");
   }
   (function () {
     const css = document.createElement("style");
@@ -4572,7 +4573,7 @@ document.addEventListener("click", function (e) { var s = e.target.closest && e.
   } catch (e) { }
 })();
 </script>
-<script>(function(){try{var V="2026-11-07";if(localStorage.getItem("fl_swv")===V)return;localStorage.setItem("fl_swv",V);var sw=navigator.serviceWorker;if(!sw||!sw.controller)return;if(/Lighthouse|PageSpeed|Chrome-Lighthouse/i.test(navigator.userAgent))return;var p=[sw.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))})];if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(c){return caches.delete(c)}))}));Promise.all(p).then(function(){location.reload()})}catch(e){}})();</script><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("/sw.js").catch(function(){});</script>
+<script>(function(){try{var V="2026-12-13";if(localStorage.getItem("fl_swv")===V)return;localStorage.setItem("fl_swv",V);var sw=navigator.serviceWorker;if(!sw||!sw.controller)return;if(/Lighthouse|PageSpeed|Chrome-Lighthouse/i.test(navigator.userAgent))return;var p=[sw.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))})];if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(c){return caches.delete(c)}))}));Promise.all(p).then(function(){location.reload()})}catch(e){}})();</script><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("/sw.js").catch(function(){});</script>
 <!-- Cloudflare Web Analytics (différé) --><script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "011dde8c92c7439fbcf1b107ca987b0b"}');document.body.appendChild(s)},4000)});</script><!-- End Cloudflare Web Analytics -->
 <script>
 /* Mobile : le score est affiché en face de chaque équipe (sépare « 1 - 0 » en deux valeurs, sans changer l'affichage sur ordinateur) */
@@ -4608,7 +4609,9 @@ document.addEventListener("click", function (e) { var s = e.target.closest && e.
   var btn=document.createElement('button'); btn.type='button'; btn.className='more-btn'; btn.setAttribute('data-short',LB[4]); btn.setAttribute('aria-label',LB[5]); btn.setAttribute('aria-haspopup','true'); btn.setAttribute('aria-expanded','false');
   btn.innerHTML='<span><svg class="svgi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></span>';
   box.appendChild(btn);
-  var sheet=document.createElement('div'); sheet.className='more-sheet'; sheet.hidden=true;
+  var sheet=null;
+  function build(){
+  sheet=document.createElement('div'); sheet.className='more-sheet'; sheet.hidden=true;
   sheet.innerHTML='<div class="more-bd"></div><div class="more-panel" role="menu"></div>';
   var panel=sheet.querySelector('.more-panel');
   ['table','clubs','buteurs','news','women'].forEach(function(k){
@@ -4617,9 +4620,10 @@ document.addEventListener("click", function (e) { var s = e.target.closest && e.
   });
   var sl=box.querySelector('a[data-sel]'); if(sl){ var cs=sl.cloneNode(true); cs.setAttribute('role','menuitem'); panel.appendChild(cs); }
   bar.appendChild(sheet);
-  function set(open){ sheet.hidden=!open; btn.setAttribute('aria-expanded',open?'true':'false'); document.body.classList.toggle('more-open',open); }
-  btn.addEventListener('click',function(e){ e.stopPropagation(); set(sheet.hidden); });
   sheet.addEventListener('click',function(e){ if(e.target.closest('a[data-go]')||e.target.closest('.more-bd')) set(false); });
+  }
+  function set(open){ if(open&&!sheet) build(); if(sheet) sheet.hidden=!open; btn.setAttribute('aria-expanded',open?'true':'false'); document.body.classList.toggle('more-open',open); }
+  btn.addEventListener('click',function(e){ e.stopPropagation(); set(!sheet||sheet.hidden); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
   window.addEventListener('resize',function(){ if(window.innerWidth>700) set(false); });
 })();
