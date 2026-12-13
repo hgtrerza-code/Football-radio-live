@@ -4742,8 +4742,8 @@ body.radio-on .hl-radio .eq{display:inline-flex}body.radio-on .hl-radio svg{disp
     document.addEventListener("click", function (e) {
       var b = e.target && e.target.closest ? e.target.closest("#hero .hl-radio") : null; if (!b) return;
       e.stopPropagation(); e.preventDefault();
-      var a = document.querySelector('#tabbar a[data-go="radio"]');
-      if (a) a.click(); else location.href = "radio.html";
+      var p = location.pathname; if (lg !== "fr" && p === "/" + lg) p += "/";
+      location.href = p.replace(/[^\/]*$/, "") + "radio.html";
     }, true);
   } catch (e) { }
 })();
