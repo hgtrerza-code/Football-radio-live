@@ -4660,5 +4660,44 @@ var box=document.getElementById("matches");if(box)new MutationObserver(function(
 window.addEventListener("load",function(){setTimeout(paint,300)});})();</script>
 <script id="nav-fit-js">(function(){var b=document.getElementById("tabbar");if(!b)return;var c=b.querySelector(".container");if(!c)return;function fit(){b.removeAttribute("data-tight");if(window.innerWidth<701)return;if(c.scrollWidth>c.clientWidth+1)b.setAttribute("data-tight","1")}fit();addEventListener("resize",fit);addEventListener("load",function(){fit();setTimeout(fit,700)});if(window.MutationObserver)new MutationObserver(fit).observe(c,{childList:true,characterData:true,subtree:true})})();</script>
 <script src="/teams-ar.js?v=6" defer></script>
+<style id="hero-radio">
+.hl-radio{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px 0 9px;border:0;border-radius:999px;cursor:pointer;font:inherit;font-size:.72rem;font-weight:800;letter-spacing:.2px;line-height:1;color:#03150d;background:linear-gradient(135deg,var(--accent),#38bdf8);box-shadow:0 4px 14px rgba(34,197,94,.28),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.hl-radio:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(34,197,94,.38),inset 0 1px 0 rgba(255,255,255,.35)}
+.hl-radio:active{transform:scale(.96)}
+.hl-radio:focus-visible{outline:2px solid var(--text-main);outline-offset:2px}
+.hl-radio svg{width:16px;height:16px;flex-shrink:0}
+.hl-radio .eq{display:none;align-items:flex-end;gap:2px;height:12px}
+.hl-radio .eq i{width:3px;height:3px;background:#03150d;border-radius:1px;animation:rq-eq 1s ease-in-out infinite}
+.hl-radio .eq i:nth-child(2){animation-delay:.2s}.hl-radio .eq i:nth-child(3){animation-delay:.4s}
+.hl-radio{margin-inline-start:auto;flex-shrink:0}
+body.radio-on .hl-radio .eq{display:inline-flex}body.radio-on .hl-radio svg{display:none}
+@media(prefers-reduced-motion:reduce){.hl-radio{transition:none}.hl-radio .eq i{animation:none;height:8px}}
+</style>
+<script>
+/* Bouton d'accès rapide « Radio » sur les matchs phares (carrousel du haut) */
+(function () {
+  try {
+    var box = document.getElementById("hero"); if (!box) return;
+    var L = {"fr": ["Radio", "Ouvrir la Radio foot en direct"], "en": ["Radio", "Open live football radio"], "es": ["Radio", "Abrir la radio de fútbol en directo"], "it": ["Radio", "Apri la radio calcio in diretta"], "nl": ["Radio", "Open de live voetbalradio"], "de": ["Radio", "Live-Fußballradio öffnen"], "ar": ["راديو", "فتح راديو كرة القدم المباشر"]}, lg = (document.documentElement.lang || "fr").slice(0, 2), t = L[lg] || L.fr;
+    var ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M7 8l9-5"/><circle cx="15.5" cy="14" r="2.5"/><path d="M6.5 12.5h3M6.5 15.5h3"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>';
+    function add() {
+      var tops = box.querySelectorAll(".hero-card .hl-top");
+      for (var i = 0; i < tops.length; i++) {
+        if (tops[i].querySelector(".hl-radio")) continue;
+        var b = document.createElement("button"); b.type = "button"; b.className = "hl-radio";
+        b.setAttribute("aria-label", t[1]); b.innerHTML = ICO + "<span>" + t[0] + "</span>";
+        tops[i].appendChild(b);
+      }
+    }
+    new MutationObserver(add).observe(box, { childList: true, subtree: true }); add();
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("#hero .hl-radio") : null; if (!b) return;
+      e.stopPropagation(); e.preventDefault();
+      var a = document.querySelector('#tabbar a[data-go="radio"]');
+      if (a) a.click(); else location.href = "radio.html";
+    }, true);
+  } catch (e) { }
+})();
+</script>
 </body>
 </html>
