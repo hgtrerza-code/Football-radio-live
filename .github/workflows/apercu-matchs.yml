@@ -27,6 +27,8 @@ jobs:
           python-version: "3.12"
       - name: Pages indexables par match + sitemap-matchs.xml + IndexNow
         run: python3 scripts/generate_match_pages.py --ping
+      - name: Aperçu statique des matchs du jour dans les accueils traduits
+        run: python3 scripts/apercu_langues.py
       - name: Commit si changement
         run: |
           git config user.name "github-actions[bot]"
