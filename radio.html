@@ -4750,20 +4750,6 @@ details.fold>.fold-body>:first-child{margin-top:0}
   // les listes sont reconstruites par la page (ouverture de l'onglet, recherche) : on remet les étoiles
   new MutationObserver(function () { decorate(); }).observe(view, { childList: true, subtree: true });
 
-  // Garde-fou : si un autre script retire la section (ou remplace #radio-view), on la remet et on le signale dans la console
-  var guardN = 0;
-  function ensure() {
-    if (sec.isConnected) return;
-    var v = document.getElementById("radio-view"); if (!v) return;
-    if (v !== view) console.warn("[rfav] #radio-view a été remplacé par un autre script");
-    view = v;
-    var an = v.querySelector(".sec-title");
-    v.insertBefore(sec, an ? an.nextSibling : v.firstChild);
-    if (++guardN <= 5) console.warn("[rfav] section favoris retirée par un autre script, réinsérée à", new Date().toISOString());
-    render();
-  }
-  new MutationObserver(ensure).observe(document.body, { childList: true, subtree: true });
-  setInterval(ensure, 2000);
   render();
 })();
 </script>
