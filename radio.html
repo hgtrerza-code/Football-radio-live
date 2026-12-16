@@ -3534,8 +3534,11 @@ html[dir=rtl] .lf-ch svg{transform:none}
   let rbBase = null;
   async function rbGet(path) {
     const list = rbBase ? [rbBase].concat(RB.filter(x => x !== rbBase)) : RB;
-    for (const b of list) { try { const j = await fetchJSON(b + path, 8000); rbBase = b; return j; } catch (e) { } }
-    throw new Error("service des radios indisponible");
+    // tous les serveurs en même temps : le premier qui répond gagne (un serveur en panne ne fait plus attendre les autres)
+    return new Promise((ok, ko) => {
+      let left = list.length;
+      list.forEach(b => fetchJSON(b + path, 8000).then(j => { rbBase = b; ok(j); }, () => { if (--left === 0) ko(new Error("service des radios indisponible")); }));
+    });
   }
   window.rbImg = img => { img.replaceWith(document.createTextNode(img.dataset.i || "📻")); };
   const RB_CC = [["", "🌍 Tous les pays"], ["MA", "Maroc"], ["FR", "France"], ["ES", "Espagne"], ["GB", "Royaume-Uni"], ["IT", "Italie"], ["DE", "Allemagne"], ["PT", "Portugal"], ["BE", "Belgique"], ["NL", "Pays-Bas"], ["TR", "Turquie"], ["EG", "Égypte"], ["DZ", "Algérie"], ["TN", "Tunisie"], ["SA", "Arabie saoudite"], ["QA", "Qatar"], ["AE", "Émirats arabes unis"], ["BR", "Brésil"], ["AR", "Argentine"], ["MX", "Mexique"], ["US", "États-Unis"]];
