@@ -83,7 +83,9 @@ def main():
         elif re_empty.search(h):
             new = re_empty.sub(lambda _: sec, h, count=1)
         else:
-            raise SystemExit(f"Emplacement de l'aperçu introuvable dans {f}")
+            # pas d'emplacement d'aperçu dans cette page (retiré volontairement) : on passe, sans faire échouer tout le travail
+            print(f"{f} : pas d'emplacement d'aperçu, page ignorée")
+            continue
         if new != h:
             open(f, "w", encoding="utf8").write(new)
             print(f, ": aperçu mis à jour")
