@@ -275,7 +275,7 @@ th,td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--bd)}th{col
 .mm .th i,.mm .ta i{flex:none;width:20px;height:20px;border-radius:50%;background:#26324d;color:var(--mu);font-style:normal;font-size:.65rem;font-weight:800;display:flex;align-items:center;justify-content:center}
 .mm .th b,.mm .ta b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .mm .sh,.mm .sa{grid-column:3;text-align:center;min-width:18px;font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums;direction:ltr}.mm .sh{grid-row:1}.mm .sa{grid-row:2}.mm .sd{display:none}
-.mm li.lv .sh,.mm li.lv .sa{color:var(--ac)}.mm li.pre .sh,.mm li.pre .sa{color:var(--mu);font-weight:400}
+.mm li.lv .sh,.mm li.lv .sa{color:var(--ac)}.mm .sh.w,.mm .sa.w{color:var(--ac)}.mm li.pre .sh,.mm li.pre .sa{color:var(--mu);font-weight:400}
 @media(min-width:700px){.mm a.mc{grid-template-columns:124px minmax(0,1fr) 30px 14px 30px minmax(0,1fr);column-gap:10px;row-gap:0;padding:12px 16px}
 .mm .mt{grid-row:1;display:flex;align-items:center;justify-content:center;gap:8px;text-align:start}.mm .mt time,.mm .mt small{display:inline;font-size:.9rem}.mm .mt small{font-size:.72rem}.mm .mt .bd{margin-top:0}
 .mm .th{grid-column:2;grid-row:1;flex-direction:row-reverse;justify-content:flex-start;text-align:end}.mm .th b{text-align:end}
@@ -725,7 +725,7 @@ var mt=li.querySelector('.mt'),sh=li.querySelector('.sh'),sa=li.querySelector('.
 var oh=sh.textContent,oa=sa.textContent;
 var st=live?'s_in':post?'s_post':m.state==='off'?'s_off':'s_pre';
 mt.innerHTML=live?'<time datetime="'+iso+'">'+hh+'</time><span class="bd">'+esc(L.s_in).toUpperCase()+'</span>'+(m.label?'<small>'+esc(m.label)+'</small>':''):'<time datetime="'+iso+'">'+hh+'</time><small>'+esc(L[st])+'</small>';
-sh.textContent=show?m.h:'\u2013';sa.textContent=show?m.a:'\u2013';
+sh.textContent=show?m.h:'\u2013';sa.textContent=show?m.a:'\u2013';var wn=post&&show;sh.className=wn&&m.h>m.a?'sh w':'sh';sa.className=wn&&m.a>m.h?'sa w':'sa';
 if(had&&show){if(oh!==String(m.h))flash(sh);if(oa!==String(m.a))flash(sa)}
 li.dataset.st=m.state;li.className=live?'lv':show?'':'pre';return true}
 var RK={in:0,pre:1,off:2,post:3};
@@ -754,6 +754,19 @@ list.forEach(function(li){var m=by[li.dataset.id];if(!m)return;li._m=m;if(li._s|
 apply(by);save(ms);if(window.__hubAfter)window.__hubAfter()}).catch(function(){})}
 var c0=cached();if(c0){apply(c0);if(window.__hubAfter)window.__hubAfter()}
 setInterval(run,8000);document.addEventListener('visibilitychange',function(){if(!document.hidden)run()});run();
+})();
+</script>"""
+
+# Changement de jour (heure de Paris) : si la page affichée est celle d'hier, on va chercher la version fraîche (une seule fois par 2 min, jamais de boucle).
+ROLL_JS = r"""<script>
+(function(){var DAY="__D__",busy=false,K="flp_roll";
+function pday(){try{return new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Paris"})}catch(e){return""}}
+function check(){var p=pday();if(busy||!p||p<=DAY||!window.fetch)return;busy=true;
+fetch(location.pathname+"?r="+Date.now(),{cache:"reload"}).then(function(r){return r.ok?r.text():""}).then(function(t){
+busy=false;var m=/var DAY="(\d{4}-\d{2}-\d{2})"/.exec(t||"");if(!m||m[1]<=DAY)return;
+try{var l=+sessionStorage.getItem(K)||0;if(Date.now()-l<120000)return;sessionStorage.setItem(K,String(Date.now()))}catch(e){}
+location.reload()}).catch(function(){busy=false})}
+setInterval(check,60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});setTimeout(check,1500);
 })();
 </script>"""
 
@@ -831,12 +844,14 @@ def hub_row(m, lang, today, t):
     if live:
         left = f'<time datetime="{esc(m["start"])}">{hh}</time>' + left
     sh, sa = (str(m["h"]), str(m["a"])) if show else ("–", "–")
+    wh = ' w' if post and show and m["h"] > m["a"] else ""
+    wa = ' w' if post and show and m["a"] > m["h"] else ""
     ini = lambda n: esc((n or "?").strip()[:1].upper())
     cls = "lv" if live else ("" if show else "pre")
     return (f'<li class="{cls}" data-st="{esc(m["state"])}" data-id="{esc(m["id"])}" data-hh="{hh}" data-iso="{esc(m["start"])}" data-h="{esc(m["home"])}" data-a="{esc(m["away"])}"><a class="mc" href="{match_href(m, lang, today)}">'
             f'<div class="mt">{left}</div>'
             f'<span class="th">{team_badge(m["home"], m.get("hl"))}<b>{esc(ar_name(m["home"], lang))}</b></span>'
-            f'<span class="sh">{sh}</span><span class="sd">–</span><span class="sa">{sa}</span>'
+            f'<span class="sh{wh}">{sh}</span><span class="sd">–</span><span class="sa{wa}">{sa}</span>'
             f'<span class="ta">{team_badge(m["away"], m.get("al"))}<b>{esc(ar_name(m["away"], lang))}</b></span></a></li>')
 
 
@@ -952,7 +967,8 @@ def build_hub(items, today, upcoming, lang, others=(), yday=(), gen_ms=0):
     hub_js = (HUB_JS.replace("__D__", today).replace("__W__", WORKER).replace("__G__", str(int(gen_ms)))
               .replace("__L__", json.dumps({k: t[k] for k in ("s_pre", "s_in", "s_post", "s_off")}, ensure_ascii=False)))
     ui_js = HUB_UI_JS.replace("__D__", today).replace("__U__", json.dumps({k: t[k] for k in ("fav_h", "fav_t")}, ensure_ascii=False))
-    return head(lang, title, desc, url, ld_script(ld), lang_urls, alt_urls) + body + footer_html(lang, alt_urls) + ui_js + hub_js
+    roll_js = ROLL_JS.replace("__D__", today)
+    return head(lang, title, desc, url, ld_script(ld), lang_urls, alt_urls) + body + footer_html(lang, alt_urls) + ui_js + hub_js + roll_js
 
 
 def ping_indexnow(urls):
