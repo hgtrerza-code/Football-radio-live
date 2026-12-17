@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "generated": "2026-12-17T06:34:29.748Z",
+ "generated": "2026-12-17T13:44:35.917Z",
  "extra": 20,
  "matches": [
   {
@@ -480,12 +480,12 @@
    "start": "2026-12-17T11:30Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/18002.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/20774.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+7'",
    "home": "Mumbai City FC",
    "away": "Mohun Bagan Super Giant",
-   "h": 0,
-   "a": 0,
+   "h": 2,
+   "a": 2,
    "venue": "Mumbai Football Arena",
    "place": "Mumbai, India"
   },
