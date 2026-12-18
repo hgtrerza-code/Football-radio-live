@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "generated": "2026-12-18T07:20:02.327Z",
+ "generated": "2026-12-18T14:08:18.468Z",
  "extra": 25,
  "matches": [
   {
@@ -340,12 +340,12 @@
    "start": "2026-12-18T08:40Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/5327.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/5322.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+10'",
    "home": "Sydney FC",
    "away": "Perth Glory FC",
-   "h": 0,
-   "a": 0,
+   "h": 2,
+   "a": 1,
    "venue": "Allianz Stadium",
    "place": "Sydney, Australia"
   },
@@ -590,12 +590,12 @@
    "start": "2026-12-18T13:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/21829.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/131746.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "in",
+   "label": "47'",
    "home": "Al Khaleej",
    "away": "Al Diriyah",
    "h": 0,
-   "a": 0,
+   "a": 3,
    "venue": "Prince Mohammed Bin Fahd Stadium",
    "place": "Dammam, Saudi Arabia"
   },
