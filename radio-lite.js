@@ -10,25 +10,28 @@
   var saved; try { saved = JSON.parse(sessionStorage.getItem("fl_radio") || "null"); } catch (e) { }
   if (!saved || !saved.s) return;
 
-  var R = { au: new Audio(), want: true, src: saved.s, name: saved.n || "Radio", url: saved.u || "", hls: null, timer: null, retries: 0, pausedAt: 0, state: "connecting", t0: 0, hn: 0 };
+  var R = { au: new Audio(), want: true, src: saved.s, name: saved.n || "Radio", url: saved.u || "", av: saved.a || "", gr: saved.g || "", hls: null, timer: null, retries: 0, pausedAt: 0, state: "connecting", t0: 0, hn: 0 };
   var au = R.au; au.preload = "none"; au.setAttribute("playsinline", "");
   var bar;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function css() {
     var st = document.createElement("style");
-    st.textContent = "#radio-mini{position:fixed;left:0;right:0;bottom:0;z-index:1500;display:none;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(13,21,36,.99);border-top:2px solid #22c55e;color:#e8edf5;font:14px system-ui,sans-serif}" +
-      "#radio-mini.on{display:flex}#radio-mini .rav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#334155,#475569);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}" +
-      "#radio-mini .in{flex:1;min-width:0}#radio-mini b{display:block;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#radio-mini small{display:block;color:#94a3b8;font-size:.7rem}" +
-      "#radio-mini .rlive{background:#ef4444;color:#fff;border-radius:4px;padding:0 5px;font-weight:800;font-size:.62rem;margin-right:4px}" +
-      "#radio-mini button{background:#1e293b;color:#e8edf5;border:1px solid #334155;border-radius:16px;padding:7px 14px;font-weight:700;font-size:.75rem;cursor:pointer;font-family:inherit}" +
-      "body.radio-on{padding-bottom:76px}";
+    st.textContent = "#radio-mini{position:fixed;left:0;right:0;bottom:calc(var(--tbh,0px) + var(--sab,env(safe-area-inset-bottom,0px)));z-index:1500;display:none;align-items:center;gap:12px;padding:10px 16px;background:rgba(13,21,36,.99);border:1px solid var(--accent,#22c55e);border-bottom:0;border-radius:16px 16px 0 0;color:var(--text-main,#e8edf5);font-family:inherit}" +
+      "#radio-mini.on{display:flex}" +
+      "#radio-mini .rav{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.75rem;color:#fff;flex-shrink:0}" +
+      "#radio-mini .in{flex:1;min-width:0}#radio-mini b{display:block;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      "#radio-mini small{display:block;color:var(--text-muted,#8b9bb4);font-size:.7rem}" +
+      "#radio-mini .rlive{background:var(--live-red,#ef4444);color:#fff;font-size:.58rem;font-weight:800;letter-spacing:1px;padding:1px 6px;border-radius:8px}" +
+      "#radio-mini button{background:var(--bg-card,#111a2b);color:var(--text-main,#e8edf5);border:1px solid var(--border,#1f2c47);padding:6px 13px;border-radius:20px;font-size:.75rem;font-weight:700;cursor:pointer;font-family:inherit}" +
+      "body.radio-on{padding-bottom:calc(var(--tbh,0px) + 76px + var(--sab,env(safe-area-inset-bottom,0px)))}";
     document.head.appendChild(st);
   }
   function paint() {
     if (!bar) return;
-    var st = { playing: "🔊 En lecture", connecting: "⏳ Connexion…", blocked: "👆 Touchez l'écran pour reprendre", error: "⚠️ Reconnexion…" }[R.state] || "⏳ Connexion…";
-    var h = '<div class="rav">📻</div><div class="in"><b>' + esc(R.name) + '</b><small><span class="rlive">LIVE</span>' + st + '</small></div><button type="button" id="rl-stop">■ Arrêter</button>';
+    var st = { playing: "\uD83D\uDD0A En lecture", connecting: "\u23F3 Connexion\u2026", blocked: "\uD83D\uDC46 Touchez l'\u00E9cran pour reprendre", error: "\u26A0\uFE0F Flux indisponible" }[R.state] || "\u23F3 Connexion\u2026";
+    var av = R.av || String(R.name).slice(0, 2).toUpperCase(), gr = R.gr || "#334155,#475569";
+    var h = '<div class="rav" style="background:linear-gradient(135deg,' + esc(gr) + ')">' + esc(av) + '</div><div class="in"><b>' + esc(R.name) + '</b><small><span class="rlive">LIVE</span> ' + st + '</small></div><button type="button" id="rl-stop">\u25A0 Arr\u00EAter</button>';
     if (bar.dataset.h !== h) { bar.innerHTML = h; bar.dataset.h = h; }
     bar.classList.toggle("on", R.want); document.body.classList.toggle("radio-on", R.want);
   }
@@ -89,15 +92,17 @@
     au.pause(); au.removeAttribute("src"); au.load(); R.state = ""; paint();
     if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "none";
   }
+  function wireAudio() {
+    au.addEventListener("playing", function () { R.retries = 0; R.hn = 0; R.pausedAt = 0; R.state = "playing"; paint(); if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing"; });
+    au.addEventListener("pause", function () { if (!R.want) return; R.pausedAt = R.pausedAt || Date.now(); setTimeout(resume, 300); });
+    au.addEventListener("ended", reconnect);
+    au.addEventListener("error", function () { if (R.want) reconnect(); });
+  }
   function init() {
     css();
     bar = document.createElement("div"); bar.id = "radio-mini"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Lecteur radio");
     document.body.appendChild(bar);
     bar.addEventListener("click", function (e) { if (e.target.closest("#rl-stop")) stop(); });
-    au.addEventListener("playing", function () { R.retries = 0; R.hn = 0; R.pausedAt = 0; R.state = "playing"; paint(); if ("mediaSession" in navigator) navigator.mediaSession.playbackState = "playing"; });
-    au.addEventListener("pause", function () { if (!R.want) return; R.pausedAt = R.pausedAt || Date.now(); setTimeout(resume, 300); });
-    au.addEventListener("ended", reconnect);
-    au.addEventListener("error", function () { if (R.want) reconnect(); });
     var lastT = -1, same = 0;
     setInterval(function () {   // chien de garde : relance si coupé, figé ou coincé en connexion
       if (!R.want) { same = 0; return; }
@@ -110,7 +115,9 @@
     document.addEventListener("visibilitychange", function () { if (!document.hidden) kick(); });
     window.addEventListener("pageshow", function () { kick(); }); window.addEventListener("focus", function () { kick(); }); window.addEventListener("online", function () { kick(true); });
     ["pointerdown", "touchend", "keydown"].forEach(function (ev) { document.addEventListener(ev, function () { if (R.want && au.paused) resume(); }, { passive: true }); });
-    media(); load();
+    media(); paint();
   }
+  /* reprise immédiate (avant même que la page soit affichée) : coupure la plus courte possible entre deux pages */
+  wireAudio(); load();
   if (document.body) init(); else document.addEventListener("DOMContentLoaded", init);
 })();

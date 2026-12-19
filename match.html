@@ -21,10 +21,10 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
 .top a,.top button{color:var(--txt);background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font:600 .8rem inherit;font-family:inherit;text-decoration:none;cursor:pointer}
 .hero{background:linear-gradient(160deg,#10203d,#0b1220);border:1px solid var(--border);border-radius:16px;padding:16px 12px;text-align:center}
 .comp{font-size:.72rem;color:var(--mut);margin-bottom:10px}
-.row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
 .tm{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:.9rem;min-width:0}
 .tm img{width:56px;height:56px;object-fit:contain}.tm span{overflow-wrap:anywhere}
-.sc{font-size:2.4rem;font-weight:800;letter-spacing:2px;font-variant-numeric:tabular-nums}
+.sc{display:flex;align-items:center;justify-content:center;gap:.5em;padding:0 4px;font-size:2.4rem;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap}.sc .sep{opacity:.55;font-weight:600}@media(max-width:420px){.sc{font-size:2rem;gap:.4em;padding:0}.tm{font-size:.85rem}}
 .st{margin-top:6px;font-size:.8rem;font-weight:700;color:var(--mut)}
 .st.live{color:var(--red)}.badge{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:1px 6px;font-size:.65rem;margin-right:6px;letter-spacing:.5px}
 .fav{background:none;border:0;color:var(--mut);font-size:1.1rem;cursor:pointer}.fav.on{color:#facc15}
@@ -131,7 +131,7 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
     var img = function (u) { return u ? '<img alt="" src="' + esc(u) + '">' : '<img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">'; };
     el.innerHTML = '<div class="hero"><div class="comp">' + esc(S.lg || "") + '</div><div class="row">' +
       '<div class="tm">' + img(S.home.logo) + '<span>' + esc(nm(th)) + '</span><button class="fav ' + (fh ? "on" : "") + '" data-t="' + esc(th) + '" title="' + esc(D.fav) + '">' + (fh ? "★" : "☆") + '</button></div>' +
-      '<div class="sc">' + (state === "pre" ? "–" : esc(S.home.score || 0) + " - " + esc(S.away.score || 0)) + '</div>' +
+      '<div class="sc">' + (state === "pre" ? "–" : "<span>" + esc(S.home.score || 0) + '</span><span class="sep">\u2013</span><span>' + esc(S.away.score || 0) + "</span>") + '</div>' +
       '<div class="tm">' + img(S.away.logo) + '<span>' + esc(nm(ta)) + '</span><button class="fav ' + (fa ? "on" : "") + '" data-t="' + esc(ta) + '" title="' + esc(D.fav) + '">' + (fa ? "★" : "☆") + '</button></div>' +
       '</div><div class="st ' + (state === "in" ? "live" : "") + '">' + stTxt + '</div></div>';
   }
@@ -283,6 +283,6 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) navigator.serviceWorker.register("/sw.js").catch(function () { });
 })();
 </script>
-<script src="/radio-lite.js" defer></script>
+<script src="/radio-lite.js" async></script>
 </body>
 </html>

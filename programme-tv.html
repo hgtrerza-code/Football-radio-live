@@ -63,10 +63,6 @@
         body { font-family: 'Inter', sans-serif; background-color: var(--bg-dark); color: var(--text-main); line-height: 1.5; min-height: 100vh; }
         .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
 
-        /* ===== Publicités (hauteurs réservées = pas de CLS) ===== */
-        .ad-slot { display:flex; flex-direction:column; align-items:center; justify-content:center; margin:14px auto; max-width:100%; overflow:hidden; }
-        .ad-slot small { font-size:.62rem; color:var(--text-muted); letter-spacing:.06em; text-transform:uppercase; margin-bottom:4px; opacity:.7; }
-        .ad-320 { min-height:70px; } .ad-300 { min-height:270px; } .ad-native { min-height:120px; }
 
         header { background: linear-gradient(90deg, #0a0f1e 0%, #1a2332 100%); border-bottom: 1px solid var(--border); padding: 1rem 0; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
         .header-content { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -834,21 +830,6 @@ h1{will-change:opacity}
   .tv-nm>.tv-tm:last-child .tv-n{order:3;text-align:left}
 }
 </style>
-<script>
-/* Consentement publicité : les scripts pub ne se chargent qu'après acceptation */
-(function(){try{window.__ads=localStorage.getItem('fl_consent')==='yes';}catch(e){window.__ads=false;}
-if(!window.__ads)document.documentElement.className+=' ads-off';})();
-</script>
-<style>
-.ads-off .ad-slot{display:none!important}
-#cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#141c2b;color:#e8edf5;border-top:2px solid #22c55e;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.45);font-size:.85rem;line-height:1.5}
-#cookie-banner .cb-in{max-width:1100px;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-#cookie-banner p{flex:1 1 320px;margin:0}
-#cookie-banner a{color:#22c55e;text-decoration:underline}
-#cookie-banner .cb-btns{display:flex;gap:10px;flex:0 0 auto}
-#cookie-banner button{cursor:pointer;border-radius:20px;padding:9px 18px;font-weight:700;font-size:.85rem;border:1px solid #3b4a63;background:transparent;color:#e8edf5}
-#cookie-banner button.cb-yes{background:#22c55e;border-color:#22c55e;color:#06210f}
-</style>
 <style id="names-fix">
 /* Mobile : une équipe par ligne (nom complet, police normale), score à droite — plus de nom coupé */
 body{overflow-x:clip}
@@ -1079,9 +1060,6 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
     </header>
     <nav id="compbar" aria-label="Meilleures compétitions"><div class="container"><a href="ligue-des-champions.html"><span>⭐</span><img class="cl" alt="" data-lgre="champions league|ligue des champions" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/2.png&w=40&h=40" width="20" height="20" data-id="2">Ligue des champions</a><a href="premier-league.html"><span>🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><img class="cl" alt="" data-lgre="^(english )?premier league" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/23.png&w=40&h=40" width="20" height="20" data-id="23">Premier League</a><a href="laliga.html"><span>🇪🇸</span><img class="cl" alt="" data-lgre="laliga|la liga|spanish primera" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/15.png&w=40&h=40" width="20" height="20" data-id="15">LaLiga</a><a href="serie-a.html"><span>🇮🇹</span><img class="cl" alt="" data-lgre="^(italian )?serie a" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/12.png&w=40&h=40" width="20" height="20" data-id="12">Serie A</a><a href="bundesliga.html"><span>🇩🇪</span><img class="cl" alt="" data-lgre="^(german )?bundesliga" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/10.png&w=40&h=40" width="20" height="20" data-id="10">Bundesliga</a><a href="ligue-1.html"><span>🇫🇷</span><img class="cl" alt="" data-lgre="^(french )?ligue 1" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/9.png&w=40&h=40" width="20" height="20" data-id="9">Ligue 1</a><a href="europa-league.html"><span>🟠</span><img class="cl" alt="" data-lgre="europa league" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/2310.png&w=40&h=40" width="20" height="20" data-id="2310">Europa League</a><a href="conference-league.html"><span>🟢</span><img class="cl" alt="" data-lgre="conference league" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/20296.png&w=40&h=40" width="20" height="20" data-id="20296">Conference League</a><a href="liga-portugal.html"><span>🇵🇹</span><img class="cl" alt="" data-lgre="liga portugal|primeira liga|portuguese" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/14.png&w=40&h=40" width="20" height="20" data-id="14">Liga Portugal</a><a href="eredivisie.html"><span>🇳🇱</span><img class="cl" alt="" data-lgre="eredivisie|dutch (?!eerste)" src="https://a.espncdn.com/combiner/i?img=/i/leaguelogos/soccer/500-dark/11.png&w=40&h=40" width="20" height="20" data-id="11">Eredivisie</a><a href="botola-pro.html"><span>🇲🇦</span><img class="cl" alt="" data-lgre="botola|moroccan" data-ph="1" src="/botola-pro.png" width="20" height="20">Botola Pro</a></div></nav>
 
-    <div class="container"><div class="ad-slot ad-320" aria-label="Publicité"><small>Publicité</small>
-<script>if(window.__ads){document.write("<script>atOptions={'key':'724d608874c57ab226af0bb850e5a691','format':'iframe','height':50,'width':320,'params':{}};<\/script><script src=\"https://czernik.org/22/724d608874c57ab226af0bb850e5a691\"><\/script>");}</script>
-    </div></div>
     <main class="container">
     <noscript><p class="note">Activez JavaScript pour afficher les scores de football en direct de FootLive Pro.</p></noscript>
     <div id="scores-view">
@@ -1127,7 +1105,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
     </main>
     <section id="static-seo" class="container" aria-label="Présentation du programme TV football" style="margin:2rem auto 1rem;padding:1rem 16px;color:var(--text-muted);font-size:.85rem;line-height:1.7;border-top:1px solid var(--border)"><h2 style="font-size:1rem;font-weight:700;color:var(--text-main);margin-bottom:.5rem">Programme TV football : matchs du jour et chaînes qui les diffusent</h2><p>Le programme TV de FootLive Pro liste les matchs importants de la journée avec l’heure, les équipes, le score en direct et la chaîne qui diffuse la rencontre (beIN SPORTS, Arryadia, Sport TV). Choisissez un jour dans la bande des dates pour voir les matchs à venir.</p><!--TVSTATIC-START--><h2 style="font-size:1rem;font-weight:700;color:var(--text-main);margin-top:1rem">Matchs de football à la télé aujourd’hui : samedi 19 décembre 2026</h2><p>Heure de Paris. Chaîne : beIN SPORTS pour la Premier League, LaLiga et Ligue 1 (MENA), Arryadia pour la Botola Pro. Les autres compétitions : la chaîne dépend de votre pays, elle s’affiche dans le programme.</p><h3>Premier League</h3><ul><li>13:30 — <a href="/matchs/brentford-newcastle-united-401879203.html">Brentford – Newcastle United</a> · beIN SPORTS</li><li>16:00 — <a href="/matchs/afc-bournemouth-coventry-city-401878740.html">AFC Bournemouth – Coventry City</a> · beIN SPORTS</li><li>16:00 — <a href="/matchs/leeds-united-fulham-401879201.html">Leeds United – Fulham</a> · beIN SPORTS</li><li>16:00 — <a href="/matchs/manchester-city-hull-city-401879199.html">Manchester City – Hull City</a> · beIN SPORTS</li><li>18:30 — <a href="/matchs/liverpool-tottenham-hotspur-401879200.html">Liverpool – Tottenham Hotspur</a> · beIN SPORTS</li></ul><h3>LaLiga</h3><ul><li>14:00 — <a href="/matchs/sevilla-racing-santander-401882758.html">Sevilla – Racing Santander</a> · beIN SPORTS</li><li>16:15 — <a href="/matchs/valencia-espanyol-401882757.html">Valencia – Espanyol</a> · beIN SPORTS</li><li>18:30 — <a href="/matchs/osasuna-villarreal-401882760.html">Osasuna – Villarreal</a> · beIN SPORTS</li><li>21:00 — <a href="/matchs/barcelona-real-sociedad-401882762.html">Barcelona – Real Sociedad</a> · beIN SPORTS</li></ul><h3>Serie A</h3><ul><li>15:00 — <a href="/matchs/sassuolo-parma-401874973.html">Sassuolo – Parma</a></li><li>18:00 — <a href="/matchs/ac-milan-como-401875044.html">AC Milan – Como</a></li><li>20:45 — <a href="/matchs/as-roma-juventus-401874813.html">AS Roma – Juventus</a></li></ul><h3>Bundesliga</h3><ul><li>15:30 — <a href="/matchs/bayer-leverkusen-eintracht-frankfurt-401884698.html">Bayer Leverkusen – Eintracht Frankfurt</a></li><li>15:30 — <a href="/matchs/fc-augsburg-sc-paderborn-07-401884696.html">FC Augsburg – SC Paderborn 07</a></li><li>15:30 — <a href="/matchs/mainz-fc-cologne-401884695.html">Mainz – FC Cologne</a></li><li>15:30 — <a href="/matchs/sv-elversberg-hamburg-sv-401884692.html">SV Elversberg – Hamburg SV</a></li><li>18:30 — <a href="/matchs/rb-leipzig-borussia-dortmund-401884699.html">RB Leipzig – Borussia Dortmund</a></li></ul><h3>Liga Portugal</h3><ul><li>19:00 — <a href="/matchs/alverca-gil-vicente-401885366.html">Alverca – Gil Vicente</a></li><li>21:30 — <a href="/matchs/arouca-casa-pia-401885364.html">Arouca – Casa Pia</a></li></ul><h3>Eredivisie</h3><ul><li>16:30 — <a href="/matchs/excelsior-az-alkmaar-401875511.html">Excelsior – AZ Alkmaar</a></li><li>18:45 — <a href="/matchs/fortuna-sittard-sparta-rotterdam-401875508.html">Fortuna Sittard – Sparta Rotterdam</a></li><li>21:00 — <a href="/matchs/fc-utrecht-heerenveen-401875510.html">FC Utrecht – Heerenveen</a></li></ul><!--TVSTATIC-END--><p>Pages à découvrir : <a href="./" style="color:var(--accent)">scores en direct</a>, <a href="classements.html" style="color:var(--accent)">classements de football</a>, <a href="radio.html" style="color:var(--accent)">radios foot en direct</a> et <a href="actualites.html" style="color:var(--accent)">actualités foot</a>.</p><div class="faq"><h2 style="font-size:1rem;font-weight:700;color:var(--text-main);margin-top:1.2rem">Questions fréquentes</h2><h3>Sur quelle chaîne regarder la Ligue des champions et les grands championnats ?</h3><p>Le programme ne montre que les matchs des 10 compétitions de la barre (Ligue des champions, Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Europa League, Conference League, Liga Portugal, Botola Pro). Pour chaque match, il affiche ensemble beIN SPORTS, Arryadia ou Sport TV selon la compétition, puis toutes les autres chaînes annoncées par la source (Espagne, Italie, France, Europe…), quand elles sont disponibles. Vérifiez toujours la grille de la chaîne le jour du match.</p><h3>Quel est le numéro de la chaîne beIN SPORTS pour un match ?</h3><p>Le numéro exact (beIN SPORTS 1, 2, 3…) est annoncé par la chaîne le jour du match. Il s’affiche dans le programme quand la source le fournit.</p><h3>Le programme TV de FootLive Pro est-il gratuit ?</h3><p>Oui, le programme TV, les scores, les classements et les radios sport sont gratuits.</p></div></section>
 
-    <footer><div class="container"><nav class="legal-links" aria-label="Informations légales"><a href="a-propos.html">À propos</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="contact.html">Contact</a><a href="#" id="cookie-reset">Gérer les cookies</a></nav><p>FootLive Pro © 2026 — <span id="updated"></span></p></div></footer>
+    <footer><div class="container"><nav class="legal-links" aria-label="Informations légales"><a href="a-propos.html">À propos</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="contact.html">Contact</a></nav><p>FootLive Pro © 2026 — <span id="updated"></span></p></div></footer>
 
     <script>
         // ===== CONFIGURATION =====
@@ -2086,7 +2064,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
         function radStart(btn) {
             if (RAD.timer) { clearTimeout(RAD.timer); RAD.timer = null; }
             RAD.want = true; RAD.src = btn.dataset.stream; RAD.name = btn.dataset.name; RAD.url = btn.dataset.url; RAD.retries = 0;
-            try { sessionStorage.setItem("fl_radio", JSON.stringify({ s: RAD.src, n: RAD.name, u: RAD.url })); } catch (e) { }   // mémorisé pour survivre à un changement de page
+            try { sessionStorage.setItem("fl_radio", JSON.stringify({ s: RAD.src, n: RAD.name, u: RAD.url, a: (typeof rmeta === "function" ? rmeta(RAD.name)[0] : ""), g: (typeof rmeta === "function" ? rmeta(RAD.name)[3] : "") })); } catch (e) { }   // mémorisé pour survivre à un changement de page
             radMedia(); radLoad();
         }
         function radStop() {
@@ -4502,21 +4480,6 @@ document.addEventListener("click", function (e) { var s = e.target.closest && e.
 </script>
 <script>(function(){try{var V="2026-11-07";if(localStorage.getItem("fl_swv")===V)return;localStorage.setItem("fl_swv",V);var sw=navigator.serviceWorker;if(!sw||!sw.controller)return;if(/Lighthouse|PageSpeed|Chrome-Lighthouse/i.test(navigator.userAgent))return;var p=[sw.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))})];if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(c){return caches.delete(c)}))}));Promise.all(p).then(function(){location.reload()})}catch(e){}})();</script><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("/sw.js").catch(function(){});</script>
 <!-- Cloudflare Web Analytics (différé) --><script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "011dde8c92c7439fbcf1b107ca987b0b"}');document.body.appendChild(s)},4000)});</script><!-- End Cloudflare Web Analytics -->
-<div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Choix des cookies publicitaires" hidden>
-<div class="cb-in"><p>FootLive Pro est gratuit grâce à la publicité. Nos partenaires publicitaires peuvent utiliser des cookies pour afficher des annonces. Acceptez-vous ? Vous pouvez changer d’avis à tout moment via « Gérer les cookies » en bas de page. <a href="confidentialite.html">En savoir plus</a></p>
-<div class="cb-btns"><button type="button" class="cb-no" id="cb-no">Refuser</button><button type="button" class="cb-yes" id="cb-yes">Accepter</button></div></div></div>
-<script>
-(function(){
-var b=document.getElementById('cookie-banner');if(!b)return;
-var v=null;try{v=localStorage.getItem('fl_consent');}catch(e){}
-if(!v)b.hidden=false;
-function set(x){try{localStorage.setItem('fl_consent',x);}catch(e){}}
-document.getElementById('cb-yes').onclick=function(){set('yes');location.reload();};
-document.getElementById('cb-no').onclick=function(){var was=window.__ads;set('no');b.hidden=true;if(was)location.reload();};
-var r=document.getElementById('cookie-reset');
-if(r)r.onclick=function(e){e.preventDefault();b.hidden=false;};
-})();
-</script>
 <script>
 /* Mobile : le score est affiché en face de chaque équipe (sépare « 1 - 0 » en deux valeurs, sans changer l'affichage sur ordinateur) */
 (function(){
