@@ -61,10 +61,6 @@
         body { font-family: 'Inter', sans-serif; background-color: var(--bg-dark); color: var(--text-main); line-height: 1.5; min-height: 100vh; }
         .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
 
-        /* ===== Publicités (hauteurs réservées = pas de CLS) ===== */
-        .ad-slot { display:flex; flex-direction:column; align-items:center; justify-content:center; margin:14px auto; max-width:100%; overflow:hidden; }
-        .ad-slot small { font-size:.62rem; color:var(--text-muted); letter-spacing:.06em; text-transform:uppercase; margin-bottom:4px; opacity:.7; }
-        .ad-320 { min-height:70px; } .ad-300 { min-height:270px; } .ad-native { min-height:120px; }
 
         header { background: linear-gradient(90deg, #0a0f1e 0%, #1a2332 100%); border-bottom: 1px solid var(--border); padding: 1rem 0; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
         .header-content { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -778,21 +774,6 @@ h1,.brand-h1{will-change:opacity}
 #tv-days button small{font-size:.62rem}
 #tv-days button b{font-size:.95rem}
 </style>
-<script>
-/* Consentement publicité : les scripts pub ne se chargent qu'après acceptation */
-(function(){try{window.__ads=localStorage.getItem('fl_consent')==='yes';}catch(e){window.__ads=false;}
-if(!window.__ads)document.documentElement.className+=' ads-off';})();
-</script>
-<style>
-.ads-off .ad-slot{display:none!important}
-#cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#141c2b;color:#e8edf5;border-top:2px solid #22c55e;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.45);font-size:.85rem;line-height:1.5}
-#cookie-banner .cb-in{max-width:1100px;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-#cookie-banner p{flex:1 1 320px;margin:0}
-#cookie-banner a{color:#22c55e;text-decoration:underline}
-#cookie-banner .cb-btns{display:flex;gap:10px;flex:0 0 auto}
-#cookie-banner button{cursor:pointer;border-radius:20px;padding:9px 18px;font-weight:700;font-size:.85rem;border:1px solid #3b4a63;background:transparent;color:#e8edf5}
-#cookie-banner button.cb-yes{background:#22c55e;border-color:#22c55e;color:#06210f}
-</style>
 <style id="direct-mobile">
 /* Badge « DIRECT » : petit et collé à « Pro » (mobile et ordinateur) */
 #net-badge{font-size:.55rem;letter-spacing:.5px;gap:4px;margin-left:-8px}
@@ -880,7 +861,7 @@ if(!window.__ads)document.documentElement.className+=' ads-off';})();
 <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px;line-height:1.7;font-size:.92rem;color:var(--text-main)"><p>¿Un error en un resultado, un nombre de equipo o un canal? Escríbenos a través de la <a href="contact.html" style="color:var(--accent)">página de Contacto</a> indicando el partido y la fecha: lo comprobamos y lo corregimos.</p></div>
 
 <div class="sec-title">🔒 Financiación y privacidad</div>
-<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px;line-height:1.7;font-size:.92rem;color:var(--text-main)"><p>El sitio es gratuito gracias a la publicidad. Los anuncios solo se muestran tras tu aceptación de las cookies, que puedes modificar en cualquier momento mediante «Gestionar cookies» al final de la página. Detalles: <a href="confidentialite.html" style="color:var(--accent)">política de privacidad</a> y <a href="mentions-legales.html" style="color:var(--accent)">aviso legal</a>.</p></div>
+<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px;line-height:1.7;font-size:.92rem;color:var(--text-main)"><p>El sitio es gratuito y no muestra publicidad. Detalles: <a href="confidentialite.html" style="color:var(--accent)">política de privacidad</a> y <a href="mentions-legales.html" style="color:var(--accent)">aviso legal</a>.</p></div>
 
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin:1rem 0 .4rem">
 <a class="btn-action btn-accent" href="./" style="text-decoration:none">⚽ Ver los resultados</a>
@@ -888,22 +869,7 @@ if(!window.__ads)document.documentElement.className+=' ads-off';})();
 <a class="btn-action" href="classements.html" style="text-decoration:none">🏆 Clasificaciones</a>
 </div>
 </main>
-    <footer><div class="container"><nav class="lang-links" aria-label="Language"><a href="/a-propos.html" hreflang="fr" lang="fr">Français</a><a href="/en/a-propos.html" hreflang="en" lang="en">English</a><a href="/es/a-propos.html" hreflang="es" lang="es" aria-current="true">Español</a><a href="/it/a-propos.html" hreflang="it" lang="it">Italiano</a><a href="/nl/a-propos.html" hreflang="nl" lang="nl">Nederlands</a><a href="/de/a-propos.html" hreflang="de" lang="de">Deutsch</a><a href="/ar/a-propos.html" hreflang="ar" lang="ar">العربية</a></nav><nav class="legal-links" aria-label="Información legal"><a href="a-propos.html">Acerca de</a><a href="mentions-legales.html">Aviso legal</a><a href="confidentialite.html">Privacidad</a><a href="contact.html">Contacto</a><a href="#" id="cookie-reset">Gestionar cookies</a></nav><p>FootLive Pro © 2026 — <span id="updated"></span></p></div></footer>
-<div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Opciones de cookies publicitarias" hidden>
-<div class="cb-in"><p>FootLive Pro es gratis gracias a la publicidad. Nuestros socios publicitarios pueden usar cookies para mostrar anuncios. ¿Aceptas? Puedes cambiar de opinión en cualquier momento desde «Gestionar cookies» al final de la página. <a href="confidentialite.html">Más información</a></p>
-<div class="cb-btns"><button type="button" class="cb-no" id="cb-no">Rechazar</button><button type="button" class="cb-yes" id="cb-yes">Aceptar</button></div></div></div>
-<script>
-(function(){
-var b=document.getElementById('cookie-banner');if(!b)return;
-var v=null;try{v=localStorage.getItem('fl_consent');}catch(e){}
-if(!v)b.hidden=false;
-function set(x){try{localStorage.setItem('fl_consent',x);}catch(e){}}
-document.getElementById('cb-yes').onclick=function(){set('yes');location.reload();};
-document.getElementById('cb-no').onclick=function(){var was=window.__ads;set('no');b.hidden=true;if(was)location.reload();};
-var r=document.getElementById('cookie-reset');
-if(r)r.onclick=function(e){e.preventDefault();b.hidden=false;};
-})();
-</script>
+    <footer><div class="container"><nav class="lang-links" aria-label="Language"><a href="/a-propos.html" hreflang="fr" lang="fr">Français</a><a href="/en/a-propos.html" hreflang="en" lang="en">English</a><a href="/es/a-propos.html" hreflang="es" lang="es" aria-current="true">Español</a><a href="/it/a-propos.html" hreflang="it" lang="it">Italiano</a><a href="/nl/a-propos.html" hreflang="nl" lang="nl">Nederlands</a><a href="/de/a-propos.html" hreflang="de" lang="de">Deutsch</a><a href="/ar/a-propos.html" hreflang="ar" lang="ar">العربية</a></nav><nav class="legal-links" aria-label="Información legal"><a href="a-propos.html">Acerca de</a><a href="mentions-legales.html">Aviso legal</a><a href="confidentialite.html">Privacidad</a><a href="contact.html">Contacto</a></nav><p>FootLive Pro © 2026 — <span id="updated"></span></p></div></footer>
 <script>
 /* Menu du bas (mobile) : bouton « Plus » + panneau Clubs / Buteurs / Actus / Women's Foot */
 (function(){
@@ -933,6 +899,6 @@ if(r)r.onclick=function(e){e.preventDefault();b.hidden=false;};
 </script>
 <script id="nav-fit-js">(function(){var b=document.getElementById("tabbar");if(!b)return;var c=b.querySelector(".container");if(!c)return;function fit(){b.removeAttribute("data-tight");if(window.innerWidth<701)return;if(c.scrollWidth>c.clientWidth+1)b.setAttribute("data-tight","1")}fit();addEventListener("resize",fit);addEventListener("load",function(){fit();setTimeout(fit,700)});if(window.MutationObserver)new MutationObserver(fit).observe(c,{childList:true,characterData:true,subtree:true})})();</script>
 <script src="/i18n.js?v=4"></script>
-<script src="/radio-lite.js" defer></script>
+<script src="/radio-lite.js" async></script>
 </body>
 </html>
