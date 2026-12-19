@@ -212,23 +212,19 @@ TX["mentions-legales"]["ar"] = dict(
 # champs : title, desc, h1, h1_brief, p_brief, h_local, p_local, h_audience, p_audience, h_ads, p_ads1, p_ads2,
 #          h_third, p_third, li1..li5, h_notif, p_notif, h_rights, p_rights, h_kids, p_kids
 PRIVACY_FR = dict(
- title="Politique de confidentialité | FootLive Pro", desc="Politique de confidentialité de FootLive Pro : données stockées, mesure d’audience, publicité, services tiers et vos droits.",
+ title="Politique de confidentialité | FootLive Pro", desc="Politique de confidentialité de FootLive Pro : données stockées, mesure d’audience, services tiers et vos droits.",
  h1="Politique de confidentialité",
  h_brief="En bref",
- p_brief="FootLive Pro ne demande ni compte, ni inscription, ni paiement, et ne vend aucune donnée personnelle. Le site affiche de la publicité fournie par un partenaire tiers (voir la section « Publicité » ci-dessous).",
+ p_brief="FootLive Pro ne demande ni compte, ni inscription, ni paiement, et ne vend aucune donnée personnelle.",
  h_local="Données stockées sur votre appareil",
  p_local="Pour fonctionner, le site enregistre localement dans votre navigateur (stockage local) : vos équipes favorites, ainsi qu’une copie temporaire des derniers scores pour un affichage rapide ou hors connexion. Ces données ne quittent pas votre appareil et ne nous sont pas transmises. Vous pouvez les effacer à tout moment en vidant les données du site dans votre navigateur.",
  h_audience="Mesure d’audience",
  p_audience="Nous utilisons <b>Cloudflare Web Analytics</b>, un outil de statistiques respectueux de la vie privée : il n’utilise pas de cookie, ne vous suit pas d’un site à l’autre et ne crée pas de profil individuel. Il fournit uniquement des statistiques agrégées (pages vues, pays, type d’appareil).",
- h_ads="Publicité",
- p_ads1="FootLive Pro est gratuit et financé par la publicité. Des bannières et d’autres formats publicitaires sont diffusés par un réseau publicitaire tiers (domaine <b>czernik.org</b>). Pour afficher et mesurer ces annonces, ce partenaire peut déposer ou lire des cookies et des identifiants sur votre appareil, et recevoir votre adresse IP, des informations techniques (navigateur, appareil, langue) et des données de navigation, afin d’afficher des annonces, d’en limiter la répétition et de lutter contre la fraude. Ces traitements relèvent de la politique de confidentialité de ce partenaire ; nous n’en recevons pas de données personnelles identifiantes.",
- p_ads2="Vous pouvez refuser ou supprimer les cookies publicitaires à tout moment dans les réglages de votre navigateur, ou utiliser un bloqueur de publicités. Le contenu du site reste accessible dans tous les cas.",
  h_third="Services tiers contactés par votre navigateur",
  p_third="Pour afficher le contenu, votre navigateur contacte directement des services externes, qui peuvent recevoir votre adresse IP et des informations techniques standard (navigateur, langue) selon leur propre politique de confidentialité :",
  li=["Scores, classements et actualités : ESPN, 365Scores, TheSportsDB, GitHub (openfootball), BBC Sport, The Guardian, Sky Sports, L’Équipe (via rss2json), nos serveurs Cloudflare Workers.",
      "Vidéos : YouTube (mode « sans cookie » youtube-nocookie.com) et services de recherche de vidéos.",
      "Radios : Radio-Browser.info et les serveurs de diffusion des radios que vous écoutez.",
-     "Publicité : réseau publicitaire tiers (czernik.org).",
      "Ressources : Google Fonts, flagcdn.com, jsDelivr, images des clubs et compétitions."],
  h_notif="Notifications",
  p_notif="Si vous suivez une équipe, le navigateur peut vous proposer d’activer les notifications d’alerte de but. L’autorisation est gérée par votre navigateur et peut être retirée à tout moment dans ses réglages.",
@@ -239,23 +235,19 @@ PRIVACY_FR = dict(
 )
 TX["confidentialite"] = {"fr": PRIVACY_FR}
 TX["confidentialite"]["en"] = dict(
- title="Privacy policy | FootLive Pro", desc="FootLive Pro privacy policy: stored data, audience measurement, advertising, third-party services and your rights.",
+ title="Privacy policy | FootLive Pro", desc="FootLive Pro privacy policy: stored data, audience measurement, third-party services and your rights.",
  h1="Privacy policy",
  h_brief="In brief",
- p_brief="FootLive Pro asks for no account, no registration and no payment, and sells no personal data. The site displays advertising supplied by a third-party partner (see the “Advertising” section below).",
+ p_brief="FootLive Pro asks for no account, no registration and no payment, and sells no personal data.",
  h_local="Data stored on your device",
  p_local="To work, the site saves the following locally in your browser (local storage): your favourite teams, and a temporary copy of the latest scores for fast or offline display. This data never leaves your device and is not sent to us. You can erase it at any time by clearing the site’s data in your browser.",
  h_audience="Audience measurement",
  p_audience="We use <b>Cloudflare Web Analytics</b>, a privacy-friendly statistics tool: it uses no cookies, does not track you from one site to another and does not build individual profiles. It only provides aggregated statistics (page views, country, device type).",
- h_ads="Advertising",
- p_ads1="FootLive Pro is free and funded by advertising. Banners and other ad formats are served by a third-party ad network (domain <b>czernik.org</b>). To display and measure these ads, this partner may set or read cookies and identifiers on your device, and receive your IP address, technical information (browser, device, language) and browsing data, in order to show ads, limit their repetition and fight fraud. This processing falls under that partner’s own privacy policy; we receive no identifying personal data from it.",
- p_ads2="You can refuse or delete advertising cookies at any time in your browser settings, or use an ad blocker. The site’s content remains accessible in all cases.",
  h_third="Third-party services contacted by your browser",
  p_third="To display content, your browser contacts external services directly. They may receive your IP address and standard technical information (browser, language) under their own privacy policies:",
  li=["Scores, standings and news: ESPN, 365Scores, TheSportsDB, GitHub (openfootball), BBC Sport, The Guardian, Sky Sports, L’Équipe (via rss2json), our Cloudflare Workers servers.",
      "Videos: YouTube (“cookie-free” mode, youtube-nocookie.com) and video search services.",
      "Radio: Radio-Browser.info and the streaming servers of the stations you listen to.",
-     "Advertising: third-party ad network (czernik.org).",
      "Resources: Google Fonts, flagcdn.com, jsDelivr, club and competition images."],
  h_notif="Notifications",
  p_notif="If you follow a team, your browser may offer to enable goal alert notifications. The permission is managed by your browser and can be withdrawn at any time in its settings.",
@@ -265,23 +257,19 @@ TX["confidentialite"]["en"] = dict(
  p_kids="The site is open to everyone and collects no personal data about its visitors, including minors.",
 )
 TX["confidentialite"]["es"] = dict(
- title="Política de privacidad | FootLive Pro", desc="Política de privacidad de FootLive Pro: datos almacenados, medición de audiencia, publicidad, servicios de terceros y tus derechos.",
+ title="Política de privacidad | FootLive Pro", desc="Política de privacidad de FootLive Pro: datos almacenados, medición de audiencia, servicios de terceros y tus derechos.",
  h1="Política de privacidad",
  h_brief="En resumen",
- p_brief="FootLive Pro no pide cuenta, registro ni pago, y no vende ningún dato personal. El sitio muestra publicidad suministrada por un socio externo (consulta la sección «Publicidad» más abajo).",
+ p_brief="FootLive Pro no pide cuenta, registro ni pago, y no vende ningún dato personal.",
  h_local="Datos almacenados en tu dispositivo",
  p_local="Para funcionar, el sitio guarda localmente en tu navegador (almacenamiento local) tus equipos favoritos y una copia temporal de los últimos resultados para mostrarlos con rapidez o sin conexión. Estos datos no salen de tu dispositivo y no se nos transmiten. Puedes borrarlos en cualquier momento eliminando los datos del sitio en tu navegador.",
  h_audience="Medición de audiencia",
  p_audience="Usamos <b>Cloudflare Web Analytics</b>, una herramienta de estadísticas respetuosa con la privacidad: no utiliza cookies, no te sigue de un sitio a otro y no crea perfiles individuales. Solo ofrece estadísticas agregadas (páginas vistas, país, tipo de dispositivo).",
- h_ads="Publicidad",
- p_ads1="FootLive Pro es gratuito y se financia con publicidad. Los banners y otros formatos publicitarios los sirve una red publicitaria externa (dominio <b>czernik.org</b>). Para mostrar y medir estos anuncios, este socio puede colocar o leer cookies e identificadores en tu dispositivo, y recibir tu dirección IP, información técnica (navegador, dispositivo, idioma) y datos de navegación, con el fin de mostrar anuncios, limitar su repetición y combatir el fraude. Este tratamiento se rige por la política de privacidad de dicho socio; no recibimos de él datos personales identificables.",
- p_ads2="Puedes rechazar o eliminar las cookies publicitarias en cualquier momento en los ajustes de tu navegador, o usar un bloqueador de anuncios. El contenido del sitio sigue siendo accesible en todos los casos.",
  h_third="Servicios de terceros contactados por tu navegador",
  p_third="Para mostrar el contenido, tu navegador contacta directamente con servicios externos, que pueden recibir tu dirección IP e información técnica estándar (navegador, idioma) según su propia política de privacidad:",
  li=["Resultados, clasificaciones y noticias: ESPN, 365Scores, TheSportsDB, GitHub (openfootball), BBC Sport, The Guardian, Sky Sports, L’Équipe (mediante rss2json), nuestros servidores Cloudflare Workers.",
      "Vídeos: YouTube (modo «sin cookies» youtube-nocookie.com) y servicios de búsqueda de vídeos.",
      "Radios: Radio-Browser.info y los servidores de emisión de las radios que escuchas.",
-     "Publicidad: red publicitaria externa (czernik.org).",
      "Recursos: Google Fonts, flagcdn.com, jsDelivr, imágenes de clubes y competiciones."],
  h_notif="Notificaciones",
  p_notif="Si sigues a un equipo, el navegador puede proponerte activar las notificaciones de alerta de gol. El permiso lo gestiona tu navegador y puedes retirarlo en cualquier momento en sus ajustes.",
@@ -291,23 +279,19 @@ TX["confidentialite"]["es"] = dict(
  p_kids="El sitio es accesible para todos y no recopila ningún dato personal de sus visitantes, incluidos los menores.",
 )
 TX["confidentialite"]["it"] = dict(
- title="Informativa sulla privacy | FootLive Pro", desc="Informativa sulla privacy di FootLive Pro: dati memorizzati, misurazione del pubblico, pubblicità, servizi di terzi e i tuoi diritti.",
+ title="Informativa sulla privacy | FootLive Pro", desc="Informativa sulla privacy di FootLive Pro: dati memorizzati, misurazione del pubblico, servizi di terzi e i tuoi diritti.",
  h1="Informativa sulla privacy",
  h_brief="In breve",
- p_brief="FootLive Pro non richiede account, registrazione né pagamento e non vende alcun dato personale. Il sito mostra pubblicità fornita da un partner esterno (vedi la sezione «Pubblicità» più sotto).",
+ p_brief="FootLive Pro non richiede account, registrazione né pagamento e non vende alcun dato personale.",
  h_local="Dati memorizzati sul tuo dispositivo",
  p_local="Per funzionare, il sito salva localmente nel tuo browser (archiviazione locale) le tue squadre preferite e una copia temporanea degli ultimi risultati, per una visualizzazione rapida o offline. Questi dati non lasciano il tuo dispositivo e non ci vengono trasmessi. Puoi cancellarli in qualsiasi momento eliminando i dati del sito nel browser.",
  h_audience="Misurazione del pubblico",
  p_audience="Usiamo <b>Cloudflare Web Analytics</b>, uno strumento di statistica rispettoso della privacy: non usa cookie, non ti segue da un sito all’altro e non crea profili individuali. Fornisce solo statistiche aggregate (pagine viste, paese, tipo di dispositivo).",
- h_ads="Pubblicità",
- p_ads1="FootLive Pro è gratuito e finanziato dalla pubblicità. Banner e altri formati pubblicitari sono diffusi da una rete pubblicitaria esterna (dominio <b>czernik.org</b>). Per mostrare e misurare questi annunci, il partner può memorizzare o leggere cookie e identificatori sul tuo dispositivo e ricevere il tuo indirizzo IP, informazioni tecniche (browser, dispositivo, lingua) e dati di navigazione, al fine di mostrare annunci, limitarne la ripetizione e contrastare le frodi. Questi trattamenti rientrano nell’informativa sulla privacy del partner; non riceviamo da esso dati personali identificativi.",
- p_ads2="Puoi rifiutare o eliminare i cookie pubblicitari in qualsiasi momento nelle impostazioni del browser, oppure usare un blocco pubblicità. Il contenuto del sito resta comunque accessibile.",
  h_third="Servizi di terzi contattati dal tuo browser",
  p_third="Per mostrare i contenuti, il tuo browser contatta direttamente servizi esterni, che possono ricevere il tuo indirizzo IP e informazioni tecniche standard (browser, lingua) secondo la rispettiva informativa sulla privacy:",
  li=["Risultati, classifiche e notizie: ESPN, 365Scores, TheSportsDB, GitHub (openfootball), BBC Sport, The Guardian, Sky Sports, L’Équipe (tramite rss2json), i nostri server Cloudflare Workers.",
      "Video: YouTube (modalità «senza cookie» youtube-nocookie.com) e servizi di ricerca video.",
      "Radio: Radio-Browser.info e i server di trasmissione delle radio che ascolti.",
-     "Pubblicità: rete pubblicitaria esterna (czernik.org).",
      "Risorse: Google Fonts, flagcdn.com, jsDelivr, immagini di club e competizioni."],
  h_notif="Notifiche",
  p_notif="Se segui una squadra, il browser può proporti di attivare le notifiche di allerta gol. L’autorizzazione è gestita dal tuo browser e può essere revocata in qualsiasi momento dalle sue impostazioni.",
@@ -317,23 +301,19 @@ TX["confidentialite"]["it"] = dict(
  p_kids="Il sito è accessibile a tutti e non raccoglie alcun dato personale sui visitatori, compresi i minori.",
 )
 TX["confidentialite"]["nl"] = dict(
- title="Privacybeleid | FootLive Pro", desc="Privacybeleid van FootLive Pro: opgeslagen gegevens, bezoekersmeting, advertenties, diensten van derden en je rechten.",
+ title="Privacybeleid | FootLive Pro", desc="Privacybeleid van FootLive Pro: opgeslagen gegevens, bezoekersmeting, diensten van derden en je rechten.",
  h1="Privacybeleid",
  h_brief="In het kort",
- p_brief="FootLive Pro vraagt geen account, registratie of betaling en verkoopt geen persoonsgegevens. De site toont advertenties van een externe partner (zie het onderdeel “Advertenties” hieronder).",
+ p_brief="FootLive Pro vraagt geen account, registratie of betaling en verkoopt geen persoonsgegevens.",
  h_local="Gegevens op je apparaat",
  p_local="Om te werken slaat de site lokaal in je browser (lokale opslag) je favoriete teams op, plus een tijdelijke kopie van de laatste uitslagen voor snelle weergave of offline gebruik. Deze gegevens verlaten je apparaat niet en worden niet naar ons doorgestuurd. Je kunt ze op elk moment wissen door de sitegegevens in je browser te verwijderen.",
  h_audience="Bezoekersmeting",
  p_audience="We gebruiken <b>Cloudflare Web Analytics</b>, een privacyvriendelijke statistiektool: er worden geen cookies gebruikt, je wordt niet van site naar site gevolgd en er worden geen individuele profielen aangemaakt. De tool levert alleen geaggregeerde statistieken (paginaweergaven, land, type apparaat).",
- h_ads="Advertenties",
- p_ads1="FootLive Pro is gratis en wordt gefinancierd door advertenties. Banners en andere advertentieformaten worden getoond door een extern advertentienetwerk (domein <b>czernik.org</b>). Om deze advertenties te tonen en te meten kan deze partner cookies en identificatiemiddelen op je apparaat plaatsen of lezen, en je IP-adres, technische gegevens (browser, apparaat, taal) en surfgegevens ontvangen, om advertenties te tonen, herhaling te beperken en fraude te bestrijden. Deze verwerking valt onder het privacybeleid van die partner; wij ontvangen daaruit geen identificeerbare persoonsgegevens.",
- p_ads2="Je kunt advertentiecookies op elk moment weigeren of verwijderen in de instellingen van je browser, of een adblocker gebruiken. De inhoud van de site blijft in alle gevallen toegankelijk.",
  h_third="Diensten van derden die je browser benadert",
  p_third="Om de inhoud te tonen neemt je browser rechtstreeks contact op met externe diensten. Die kunnen je IP-adres en standaard technische gegevens (browser, taal) ontvangen volgens hun eigen privacybeleid:",
  li=["Uitslagen, standen en nieuws: ESPN, 365Scores, TheSportsDB, GitHub (openfootball), BBC Sport, The Guardian, Sky Sports, L’Équipe (via rss2json), onze Cloudflare Workers-servers.",
      "Video’s: YouTube (“cookievrije” modus youtube-nocookie.com) en zoekdiensten voor video’s.",
      "Radio: Radio-Browser.info en de streamingservers van de zenders waarnaar je luistert.",
-     "Advertenties: extern advertentienetwerk (czernik.org).",
      "Bronnen: Google Fonts, flagcdn.com, jsDelivr, afbeeldingen van clubs en competities."],
  h_notif="Meldingen",
  p_notif="Als je een team volgt, kan je browser voorstellen om doelpuntmeldingen in te schakelen. De toestemming wordt door je browser beheerd en kan op elk moment in de instellingen worden ingetrokken.",
@@ -343,23 +323,19 @@ TX["confidentialite"]["nl"] = dict(
  p_kids="De site is voor iedereen toegankelijk en verzamelt geen persoonsgegevens van bezoekers, ook niet van minderjarigen.",
 )
 TX["confidentialite"]["de"] = dict(
- title="Datenschutzerklärung | FootLive Pro", desc="Datenschutzerklärung von FootLive Pro: gespeicherte Daten, Reichweitenmessung, Werbung, Drittdienste und deine Rechte.",
+ title="Datenschutzerklärung | FootLive Pro", desc="Datenschutzerklärung von FootLive Pro: gespeicherte Daten, Reichweitenmessung, Drittdienste und deine Rechte.",
  h1="Datenschutzerklärung",
  h_brief="Kurz gesagt",
- p_brief="FootLive Pro verlangt weder Konto noch Registrierung noch Zahlung und verkauft keine personenbezogenen Daten. Die Website zeigt Werbung eines externen Partners (siehe Abschnitt „Werbung“ unten).",
+ p_brief="FootLive Pro verlangt weder Konto noch Registrierung noch Zahlung und verkauft keine personenbezogenen Daten.",
  h_local="Auf deinem Gerät gespeicherte Daten",
  p_local="Damit die Website funktioniert, speichert sie lokal in deinem Browser (lokaler Speicher) deine Lieblingsteams sowie eine temporäre Kopie der letzten Ergebnisse für eine schnelle Anzeige oder die Nutzung ohne Verbindung. Diese Daten verlassen dein Gerät nicht und werden nicht an uns übermittelt. Du kannst sie jederzeit löschen, indem du die Websitedaten in deinem Browser entfernst.",
  h_audience="Reichweitenmessung",
  p_audience="Wir nutzen <b>Cloudflare Web Analytics</b>, ein datenschutzfreundliches Statistikwerkzeug: Es verwendet keine Cookies, verfolgt dich nicht über mehrere Websites hinweg und erstellt keine Einzelprofile. Es liefert nur aggregierte Statistiken (Seitenaufrufe, Land, Gerätetyp).",
- h_ads="Werbung",
- p_ads1="FootLive Pro ist kostenlos und wird durch Werbung finanziert. Banner und andere Werbeformate werden von einem externen Werbenetzwerk (Domain <b>czernik.org</b>) ausgeliefert. Um diese Anzeigen darzustellen und zu messen, kann dieser Partner Cookies und Kennungen auf deinem Gerät setzen oder lesen und deine IP-Adresse, technische Informationen (Browser, Gerät, Sprache) und Nutzungsdaten erhalten, um Anzeigen auszuspielen, Wiederholungen zu begrenzen und Betrug zu bekämpfen. Diese Verarbeitung unterliegt der Datenschutzerklärung dieses Partners; wir erhalten daraus keine identifizierenden personenbezogenen Daten.",
- p_ads2="Du kannst Werbe-Cookies jederzeit in den Einstellungen deines Browsers ablehnen oder löschen oder einen Werbeblocker verwenden. Die Inhalte der Website bleiben in jedem Fall zugänglich.",
  h_third="Drittdienste, die dein Browser kontaktiert",
  p_third="Um Inhalte anzuzeigen, kontaktiert dein Browser direkt externe Dienste. Diese können deine IP-Adresse und übliche technische Informationen (Browser, Sprache) gemäß ihren eigenen Datenschutzbestimmungen erhalten:",
  li=["Ergebnisse, Tabellen und News: ESPN, 365Scores, TheSportsDB, GitHub (openfootball), BBC Sport, The Guardian, Sky Sports, L’Équipe (über rss2json), unsere Cloudflare-Workers-Server.",
      "Videos: YouTube (Modus „ohne Cookies“ youtube-nocookie.com) und Videosuchdienste.",
      "Radio: Radio-Browser.info und die Streaming-Server der Sender, die du hörst.",
-     "Werbung: externes Werbenetzwerk (czernik.org).",
      "Ressourcen: Google Fonts, flagcdn.com, jsDelivr, Bilder von Vereinen und Wettbewerben."],
  h_notif="Benachrichtigungen",
  p_notif="Wenn du einem Team folgst, kann dein Browser anbieten, Torbenachrichtigungen zu aktivieren. Die Berechtigung wird von deinem Browser verwaltet und kann jederzeit in dessen Einstellungen widerrufen werden.",
@@ -369,23 +345,19 @@ TX["confidentialite"]["de"] = dict(
  p_kids="Die Website steht allen offen und erhebt keine personenbezogenen Daten ihrer Besucher, auch nicht von Minderjährigen.",
 )
 TX["confidentialite"]["ar"] = dict(
- title="سياسة الخصوصية | FootLive Pro", desc="سياسة الخصوصية في FootLive Pro: البيانات المخزّنة وقياس الجمهور والإعلانات والخدمات الخارجية وحقوقك.",
+ title="سياسة الخصوصية | FootLive Pro", desc="سياسة الخصوصية في FootLive Pro: البيانات المخزّنة وقياس الجمهور  والخدمات الخارجية وحقوقك.",
  h1="سياسة الخصوصية",
  h_brief="باختصار",
- p_brief="لا يطلب FootLive Pro حساباً ولا تسجيلاً ولا دفعاً، ولا يبيع أي بيانات شخصية. يعرض الموقع إعلانات يقدّمها شريك خارجي (انظر قسم «الإعلانات» أدناه).",
+ p_brief="لا يطلب FootLive Pro حساباً ولا تسجيلاً ولا دفعاً، ولا يبيع أي بيانات شخصية.",
  h_local="البيانات المخزّنة على جهازك",
  p_local="لكي يعمل الموقع، يحفظ محلياً في متصفحك (التخزين المحلي) فرقك المفضلة ونسخة مؤقتة من آخر النتائج للعرض السريع أو دون اتصال. لا تغادر هذه البيانات جهازك ولا تُرسل إلينا. يمكنك مسحها في أي وقت بحذف بيانات الموقع من متصفحك.",
  h_audience="قياس الجمهور",
  p_audience="نستخدم <b>Cloudflare Web Analytics</b>، وهي أداة إحصاءات تحترم الخصوصية: لا تستخدم ملفات تعريف الارتباط، ولا تتتبعك من موقع إلى آخر، ولا تنشئ ملفات تعريف فردية. وهي تقدّم إحصاءات مجمّعة فقط (مرات مشاهدة الصفحات والبلد ونوع الجهاز).",
- h_ads="الإعلانات",
- p_ads1="FootLive Pro مجاني ويموَّل بالإعلانات. تُعرض اللافتات وأشكال الإعلانات الأخرى عبر شبكة إعلانية خارجية (النطاق <b>czernik.org</b>). ولعرض هذه الإعلانات وقياسها، قد يضع هذا الشريك ملفات تعريف الارتباط ومعرّفات على جهازك أو يقرأها، وقد يتلقى عنوان IP الخاص بك ومعلومات تقنية (المتصفح والجهاز واللغة) وبيانات التصفح، بغرض عرض الإعلانات والحد من تكرارها ومكافحة الاحتيال. تخضع هذه المعالجة لسياسة الخصوصية الخاصة بهذا الشريك، ولا نتلقى منها أي بيانات شخصية تحدد هويتك.",
- p_ads2="يمكنك رفض ملفات تعريف الارتباط الإعلانية أو حذفها في أي وقت من إعدادات المتصفح، أو استخدام مانع إعلانات. ويبقى محتوى الموقع متاحاً في جميع الحالات.",
  h_third="الخدمات الخارجية التي يتصل بها متصفحك",
  p_third="لعرض المحتوى، يتصل متصفحك مباشرة بخدمات خارجية، وقد تتلقى عنوان IP الخاص بك ومعلومات تقنية معتادة (المتصفح واللغة) وفق سياسة الخصوصية الخاصة بكل منها:",
  li=["النتائج والترتيب والأخبار: ESPN وَ365Scores وTheSportsDB وGitHub (openfootball) وBBC Sport وThe Guardian وSky Sports وL’Équipe (عبر rss2json)، وخوادم Cloudflare Workers لدينا.",
      "الفيديوهات: YouTube (وضع «بدون ملفات تعريف الارتباط» youtube-nocookie.com) وخدمات البحث عن الفيديوهات.",
      "الإذاعات: Radio-Browser.info وخوادم بثّ الإذاعات التي تستمع إليها.",
-     "الإعلانات: شبكة إعلانية خارجية (czernik.org).",
      "الموارد: Google Fonts وflagcdn.com وjsDelivr وصور الأندية والبطولات."],
  h_notif="الإشعارات",
  p_notif="إذا تابعت فريقاً، فقد يقترح عليك المتصفح تفعيل إشعارات الأهداف. يُدار هذا الإذن عبر متصفحك ويمكن سحبه في أي وقت من إعداداته.",
@@ -413,7 +385,7 @@ APROPOS_FR = dict(
  h_fix="🛠️ Corrections",
  p_fix='Une erreur de score, de nom d’équipe ou de chaîne ? Écrivez-nous via la <a href="contact.html" style="color:var(--accent)">page Contact</a> en indiquant le match et la date : nous vérifions et corrigeons.',
  h_money="🔒 Financement et vie privée",
- p_money='Le site est gratuit grâce à la publicité. Les annonces ne s’affichent qu’après votre accord sur les cookies, que vous pouvez modifier à tout moment via « Gérer les cookies » en bas de page. Détails : <a href="confidentialite.html" style="color:var(--accent)">politique de confidentialité</a> et <a href="mentions-legales.html" style="color:var(--accent)">mentions légales</a>.',
+ p_money='Le site est gratuit et ne diffuse aucune publicité. Détails : <a href="confidentialite.html" style="color:var(--accent)">politique de confidentialité</a> et <a href="mentions-legales.html" style="color:var(--accent)">mentions légales</a>.',
  b_scores="⚽ Voir les scores", b_tv="📺 Programme TV", b_table="🏆 Classements",
  sr=" : scores de football en direct, classements et radios sport",
 )
@@ -433,7 +405,7 @@ TX["a-propos"]["en"] = dict(
  h_fix="🛠️ Corrections",
  p_fix='A wrong score, team name or channel? Write to us via the <a href="contact.html" style="color:var(--accent)">Contact page</a> with the match and the date: we check and correct it.',
  h_money="🔒 Funding and privacy",
- p_money='The site is free thanks to advertising. Ads are only shown once you agree to cookies, which you can change at any time via “Manage cookies” at the bottom of the page. Details: <a href="confidentialite.html" style="color:var(--accent)">privacy policy</a> and <a href="mentions-legales.html" style="color:var(--accent)">legal notice</a>.',
+ p_money='The site is free and shows no advertising. Details: <a href="confidentialite.html" style="color:var(--accent)">privacy policy</a> and <a href="mentions-legales.html" style="color:var(--accent)">legal notice</a>.',
  b_scores="⚽ See the scores", b_tv="📺 TV guide", b_table="🏆 Standings",
  sr=" : live football scores, standings and sports radio",
 )
@@ -452,7 +424,7 @@ TX["a-propos"]["es"] = dict(
  h_fix="🛠️ Correcciones",
  p_fix='¿Un error en un resultado, un nombre de equipo o un canal? Escríbenos a través de la <a href="contact.html" style="color:var(--accent)">página de Contacto</a> indicando el partido y la fecha: lo comprobamos y lo corregimos.',
  h_money="🔒 Financiación y privacidad",
- p_money='El sitio es gratuito gracias a la publicidad. Los anuncios solo se muestran tras tu aceptación de las cookies, que puedes modificar en cualquier momento mediante «Gestionar cookies» al final de la página. Detalles: <a href="confidentialite.html" style="color:var(--accent)">política de privacidad</a> y <a href="mentions-legales.html" style="color:var(--accent)">aviso legal</a>.',
+ p_money='El sitio es gratuito y no muestra publicidad. Detalles: <a href="confidentialite.html" style="color:var(--accent)">política de privacidad</a> y <a href="mentions-legales.html" style="color:var(--accent)">aviso legal</a>.',
  b_scores="⚽ Ver los resultados", b_tv="📺 Programación TV", b_table="🏆 Clasificaciones",
  sr=" : resultados de fútbol en directo, clasificaciones y radios deportivas",
 )
@@ -471,7 +443,7 @@ TX["a-propos"]["it"] = dict(
  h_fix="🛠️ Correzioni",
  p_fix='Un errore in un risultato, in un nome di squadra o in un canale? Scrivici tramite la <a href="contact.html" style="color:var(--accent)">pagina Contatti</a> indicando partita e data: verifichiamo e correggiamo.',
  h_money="🔒 Finanziamento e privacy",
- p_money='Il sito è gratuito grazie alla pubblicità. Gli annunci vengono mostrati solo dopo il tuo consenso ai cookie, che puoi modificare in qualsiasi momento tramite «Gestisci i cookie» in fondo alla pagina. Dettagli: <a href="confidentialite.html" style="color:var(--accent)">informativa sulla privacy</a> e <a href="mentions-legales.html" style="color:var(--accent)">note legali</a>.',
+ p_money='Il sito è gratuito e non mostra pubblicità. Dettagli: <a href="confidentialite.html" style="color:var(--accent)">informativa sulla privacy</a> e <a href="mentions-legales.html" style="color:var(--accent)">note legali</a>.',
  b_scores="⚽ Vedi i risultati", b_tv="📺 Programma TV", b_table="🏆 Classifiche",
  sr=" : risultati di calcio in diretta, classifiche e radio sportive",
 )
@@ -490,7 +462,7 @@ TX["a-propos"]["nl"] = dict(
  h_fix="🛠️ Correcties",
  p_fix='Een fout in een uitslag, teamnaam of zender? Schrijf ons via de <a href="contact.html" style="color:var(--accent)">contactpagina</a> met de wedstrijd en de datum: wij controleren en corrigeren.',
  h_money="🔒 Financiering en privacy",
- p_money='De site is gratis dankzij advertenties. Advertenties verschijnen pas nadat je akkoord gaat met cookies; die keuze kun je op elk moment wijzigen via “Cookies beheren” onderaan de pagina. Details: <a href="confidentialite.html" style="color:var(--accent)">privacybeleid</a> en <a href="mentions-legales.html" style="color:var(--accent)">juridische informatie</a>.',
+ p_money='De site is gratis en toont geen advertenties. Details: <a href="confidentialite.html" style="color:var(--accent)">privacybeleid</a> en <a href="mentions-legales.html" style="color:var(--accent)">juridische informatie</a>.',
  b_scores="⚽ Bekijk de uitslagen", b_tv="📺 TV-gids", b_table="🏆 Standen",
  sr=" : live voetbaluitslagen, standen en sportradio",
 )
@@ -509,7 +481,7 @@ TX["a-propos"]["de"] = dict(
  h_fix="🛠️ Korrekturen",
  p_fix='Ein Fehler bei einem Ergebnis, einem Teamnamen oder einem Sender? Schreib uns über die <a href="contact.html" style="color:var(--accent)">Kontaktseite</a> mit Spiel und Datum: Wir prüfen und korrigieren.',
  h_money="🔒 Finanzierung und Datenschutz",
- p_money='Die Website ist dank Werbung kostenlos. Anzeigen erscheinen erst nach deiner Zustimmung zu Cookies, die du jederzeit über „Cookies verwalten“ am Seitenende ändern kannst. Details: <a href="confidentialite.html" style="color:var(--accent)">Datenschutzerklärung</a> und <a href="mentions-legales.html" style="color:var(--accent)">Impressum</a>.',
+ p_money='Die Website ist kostenlos und zeigt keine Werbung. Details: <a href="confidentialite.html" style="color:var(--accent)">Datenschutzerklärung</a> und <a href="mentions-legales.html" style="color:var(--accent)">Impressum</a>.',
  b_scores="⚽ Ergebnisse ansehen", b_tv="📺 TV-Programm", b_table="🏆 Tabellen",
  sr=" : Fußball-Ergebnisse live, Tabellen und Sportradio",
 )
@@ -528,7 +500,7 @@ TX["a-propos"]["ar"] = dict(
  h_fix="🛠️ التصحيحات",
  p_fix='هل لاحظت خطأً في نتيجة أو اسم فريق أو قناة؟ راسلنا عبر <a href="contact.html" style="color:var(--accent)">صفحة اتصل بنا</a> مع ذكر المباراة وتاريخها: سنتحقق ونصحّح.',
  h_money="🔒 التمويل والخصوصية",
- p_money='الموقع مجاني بفضل الإعلانات. لا تظهر الإعلانات إلا بعد موافقتك على ملفات تعريف الارتباط، ويمكنك تغيير اختيارك في أي وقت عبر «إدارة ملفات تعريف الارتباط» أسفل الصفحة. التفاصيل: <a href="confidentialite.html" style="color:var(--accent)">سياسة الخصوصية</a> وَ<a href="mentions-legales.html" style="color:var(--accent)">الإشعار القانوني</a>.',
+ p_money='الموقع مجاني ولا يعرض أي إعلانات. التفاصيل: <a href="confidentialite.html" style="color:var(--accent)">سياسة الخصوصية</a> وَ<a href="mentions-legales.html" style="color:var(--accent)">الإشعار القانوني</a>.',
  b_scores="⚽ عرض النتائج", b_tv="📺 برنامج التلفزيون", b_table="🏆 الترتيب",
  sr=" : نتائج كرة القدم المباشرة والترتيب والراديو الرياضي",
 )
@@ -619,12 +591,12 @@ def main_privacy(lang):
     t, c = TX["confidentialite"][lang], COMMON[lang]
     return ('<main class="container">\n<h1 class="sec-title">🔒 %s</h1>\n<div class="legal">\n'
             '            <h3>%s</h3>\n            <p>%s</p>\n            <h3>%s</h3>\n            <p>%s</p>\n'
-            '            <h3>%s</h3>\n            <p>%s</p>\n            <h3>%s</h3>\n            <p>%s</p>\n            <p>%s</p>\n'
+            '            <h3>%s</h3>\n            <p>%s</p>\n'
             '            <h3>%s</h3>\n            <p>%s</p>\n            <ul>\n                %s\n            </ul>\n'
             '            <h3>%s</h3>\n            <p>%s</p>\n            <h3>%s</h3>\n            <p>%s</p>\n            <h3>%s</h3>\n            <p>%s</p>\n'
             '            <p class="note">%s</p>\n        </div>\n'
             '<p><a class="btn-action btn-accent" style="display:inline-block;padding:10px 20px;text-decoration:none" href="%s">%s</a></p>\n</main>\n'
-            % (t["h1"], t["h_brief"], t["p_brief"], t["h_local"], t["p_local"], t["h_audience"], t["p_audience"], t["h_ads"], t["p_ads1"], t["p_ads2"],
+            % (t["h1"], t["h_brief"], t["p_brief"], t["h_local"], t["p_local"], t["h_audience"], t["p_audience"],
                t["h_third"], t["p_third"], "\n                ".join("<li>%s</li>" % i for i in t["li"]),
                t["h_notif"], t["p_notif"], t["h_rights"], t["p_rights"], t["h_kids"], t["p_kids"], DATE_NOTE[lang][1],
                "/" if lang == "fr" else "/%s/" % lang, c["back"]))
@@ -723,15 +695,9 @@ def build_apropos(lang, fr_src, D, home):
     s = re.sub(r'<h1 style="font-size:1\.4rem.*?(?=</main>)', lambda m: main, s, 1, flags=re.S)
     # pied de page + bandeau cookies
     foot = ('<footer><div class="container">%s<nav class="legal-links" aria-label="%s"><a href="a-propos.html">%s</a><a href="mentions-legales.html">%s</a>'
-            '<a href="confidentialite.html">%s</a><a href="contact.html">%s</a><a href="#" id="cookie-reset">%s</a></nav><p>FootLive Pro © 2026 — <span id="updated"></span></p></div></footer>'
-            % (lang_nav("a-propos", lang), esc(c["aria"]), c["about"], c["mentions"], c["privacy"], c["contact"], esc(tr("Gérer les cookies"))))
+            '<a href="confidentialite.html">%s</a><a href="contact.html">%s</a></nav><p>FootLive Pro © 2026 — <span id="updated"></span></p></div></footer>'
+            % (lang_nav("a-propos", lang), esc(c["aria"]), c["about"], c["mentions"], c["privacy"], c["contact"]))
     s = FOOT_RE.sub(lambda m: foot, s, 1)
-    banner_txt = tr("FootLive Pro est gratuit grâce à la publicité. Nos partenaires publicitaires peuvent utiliser des cookies pour afficher des annonces. Acceptez-vous ? Vous pouvez changer d’avis à tout moment via « Gérer les cookies » en bas de page.")
-    s = re.sub(r'(<div id="cookie-banner"[^>]*aria-label=)"[^"]*"', lambda m: '%s"%s"' % (m.group(1), esc(tr("Choix des cookies publicitaires"))), s, 1)
-    s = re.sub(r'(<div class="cb-in"><p>).*?(<a href="confidentialite.html">).*?(</a></p>)',
-               lambda m: m.group(1) + banner_txt + " " + m.group(2) + esc(tr("En savoir plus")) + m.group(3), s, 1, flags=re.S)
-    s = s.replace('id="cb-no">Refuser</button>', 'id="cb-no">%s</button>' % esc(tr("Refuser")), 1)
-    s = s.replace('id="cb-yes">Accepter</button>', 'id="cb-yes">%s</button>' % esc(tr("Accepter")), 1)
     # libellés « Plus » du menu mobile : le script les choisit déjà par langue (<html lang>) ; i18n.js traduit le reste
     if lang != "fr" and "/i18n.js" not in s:   # en fin de <body> : i18n.js observe document.body
         s = s.replace("</body>", '<script src="/i18n.js?v=2"></script>\n</body>', 1)
