@@ -1,0 +1,65 @@
+/* FootLive Pro : l'onglet « Matchs » s'ouvre DANS la page courante (iframe), sans recharger la page.
+ * Le lecteur radio de l'accueil / des onglets n'est donc jamais interrompu en allant sur « Matchs du jour »
+ * ni sur une page de match. Sans JavaScript, le lien normal (href) continue de fonctionner. */
+(function () {
+  "use strict";
+  if (window.__mjEmbed || window.self !== window.top) return;
+  window.__mjEmbed = 1;
+  var box, frame, open = false;
+  function tabbar() { return document.getElementById("tabbar"); }
+  function place() {
+    if (!box) return;
+    var tb = tabbar(), top = 0, bottom = 0, h = window.innerHeight;
+    if (tb) {
+      var r = tb.getBoundingClientRect();
+      if (r.top > h / 2) bottom = h - r.top; else top = r.bottom;   // barre en bas (mobile) ou en haut (ordinateur)
+    }
+    var rm = document.getElementById("radio-mini");
+    if (rm && rm.classList.contains("on")) { var rr = rm.getBoundingClientRect(); if (rr.top > h / 2) bottom = Math.max(bottom, h - rr.top); }
+    box.style.top = top + "px"; box.style.bottom = bottom + "px";
+  }
+  function build(href) {
+    box = document.createElement("div"); box.id = "mj-embed"; box.hidden = true;
+    box.style.cssText = "position:fixed;left:0;right:0;z-index:900;background:var(--bg-dark,#070b16)";
+    frame = document.createElement("iframe"); frame.title = "Matchs du jour"; frame.src = href;
+    frame.style.cssText = "width:100%;height:100%;border:0;display:block;background:var(--bg-dark,#070b16)";
+    frame.setAttribute("allow", "fullscreen");
+    box.appendChild(frame); document.body.appendChild(box);
+    window.addEventListener("resize", place);
+    var rm = document.getElementById("radio-mini");
+    if (rm && window.MutationObserver) new MutationObserver(place).observe(rm, { attributes: true, attributeFilter: ["class"] });
+  }
+  function mark(on) {
+    var a = document.querySelector("#tabbar a[data-mj]");
+    var all = document.querySelectorAll("#tabbar [data-go]");
+    if (on) { for (var i = 0; i < all.length; i++) { all[i].classList.remove("on"); all[i].removeAttribute("aria-current"); } }
+    if (a) { a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
+  }
+  function show(href, push) {
+    if (!box) build(href);
+    var sh = document.querySelector("#tabbar .more-sheet"); if (sh) sh.hidden = true; document.body.classList.remove("more-open");
+    var mb = document.querySelector("#tabbar .more-btn"); if (mb) mb.setAttribute("aria-expanded", "false");
+    open = true; box.hidden = false; place(); mark(true);
+    if (push && location.hash !== "#matchs") { try { history.pushState({ mj: 1 }, "", "#matchs"); } catch (e) { } }
+  }
+  function hide() {
+    if (!open) return;
+    open = false; box.hidden = true; mark(false);
+  }
+  document.addEventListener("click", function (e) {
+    var tb = e.target.closest && e.target.closest("#tabbar");
+    if (!tb) return;
+    var mj = e.target.closest("a[data-mj]");
+    if (mj) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      e.preventDefault(); e.stopPropagation();
+      show(mj.getAttribute("href"), true); return;
+    }
+    if (open && e.target.closest("a[data-go]")) { hide(); if (location.hash === "#matchs") { try { history.replaceState(null, "", location.pathname + location.search); } catch (x) { } } }
+  }, true);
+  window.addEventListener("popstate", function () { if (location.hash === "#matchs") { var a = document.querySelector("#tabbar a[data-mj]"); if (a) show(a.getAttribute("href"), false); } else hide(); });
+  if (location.hash === "#matchs") {
+    var go = function () { var a = document.querySelector("#tabbar a[data-mj]"); if (a) show(a.getAttribute("href"), false); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  }
+})();

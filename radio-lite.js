@@ -5,6 +5,23 @@
  * Si le navigateur bloque la reprise automatique, un simple toucher sur l'écran la relance. */
 (function () {
   "use strict";
+  /* Page affichée DANS l'onglet « Matchs » d'une autre page (iframe) : c'est la page parente qui garde la radio.
+   * Ici : pas de second lecteur, pas de barre d'onglets en double, et les liens hors matchs s'ouvrent dans la page parente. */
+  if (window.self !== window.top) {
+    try {
+      var ec = document.createElement("style");
+      ec.textContent = "#tabbar,#radio-mini{display:none!important}body{padding-bottom:0!important}";
+      (document.head || document.documentElement).appendChild(ec);
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest("a[href]"); if (!a || e.defaultPrevented) return;
+        var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+        if (u.origin !== location.origin) { a.target = "_blank"; return; }
+        var inner = /\/matchs\/[^\/]+\.html$/.test(u.pathname) || /\/matchs-du-jour\.html$/.test(u.pathname) || /\/match\.html$/.test(u.pathname);
+        if (!inner) a.target = "_top";
+      }, true);
+    } catch (e) { }
+    return;
+  }
   if (window.__radLite || document.getElementById("radio-mini")) return;
   window.__radLite = 1;
   var saved; try { saved = JSON.parse(sessionStorage.getItem("fl_radio") || "null"); } catch (e) { }
