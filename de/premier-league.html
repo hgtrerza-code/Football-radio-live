@@ -1959,7 +1959,7 @@ html[dir=rtl] .hdr-capsule{margin-left:0;margin-right:auto}
         function radStart(btn) {
             if (RAD.timer) { clearTimeout(RAD.timer); RAD.timer = null; }
             RAD.want = true; RAD.src = btn.dataset.stream; RAD.name = btn.dataset.name; RAD.url = btn.dataset.url; RAD.retries = 0;
-            try { sessionStorage.setItem("fl_radio", JSON.stringify({ s: RAD.src, n: RAD.name, u: RAD.url })); } catch (e) { }   // mémorisé pour survivre à un changement de page
+            try { sessionStorage.setItem("fl_radio", JSON.stringify({ s: RAD.src, n: RAD.name, u: RAD.url, a: (typeof rmeta === "function" ? rmeta(RAD.name)[0] : ""), g: (typeof rmeta === "function" ? rmeta(RAD.name)[3] : "") })); } catch (e) { }   // mémorisé pour survivre à un changement de page
             radMedia(); radLoad();
         }
         function radStop() {
