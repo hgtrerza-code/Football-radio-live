@@ -77,7 +77,7 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
   function pn(n) { try { return (L === "ar" && window.FLAR && window.FLAR.player(n)) || n; } catch (e) { return n; } }
   if (L === "ar") { var ns = document.createElement("script"); ns.src = "/names-ar.js?v=2"; ns.async = true; ns.onload = function () { try { render(); } catch (e) { } }; document.head.appendChild(ns); }
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  $("#back").textContent = "← " + D.back; $("#share").textContent = "↗ " + D.share;
+  $("#back").href = (L === "fr" ? "" : "/" + L) + "/"; $("#back").textContent = "← " + D.back; $("#share").textContent = "↗ " + D.share;
   var tab = "sum", data = null, timer = null;
   function favs() { try { return JSON.parse(localStorage.getItem("fl_favs") || "[]"); } catch (e) { return []; } }
   function toggleFav(n) { var f = favs(), i = f.indexOf(n); if (i >= 0) f.splice(i, 1); else f.push(n); try { localStorage.setItem("fl_favs", JSON.stringify(f)); } catch (e) { } paintHero(); }
