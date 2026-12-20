@@ -30,15 +30,19 @@ jobs:
           ls -la sitemap-seo.xml || echo "sitemap-seo.xml ABSENT"
           ls clubs 2>/dev/null | head -5 || echo "clubs/ ABSENT"
           ls buteurs 2>/dev/null | head -5 || echo "buteurs/ ABSENT"
+          ls ar/clubs 2>/dev/null | head -5 || echo "ar/clubs/ ABSENT"
+          ls en/clubs 2>/dev/null | head -5 || echo "en/clubs/ ABSENT"
           echo "== Statut git"
           git status --short | head -20
           echo "== Fichiers ignorés par .gitignore"
-          git check-ignore -v clubs buteurs sitemap-seo.xml || echo "aucun"
+          git check-ignore -v clubs buteurs ar/clubs ar/buteurs en/clubs en/buteurs sitemap-seo.xml || echo "aucun"
       - name: Publier les changements
         run: |
           git config user.name  "footlive-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add clubs buteurs sitemap-seo.xml
+          for p in clubs buteurs ar/clubs ar/buteurs en/clubs en/buteurs sitemap-seo.xml scripts/noms-ar-manquants.txt; do
+            [ -e "$p" ] && git add "$p"
+          done
           if git diff --cached --quiet; then
             echo "Rien à publier"
           else
