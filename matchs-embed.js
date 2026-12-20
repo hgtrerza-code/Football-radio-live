@@ -40,7 +40,7 @@
     var sh = document.querySelector("#tabbar .more-sheet"); if (sh) sh.hidden = true; document.body.classList.remove("more-open");
     var mb = document.querySelector("#tabbar .more-btn"); if (mb) mb.setAttribute("aria-expanded", "false");
     open = true; box.hidden = false; place(); mark(true);
-    if (push && location.hash !== "#matchs") { try { history.pushState({ mj: 1 }, "", "#matchs"); } catch (e) { } }
+    if (push && location.pathname !== href) { try { history.pushState({ mj: 1 }, "", href); } catch (e) { } }
   }
   function hide() {
     if (!open) return;
@@ -55,11 +55,18 @@
       e.preventDefault(); e.stopPropagation();
       show(mj.getAttribute("href"), true); return;
     }
-    if (open && e.target.closest("a[data-go]")) { hide(); if (location.hash === "#matchs") { try { history.replaceState(null, "", location.pathname + location.search); } catch (x) { } } }
+    if (open && e.target.closest("a[data-go]")) { hide(); if (isMj(location.pathname)) { try { history.replaceState(null, "", "/"); } catch (x) { } } }
   }, true);
-  window.addEventListener("popstate", function () { if (location.hash === "#matchs") { var a = document.querySelector("#tabbar a[data-mj]"); if (a) show(a.getAttribute("href"), false); } else hide(); });
-  if (location.hash === "#matchs") {
-    var go = function () { var a = document.querySelector("#tabbar a[data-mj]"); if (a) show(a.getAttribute("href"), false); };
+  // L'adresse du navigateur suit la page affichée dans le cadre : vraie URL (/matchs-du-jour.html, /matchs/xxx.html), jamais « # ».
+  function isMj(p) { return p === "/matchs-du-jour.html" || p.indexOf("/matchs/") === 0 || /^\/[a-z]{2}\/(matchs-du-jour\.html|matchs\/)/.test(p); }
+  window.addEventListener("message", function (ev) {
+    if (ev.origin !== location.origin || !ev.data || !ev.data.fl_url || !open) return;
+    var u = String(ev.data.fl_url);
+    if (u.charAt(0) === "/" && isMj(u.split("?")[0]) && u !== location.pathname + location.search) { try { history.replaceState({ mj: 1 }, "", u); } catch (e) { } }
+  });
+  window.addEventListener("popstate", function () { if (location.hash === "#matchs" || isMj(location.pathname)) { var a = document.querySelector("#tabbar a[data-mj]"); if (a) show(a.getAttribute("href"), false); } else hide(); });
+  if (location.hash === "#matchs") {   // anciens liens « #matchs » : on ouvre l'onglet puis on remplace par la vraie adresse
+    var go = function () { var a = document.querySelector("#tabbar a[data-mj]"); if (a) { show(a.getAttribute("href"), false); try { history.replaceState({ mj: 1 }, "", a.getAttribute("href")); } catch (e) { } } };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   }
 })();
