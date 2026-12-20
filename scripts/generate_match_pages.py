@@ -49,6 +49,7 @@ def ar_name(name, lang):
 
 SITE = "https://www.footlivepro.com"
 KEEP_DAYS = 10
+KEEP_DAYS_BIG = 15       # grandes compétitions (COMP_PAGES) : « résultat X Y » reste recherché bien après le match, la page reste en ligne plus longtemps
 LANG_WINDOW = (-1, 2)     # versions traduites : de hier à J+2 (jours de Paris)
 BIG_LANG_WINDOW = (-3, 3)  # grandes compétitions (COMP_PAGES) : fenêtre plus large, ce sont les requêtes les plus recherchées
 DIR = "matchs"
@@ -147,6 +148,26 @@ def h2h_block(m, lang, today):
     txt = H2H_T.get(lang, H2H_T["fr"]).format(w=ar_name(first, lang), n=wins[first], k=len(rows), l=ar_name(second, lang), m=wins[second], d=draws)
     h = H2H_H.get(lang, H2H_H["fr"]).format(h=ar_name(m["home"], lang), a=ar_name(m["away"], lang))
     return f'<h2>{esc(h)}</h2>' + (f'<p>{esc(txt)}</p>' if len(rows) > 1 else '') + f'<ul class="m">{lis}</ul>'
+
+
+# Question supplémentaire de chaque page match (FAQ visible + données structurées) : « compositions » avant le match, « résultat » après.
+# Textes factuels (aucun pronostic inventé). Les noms d'onglets sont ceux de match.html.
+QA_X = {
+    "fr": {"pre": ("Quelle est la composition probable de {h} – {a} ?", "Les compositions officielles sont généralement publiées environ une heure avant le coup d'envoi. Elles s'affichent dans l'onglet « Compos » du suivi en direct de {h} – {a} sur FootLive Pro, avec les titulaires et les remplaçants."),
+           "post": ("Quel est le résultat de {h} – {a} ?", "{h} – {a} ({lg}) s'est terminé sur le score de {score}. Les buts, les statistiques et les compositions du match sont dans le suivi du match sur FootLive Pro.")},
+    "en": {"pre": ("What is the predicted lineup for {h} vs {a}?", "Official lineups are usually published about an hour before kick-off. They appear in the Lineups tab of the live match view for {h} vs {a} on FootLive Pro, with starters and substitutes."),
+           "post": ("What was the result of {h} vs {a}?", "{h} vs {a} ({lg}) finished {score}. Goals, stats and lineups are in the live match view on FootLive Pro.")},
+    "es": {"pre": ("¿Cuál es la alineación probable del {h} – {a}?", "Las alineaciones oficiales suelen publicarse una hora antes del inicio. Aparecen en la pestaña «Alineaciones» del seguimiento en directo de {h} – {a} en FootLive Pro, con titulares y suplentes."),
+           "post": ("¿Cuál fue el resultado del {h} – {a}?", "{h} – {a} ({lg}) terminó {score}. Los goles, las estadísticas y las alineaciones están en el seguimiento del partido en FootLive Pro.")},
+    "it": {"pre": ("Quali sono le formazioni probabili di {h} – {a}?", "Le formazioni ufficiali vengono di solito pubblicate circa un'ora prima del calcio d'inizio. Compaiono nella scheda «Formazioni» della diretta di {h} – {a} su FootLive Pro, con titolari e panchina."),
+           "post": ("Com'è finita {h} – {a}?", "{h} – {a} ({lg}) è finita {score}. Gol, statistiche e formazioni sono nella diretta della partita su FootLive Pro.")},
+    "nl": {"pre": ("Wat is de verwachte opstelling van {h} – {a}?", "De officiële opstellingen worden meestal ongeveer een uur voor de aftrap bekendgemaakt. Ze staan in het tabblad «Opstellingen» van de live wedstrijdpagina van {h} – {a} op FootLive Pro, met basisspelers en wisselspelers."),
+           "post": ("Wat was de uitslag van {h} – {a}?", "{h} – {a} ({lg}) eindigde op {score}. Doelpunten, statistieken en opstellingen staan op de live wedstrijdpagina op FootLive Pro.")},
+    "de": {"pre": ("Wie lauten die voraussichtlichen Aufstellungen bei {h} – {a}?", "Die offiziellen Aufstellungen werden meist etwa eine Stunde vor dem Anpfiff veröffentlicht. Sie erscheinen im Tab «Aufstellungen» der Live-Seite zu {h} – {a} auf FootLive Pro, mit Startelf und Bank."),
+           "post": ("Wie ist {h} – {a} ausgegangen?", "{h} – {a} ({lg}) endete {score}. Tore, Statistiken und Aufstellungen findest du auf der Live-Seite zum Spiel auf FootLive Pro.")},
+    "ar": {"pre": ("ما هي التشكيلة المتوقعة لمباراة {h} – {a}؟", "تُنشر التشكيلات الرسمية عادةً قبل صافرة البداية بنحو ساعة. وتظهر في تبويب «التشكيلات» ضمن المتابعة المباشرة لمباراة {h} – {a} على FootLive Pro، مع الأساسيين والبدلاء."),
+           "post": ("ما نتيجة مباراة {h} – {a}؟", "انتهت مباراة {h} – {a} ({lg}) بنتيجة {score}. الأهداف والإحصائيات والتشكيلات في المتابعة المباشرة للمباراة على FootLive Pro.")},
+}
 
 
 def slugify(s):
@@ -668,9 +689,13 @@ def build_match(m, siblings, lang, today):
     faq = [(t["q1"].format(**kw), t["a1"].format(zones=zones, **kw)),
            (t["q2"].format(**kw), t["a2"]),
            (t["q3"].format(**kw), t["a3"].format(**kw) + stadium)]
+    xqa = QA_X.get(lang, QA_X["fr"]).get("post" if (m["state"] == "post" and m.get("h") is not None and m.get("a") is not None) else "pre" if m["state"] == "pre" else "")
+    score_f = f"{m['h']}–{m['a']}" if m.get("h") is not None and m.get("a") is not None else ""
+    if xqa:   # question ajoutée selon l'état du match : compositions avant le coup d'envoi, résultat après
+        faq.append((xqa[0].format(score=score_f, **kw), xqa[1].format(score=score_f, **kw)))
     faq_ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
 
-    rows = "".join(f"<tr><td>{esc(n)}</td><td dir=\"ltr\">{hhmm(start.astimezone(ZoneInfo(z)))}</td></tr>" for n, z in zip(t["zones"], ZONES))
+    rows ="".join(f"<tr><td>{esc(n)}</td><td dir=\"ltr\">{hhmm(start.astimezone(ZoneInfo(z)))}</td></tr>" for n, z in zip(t["zones"], ZONES))
     chips = []
     if cp: chips.append(f'<a href="{pre}/{cp}.html">{esc(t["c_comp"].format(lg=lg))}</a>')
     bl = but_link(lgfr)
@@ -691,7 +716,10 @@ def build_match(m, siblings, lang, today):
     kwb = {**kw, "h": iso(home), "a": iso(away)}
     faq_b = [(t["q1"].format(**kwb), t["a1"].format(zones=zones, **kwb)), (t["q2"].format(**kwb), t["a2"]),
              (t["q3"].format(**kwb), t["a3"].format(**kwb) + stadium)]
-    seo = seo_block(t["seo_m_h2"], t["seo_m"], t["seo_m_h2"], **kwb)
+    if xqa:
+        sb = iso(score_f) if score_f else score_f
+        faq_b.append((xqa[0].format(score=sb, **kwb), xqa[1].format(score=sb, **kwb)))
+    seo =seo_block(t["seo_m_h2"], t["seo_m"], t["seo_m_h2"], **kwb)
     match_js = (MATCH_JS.replace("__ID__", str(m["id"])).replace("__ISO__", m["start"]).replace("__W__", WORKER)
                 .replace("__ST__", json.dumps({"live": t["s_in"], "post": t["s_post"], "pre": t["s_pre"], "off": t["s_off"]}, ensure_ascii=False)))
 
@@ -1105,13 +1133,27 @@ def main():
             if in_window(m, today):
                 new_urls += [f"{SITE}{prefix(l)}/{DIR}/{page_name(m)}.html" for l in LANG_ORDER if l != "fr"]
         reg[m["id"]] = {**m, "seen": today}
+    # matchs d'hier (état + score relevés par update-apercu.mjs) : mettent à jour les pages déjà connues, ne créent jamais de nouvelle page
+    for y in src.get("yesterday", []):
+        r = reg.get(str(y.get("id")))
+        if r and y.get("h") is not None and y.get("a") is not None:
+            r.update(state=y["state"], h=y["h"], a=y["a"])
     # purge des matchs trop anciens
-    limit = (datetime.fromisoformat(today) - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
-    for k in [k for k, v in reg.items() if v["start"][:10] < limit]:
+    def _limit(v):
+        return (datetime.fromisoformat(today) - timedelta(days=KEEP_DAYS_BIG if comp_page(v.get("lg")) else KEEP_DAYS)).strftime("%Y-%m-%d")
+    for k in [k for k, v in reg.items() if v["start"][:10] < _limit(v)]:
         for l in LANG_ORDER:
             try: os.remove(os.path.join(match_dir(l), page_name(reg[k]) + ".html"))
             except FileNotFoundError: pass
         del reg[k]
+
+    # Un match n'est mis à jour que tant qu'il figure dans matchs-du-jour.json (jour de Paris du match). Resté « en direct » depuis plus de 4 h
+    # (ou « à venir » depuis plus de 6 h avec un score), il est terminé : sans cela sa page garderait un statut périmé et n'afficherait pas « résultat ».
+    now_ts = datetime.now(timezone.utc).timestamp()
+    for v in reg.values():
+        age_h = (now_ts - datetime.fromisoformat(v["start"].replace("Z", "+00:00")).timestamp()) / 3600
+        if v.get("h") is not None and v.get("a") is not None and ((v.get("state") == "in" and age_h > 4) or (v.get("state") == "pre" and age_h > 6)):
+            v["state"] = "post"
 
     FORM_REG.clear(); FORM_REG.update(reg)
     DUP = dup_map(reg)
@@ -1169,7 +1211,9 @@ def main():
             continue
         for l in LANG_ORDER:
             if l == "fr" or in_window(m, today):
-                urls.append((f"{SITE}{prefix(l)}/{DIR}/{page_name(m)}.html", min(m["start"][:10], today)))
+                # page encore « vivante » (hier, aujourd'hui, demain : score, statut, derniers résultats) : lastmod = aujourd'hui ; sinon date du match
+                near = abs((paris_day(m) - datetime.fromisoformat(today).date()).days) <= 1
+                urls.append((f"{SITE}{prefix(l)}/{DIR}/{page_name(m)}.html", today if near else min(m["start"][:10], today)))
     with open("sitemap-matchs.xml", "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u, lm in urls:

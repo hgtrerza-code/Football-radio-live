@@ -177,6 +177,18 @@ async function main() {
   const soon = [...soonMap.values()].filter(m => (rank(m.lg) < 99 || SOON_EXTRA.test(m.lg + " " + m.raw)) && m.lg !== OTHER && !BLOCK.test(m.lg) && !BLOCK.test(m.raw))
     .sort((a, b) => a.start.localeCompare(b.start)).slice(0, MAX_SOON).map(({ raw, lid, known, ...m }) => m);
   console.log("Matchs à venir retenus (J+1 à J+" + SOON_DAYS + ") : " + soon.length + ".");
+  // Matchs d'hier (id, état, score seulement) : permettent à generate_match_pages.py de mettre à jour les pages des matchs
+  // terminés après minuit (sans cela leur score reste figé sur le dernier relevé de la veille).
+  const yday = dayOf(new Date(base.getTime() - 864e5));
+  const ydayMap = new Map();
+  for (const r of [...allRes, ...topRes]) if (r.status === "fulfilled") {
+    const j = r.value.j || r.value;
+    for (const ev of (j.events || [])) {
+      const m = normalize(ev, j);
+      if (m && dayOf(m.start) === yday && m.h !== null && m.a !== null) ydayMap.set(m.id, { id: m.id, state: m.state, h: m.h, a: m.a });
+    }
+  }
+  const yesterday = [...ydayMap.values()].sort((a, b) => a.id.localeCompare(b.id));
   const stat = await resolveLeagueNames([...seen.values()].filter(m => !m.known));
   const kept0 = [...seen.values()].filter(m => !BLOCK.test(m.lg) && !BLOCK.test(m.raw));
   const named = kept0.filter(m => m.lg !== OTHER)
@@ -209,7 +221,7 @@ async function main() {
 
   // Rien de changé depuis la dernière exécution : on ne touche à rien (pas de commit inutile).
   let prev = null; try { prev = JSON.parse(fs.readFileSync(JSON_FILE, "utf8")); } catch (e) { }
-  if (prev && prev.date === today && JSON.stringify(prev.matches) === JSON.stringify(matches) && JSON.stringify(prev.soon || []) === JSON.stringify(soon) && JSON.stringify(prev.others || []) === JSON.stringify(others) && prev.extra === extra) { console.log("Aucun changement."); return; }
+  if (prev && prev.date === today && JSON.stringify(prev.matches) === JSON.stringify(matches) && JSON.stringify(prev.soon || []) === JSON.stringify(soon) && JSON.stringify(prev.others || []) === JSON.stringify(others) && JSON.stringify(prev.yesterday || []) === JSON.stringify(yesterday) && prev.extra === extra) { console.log("Aucun changement."); return; }
 
   const longDate = now.toLocaleDateString("fr-FR", { timeZone: TZ, weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const upd = now.toLocaleTimeString("fr-FR", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
@@ -243,7 +255,7 @@ async function main() {
   if (!reS.test(html) || !reL.test(html)) throw new Error("Repères APERCU-START/END ou APERCU-LD-START/END introuvables dans " + FILE);
   html = html.replace(reS, () => section).replace(reL, () => ldBlock);
   fs.writeFileSync(FILE, html);
-  fs.writeFileSync(JSON_FILE, JSON.stringify({ date: today, generated: now.toISOString(), extra, matches, others, soon }, null, 1));
+  fs.writeFileSync(JSON_FILE, JSON.stringify({ date: today, generated: now.toISOString(), extra, matches, others, soon, yesterday }, null, 1));
   console.log(matches.length + " matchs écrits pour le " + today);
 }
 main().catch(e => { console.error(e.message); process.exit(1); });
