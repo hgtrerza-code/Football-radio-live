@@ -42,6 +42,8 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
 .empty,.err{color:var(--mut);text-align:center;padding:20px 8px;font-size:.88rem}
 .info{font-size:.8rem;color:var(--mut);line-height:1.6}
 [dir=rtl] .ev{direction:rtl}
+[dir=rtl] .hero .row{direction:ltr}
+[dir=rtl] .hero .row>*:not(.sc){direction:rtl;unicode-bidi:plaintext}
 </style>
 </head>
 <body>
