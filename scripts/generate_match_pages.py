@@ -48,12 +48,17 @@ def ar_name(name, lang):
 
 
 SITE = "https://www.footlivepro.com"
-KEEP_DAYS = 10
-KEEP_DAYS_BIG = 15       # grandes compétitions (COMP_PAGES) : « résultat X Y » reste recherché bien après le match, la page reste en ligne plus longtemps
+KEEP_DAYS = 30           # une page match reste en ligne 30 jours ; ensuite elle devient une redirection (voir EXPIRED)
+KEEP_DAYS_BIG = 30       # grandes compétitions (COMP_PAGES) : « résultat X Y » reste recherché bien après le match, la page reste en ligne plus longtemps
 LANG_WINDOW = (-1, 2)     # versions traduites : de hier à J+2 (jours de Paris)
 BIG_LANG_WINDOW = (-3, 3)  # grandes compétitions (COMP_PAGES) : fenêtre plus large, ce sont les requêtes les plus recherchées
 DIR = "matchs"
 REG = os.path.join(DIR, "_registre.json")
+EXPIRED = os.path.join(DIR, "_expirees.json")   # pages expirées : {nom: {"d": date d'expiration, "c": page compétition ou ""}} -> page de redirection
+KEEP_STUB_DAYS = 365      # la redirection reste en ligne un an (le temps que Google oublie l'ancienne adresse)
+STUB_TXT = {"fr": "Match terminé : redirection…", "en": "Match finished: redirecting…", "es": "Partido terminado: redirigiendo…",
+            "it": "Partita conclusa: reindirizzamento…", "nl": "Wedstrijd afgelopen: doorverwijzen…", "de": "Spiel beendet: Weiterleitung…",
+            "ar": "انتهت المباراة: جارٍ التحويل…"}
 INDEXNOW_KEY = "b7e3f1a94c2d4e08a6d95f3c1e7b2a40"   # le fichier <clé>.txt doit exister à la racine
 PARIS = ZoneInfo("Europe/Paris")
 WORKER = "https://footlive.hgtrerza.workers.dev/soccer/"
@@ -1075,6 +1080,16 @@ LIVE_LOGO = {"fr": "EN DIRECT", "en": "LIVE", "es": "EN VIVO", "it": "LIVE", "nl
 def fixlogo(html, lang):
     return html.replace(">EN DIRECT</text>", ">" + LIVE_LOGO.get(lang, "EN DIRECT") + "</text>")
 
+def stub_page(lang, dest):
+    """Page d'un match expiré : redirection vers la compétition (ou « Matchs du jour »). Canonical = destination : Google transfère l'adresse."""
+    url = SITE + dest
+    t = esc(STUB_TXT.get(lang, STUB_TXT["fr"]))
+    return (f'<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><title>FootLive Pro</title>'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="{url}">'
+            f'<meta http-equiv="refresh" content="0; url={dest}"></head><body><p><a href="{dest}">{t}</a></p>'
+            f'<script>location.replace({json.dumps(dest)})</script></body></html>\n')
+
+
 def match_dir(lang):
     return os.path.join(prefix(lang).lstrip("/"), DIR)
 
@@ -1144,11 +1159,16 @@ def main():
     # purge des matchs trop anciens
     def _limit(v):
         return (datetime.fromisoformat(today) - timedelta(days=KEEP_DAYS_BIG if comp_page(v.get("lg")) else KEEP_DAYS)).strftime("%Y-%m-%d")
+    try:
+        exp = json.load(open(EXPIRED, encoding="utf-8"))
+    except (OSError, ValueError):
+        exp = {}
     for k in [k for k, v in reg.items() if v["start"][:10] < _limit(v)]:
-        for l in LANG_ORDER:
-            try: os.remove(os.path.join(match_dir(l), page_name(reg[k]) + ".html"))
-            except FileNotFoundError: pass
+        v = reg[k]
+        exp[page_name(v)] = {"d": today, "c": comp_page(v.get("lg")) or ""}   # le fichier est remplacé plus bas par une redirection
         del reg[k]
+    cut = (datetime.fromisoformat(today) - timedelta(days=KEEP_STUB_DAYS)).strftime("%Y-%m-%d")
+    exp = {n: e for n, e in exp.items() if e["d"] >= cut and n not in {page_name(m) for m in reg.values()}}
 
     # Un match n'est mis à jour que tant qu'il figure dans matchs-du-jour.json (jour de Paris du match). Resté « en direct » depuis plus de 4 h
     # (ou « à venir » depuis plus de 6 h avec un score), il est terminé : sans cela sa page garderait un statut périmé et n'afficherait pas « résultat ».
@@ -1178,9 +1198,16 @@ def main():
                 page = page.replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"', 1)
             keep[l].add(name + ".html")
             open(os.path.join(match_dir(l), name + ".html"), "w", encoding="utf-8").write(fixlogo(page, l))
+    for n, e in exp.items():           # matchs expirés : redirection dans chaque langue (même nom de fichier)
+        for l in LANG_ORDER:
+            comp = e.get("c") or ""
+            dest = f"{prefix(l)}/{comp}.html" if comp and os.path.exists(os.path.join(prefix(l).lstrip("/"), comp + ".html")) else f"{prefix(l)}/matchs-du-jour.html"
+            keep[l].add(n + ".html")
+            open(os.path.join(match_dir(l), n + ".html"), "w", encoding="utf-8").write(stub_page(l, dest))
+    json.dump(exp, open(EXPIRED, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     for l in LANG_ORDER:               # pages orphelines (ex. ancien nom, match sorti de la fenêtre de traduction)
         for f in os.listdir(match_dir(l)):
-            if f != os.path.basename(REG) and (not f.endswith(".html") or f not in keep[l]):   # inclut les fichiers parasites sans .html (ex. « 3 », « ... »)
+            if f not in (os.path.basename(REG), os.path.basename(EXPIRED)) and (not f.endswith(".html") or f not in keep[l]):   # inclut les fichiers parasites sans .html (ex. « 3 », « ... »)
                 os.remove(os.path.join(match_dir(l), f))
     json.dump(reg, open(REG, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
