@@ -39,5 +39,7 @@ h1{font-size:1.3rem;margin-bottom:8px}p{color:var(--text-muted);margin:0 auto 22
 <main><div class="v"><div class="big">404</div><div class="var">VAR</div><h1>Décision en cours… page introuvable</h1><p>Après vérification, cette page n’existe pas ou a été déplacée. Le jeu reprend depuis l’accueil.</p><div class="btns"><a class="btn main" href="/">⚽ Scores en direct</a><a class="btn green" href="/matchs-du-jour.html">📅 Matchs du jour</a><a class="btn" href="/programme-tv.html">📺 Programme TV</a><a class="btn" href="/classements.html">🏆 Classements</a></div>
 <div class="links">Aussi : <a href="/radio.html">Radio foot</a> · <a href="/actualites.html">Actus</a> · <a href="/en/">English</a> · <a href="/ar/">العربية</a></div></div></main>
 <footer>FootLive Pro © 2026 · <a href="/contact.html" style="color:inherit">Contact</a></footer>
+<script>/* ancienne page de match supprimée (avant la redirection automatique) : on renvoie vers « Matchs du jour » de la même langue */
+(function(){var m=location.pathname.match(/^(\/(?:ar|en|es|it|nl|de))?\/matchs\/[^\/]+\.html$/);if(m)location.replace((m[1]||"")+"/matchs-du-jour.html")})();</script>
 </body>
 </html>
