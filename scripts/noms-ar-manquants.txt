@@ -1,0 +1,982 @@
+# Clubs sans nom arabe
+ADT
+AFC Wimbledon
+AIK
+Academia Puerto Cabello
+Accrington Stanley
+Al-Shamal
+Antequera CF
+Arosa
+Athletic
+Atlético Goianiense
+Atlético Junior
+Atlético Tucumán
+Atromitos
+Auckland FC
+Banfield
+Beijing Guoan
+Botafogo-SP
+Brisbane Roar FC
+Bromley
+CRB
+Cambridge United
+Castanet
+Ceará
+Central Coast Mariners FC
+Cercle Brugge KSV
+Chengdu Rongcheng
+Cienciano del Cusco
+Comerciantes Unidos
+Cong An Ha Noi
+Cusco FC
+Dalian Yingbo
+Deportes Tolima
+Deportivo Garcilaso
+Deportivo Moquegua
+Deportivo Pasto
+Dinamo Bucuresti
+Djurgården
+Egnatia
+Esteghlal FC
+Excelsior '31
+FC Arges
+FC Botosani
+FC Cajamarca
+FC Cartagena
+FC Farul Constanta
+FC Juárez
+FC Lugano
+FC Luzern
+FC Sion
+FC Thun
+FCSB
+Fleetwood Town
+GVVV
+Gillingham
+Gimnasia La Plata
+Goiás
+Grasshoppers
+Guayaquil City FC
+Guiseley
+HSV Hoek
+Hammarby IF
+Hapoel Be'er
+Henan
+Huracán
+IF Brommapojkarna
+IF Elfsborg
+IFK Göteborg
+IK Sirius
+Independiente Rivadavia
+Independiente Santa Fe
+Internacional de Bogotá
+Jagiellonia Bialystok
+Jaguares de Córdoba
+Jeonbuk Hyundai Motors
+Johor Darul Ta'zim
+Juventude
+KV Mechelen
+KVC Westerlo
+Kauno Zalgiris
+Lausanne Sports
+Leones
+León
+Liaoning Tieren
+Libertad (Ecuador)
+Lincoln Red Imps
+Lommel SK
+Londrina
+Los Chankas
+Macarthur FC
+Melbourne City FC
+Melgar
+Metaloglobus
+Minnesota United FC
+Mjällby AIF
+NK Celje
+Nacional Potosí
+Necaxa
+Newcastle Jets
+Novorizontino
+Náutico
+Once Caldas
+Operário PR
+Otelul Galati
+Panetolikos
+Pontarlier
+Port FC
+Qingdao West Coast
+Querétaro
+Quick Boys
+RAAL La Louvière
+Rapid Bucuresti
+Ratchaburi FC
+Real Ávila
+Reipertswiller
+Remo
+Reus FC Reddis
+Riga FC
+Riviera
+Rodez Aveyron
+Royal Charleroi SC
+SC Genemuiden
+Sablé FC
+Saint-Pierre Milizac
+Sant Andreu
+Sarmiento (Junín)
+Shandong Taishan
+Shanghai Port FC
+Shanghai Shenhua FC
+Shenzhen Xinpengcheng
+Siwelele
+Sport
+Sport Boys
+Sporting Club Delhi
+St. Gallen
+Stellenbosch
+Swindon Town
+Sønderjyske Fodbold
+Talleres (Córdoba)
+Tianjin Jinmen Tiger
+Tigre
+Torreense
+UTA Arad
+Unirea Slobozia
+Universitatea Cluj
+Universitatea Craiova
+Unión (Santa Fe)
+Unión Española
+Valenciennes
+Versailles 78
+Viborg FF
+Vila Nova
+Västerås SK
+Waasland-Beveren
+Wuhan Three Towns
+Yunnan Yukun
+Zamora CF
+Zhejiang Professional FC
+Zulte-Waregem
+Águilas Doradas
+
+# Joueurs sans nom arabe
+Aaron Collins
+Aaron Drinan
+Aaron Pressley
+Abdallah Sima
+Abdel Hbouch
+Abdelrahman Magdy
+Abdiel Ayarza
+Aboubakary Kanté
+Aboubakary Koita
+Abraham Marcus
+Adam Armstrong
+Adam Phillips
+Adam Žulevič
+Adil Rhaili
+Adnane Abid
+Adrian Benedyczak
+Adrian Svanbäck
+Adrián Arnun
+Adrián Niño
+Afonso Moreira
+Agustín Campana
+Ahmed Samy
+Ahmed Sherif
+Aimé Nsimba
+Akito Suzuki
+Akor Adams
+Aké Arnaud Loba
+Al Hassan Toure
+Alaeddine Ajaray
+Alan Medina
+Alberto Quiles Piosa
+Alejandro Hohberg
+Aleksandar Cavric
+Aleksandr Sobolev
+Alessandro Vogt
+Alessio Romagnoli
+Alex Fores
+Alex Luna
+Alex Newby
+Alex Valera
+Alexander Bernabei
+Alexander Hofleitner
+Alexander Lind
+Alexandre Mendy
+Alexandru Dobre
+Alexandru Mihai Isfan
+Alexandru Mitrita
+Alexandru Musi
+Alexey Batrakov
+Alexis Cuello
+Alfredo Morelos
+Ali Avila
+Ali Sowe
+Alin Roman
+Alonso Martínez
+Alphadjo Cissè
+Alvaro Marin
+Alysson
+Amar Rahmanovic
+Amin Chiakha
+Amine El Ouazzani
+Anas El Mahraoui
+Anders Dreyer
+Andrea Belotti
+Andrea Silipo
+Andreas Helmersen
+Andres Montaño
+Andrew Nabbout
+Andrew Neal
+Andrews Tetteh
+Andrey Estupiñán
+Andri Gudjohnsen
+Andrija Zivkovic
+André Clóvis
+André Henrique
+André Luis
+André Silva
+Andrés Gómez
+Andrés Rentería
+Andrés Sarmiento
+Andy Diouf
+Anto Grgic
+Antonio Cordero
+Antonio Di Nardo
+Antonio Moyano Carrasquilla
+Antonio Raimondo
+Antonio Van Wyk
+Antonis Siatounis
+Apostolos Stamatelopoulos
+Aribim Pepple
+Arnaldo Castillo
+Artem Maksimenko
+Artem Stepanov
+August Priske
+Augustine Boakye
+Aune Heggebo
+Aurelien Scheidler
+Axel Taonsa
+Azarias Londoño
+Babacar Leye
+Bagner Delgado
+Barbero
+Barnabás Varga
+Bartosz Mazurek
+Batxi
+Ben Bobzien
+Ben Knight
+Berkan Kutlu
+Bernard
+Bernardo Cuesta
+Bilal Njie
+Birger Meling
+Bo Hegland
+Bo Van Essen
+Boitumelo Radiopane
+Borja Martínez
+Borja Sainz
+Bradley Burrowes
+Brandon Borrello
+Brandon Palacios
+Brayan Gil
+Brayan Léon Muñiz
+Brayan Perea
+Breno
+Brian White
+Brison Fernandes
+Bruno Nazario
+Bruno Rodrigues
+Bruno Santos
+Bryan Carrasco
+Brynjólfur Willumsson
+Budu Zivzivadze
+Caio Martins
+Callum Stewart
+Calum Kavanagh
+Cameron Archer
+Cameron Harry Wilson
+Cameron McGeehan
+Carlo Boukhalfa
+Carlos Domínguez
+Carlos Garcés
+Carlos González
+Carlos Manuel Dos Santos Fortes
+Carlos Orejela
+Carlos Vinícius
+Casper Tengstedt
+Chadrac Akolo
+Charlie Caton
+Charlie Cummins
+Charlie Lakin
+Charlie Mccann
+Charly Horneman
+Cherif Ndiaye
+Chico Banza
+Chiheb Jbeli
+Chris Bedia
+Chris Lokesa
+Chris Richards
+Christ Afalna
+Christian Borrego
+Christian Fassnacht
+Christian Kofane
+Christian Rasmussen
+Christoph Lang
+Christopher Ibayi
+Christopher Olivares
+Chrystian
+Claudio Spinelli
+Cleber
+Corban Piper
+Cristian Penilla
+Cristian Shpendi
+Cristian Tarragona
+Crysan
+Crystopher
+Curro
+Cyle Larin
+Dajaune Brown
+Damien Durand
+Dani Ramírez
+Dani de Wit
+Daniel Castro
+Daniel Karlsbakk
+Daniel Mosquera
+Daniele Montevago
+Danijel Sturm
+Danilo Santos
+Danny Armstrong
+Darío Benedetto
+David Martínez
+David Okereke
+David Vazquez
+Davidson
+Dawda Camara
+Dawid Kurminowski
+Dayro Moreno
+Dejan Drazic
+Deniz Hümmet
+Dennis Dargahi
+Dennis Johnsen
+Devon Titus
+Dia Saba
+Diber Cambindo
+Diego Diellos
+Diego Dorregaray
+Diego Luna
+Diego Rossi
+Dilan Kumar Markanday
+Dion Moise Sahi
+Djorkaeff Reasco
+Dominic Vavassori
+Dominik Weixelbraun
+Don-Angelo Konadu
+Dorian Hanza
+Dragos Huiban
+Dylan Aquino
+Dylan Jones
+Dylan Vente
+Dzenan Pejcinovic
+Eder García
+Edgar Lastre
+Edison Mero
+Edoardo Saporiti
+Eduardo Vargas
+Edwin Cardona
+Eldor Shomurodov
+Elvir Koljic
+Emerson Pata
+Emil Breivik
+Emil Konradsen Ceïde
+Emil Riis Jakobsen
+Emmanuel Imanishimwe
+Emmanuel Iyoha
+Enmerson Batalla
+Enric Gallego
+Ercan Kara
+Erick
+Erick Castillo
+Erik
+Erik Botheim
+Erison
+Eser Gürbüz
+Esteban Lepaul
+Ethyan Jesús González Morales
+Evander
+Evangelos Patoulidis
+Everton Morelli
+Ezechiel Banzuzi
+Fabian Reese
+Fabiano
+Fabio Abiuso
+Fabricio Sanguinetti
+Fabrizio Sartori Prieto
+Facundo Callejo
+Federico Bonazzoli
+Federico Macheda
+Federico Viñas
+Felipe Chamorro
+Felipe Sousa
+Felix Klaus
+Fer Niño
+Feras Al-Brikan
+Fernando López
+Fernando Zampedri
+Filippo Pittarello
+Florian Purece
+Florian Thauvin
+Florin Tanase
+Florián Monzón
+Francesco Salvemini
+Francis Amuzu
+Francis-Ikechukwu Onyeka
+Franco Ayunta
+Franco Fagúndez
+Franco Posse
+Franco Torres
+Frank Acheampong
+Freddy Mbemba
+Friday Etim
+Fuentes
+Fábio Abreu
+Gabriel Boschilia
+Gabriel Fernandez
+Gabriel Popovic
+Gabriel Ávalos
+Gamid Agalarov
+Gaspar Gentile
+Gatlin O'Donkor
+Gennaro Borrelli
+Geny Catamo
+George Byers
+George Melkadze
+Georgios Koutsias
+German Onugkha
+Gessime Yassine
+Ghaith Zaalouni
+Giacomo Calo
+Gianluca Prestianni
+Gift Orban
+Gilson Benchimol
+Giuseppe Ambrosino
+Gonzalo Sosa
+Gonçalo Paciência
+Guilherme Augusto
+Gustav Lindgren
+Gustavo
+Gustavo Coutinho
+Gustavo Varela
+Guy Mbenza
+Gyan De Regt
+Hacène Benali
+Haris Tabakovic
+Harry Leonard
+Harumi Minamino
+Hector Hernández
+Heine Larsen
+Helinho
+Henrik Heggheim
+Herná Barcos
+Hiroki Sakai
+Hjalte Boe Rasmussen
+Houssine Rahimi
+Hugo López
+Hugo Rodallega
+Hugo Vetlesen
+Hygor
+Ian Luccas
+Ianis Stoica
+Iaroslav Gladyshev
+Ibrahim Adel
+Ibrahim Kanate
+Ibrahima Baldé
+Idan Toklomati
+Ignacio Russo
+Igor Matanovic
+Ilias Sebaoui
+Ilyes Hamache
+Imad Faraj
+Ioan Andrei Vasile Dumiter
+Iqraam Rayners
+Irakli Yegoian
+Irfan Yadwad
+Irvin Cardona
+Isaac Kiese Thelin
+Isaac Price
+Isak Bjerkebo
+Ismael Díaz
+Israel Suero
+Issa Doumbia
+Ivan Jordan Nana
+Ivan Oblyakov
+Iwan Morgan
+Jack Cooper Love
+Jack Diamond
+Jack Marriott
+Jack Moylan
+Jack Simpson
+Jacob Bergstrom
+Jacob Trenskow
+Jaiden Kucharski
+Jajá
+Jake Evans
+Jalen Blesa
+Jamal Lowe
+Janderson
+Jann-Fiete Arp
+Janni Serra
+Jasir Asani
+Jayden Stockley
+Jayden Wareham
+Jaze Kabia
+Jeffinho
+Jefry Zapata
+Jeisson Vargas
+Jessy Deminguet
+Jesús Angulo
+Jesús Castillo
+Jesús Ramírez
+Jesús Rodriguez
+Jhonder Cádiz
+Jhonny Vidales
+Jimmy Morgan
+Jithin Madathil Subran
+Joaquim
+Joaquin Larrivey
+Jochem Ritmeester Van De Kamp
+Joel Grodowski
+Joel Pohjanpalo
+Johan Hove
+Johannes Eggestein
+John Kennedy
+John Yeboah
+Jon Dagur Thorsteinsson
+Jon Guruzeta
+Jonathan Asp Jensen
+Jonathan Calleri
+Jonathan Clauss
+Jonathan Ikoné
+Jonathan Toro
+Jordan Gibson
+Jordan Guivin
+Jordi Valadon
+Jordy Caicedo
+Jorge Pascual Medina
+Jorge Pombo
+Jorge Rivaldo
+Joseph Taylor
+Josh Koroma
+Josh Maja
+Josh Woods
+Josias Lukembila
+Josimar Alcócer
+Josip Brekalo
+José Alvarado
+José Angulo
+José Fajardo
+José Luis Rodríguez
+José Manuel López
+José Paradela
+José Pinto
+José Romero
+Jovanny Bolívar
+Jovany Ikanga
+Jovo Lukic
+João Guilherme
+Juan
+Juan Brunetta
+Juan Luis Anangono
+Juan Miritello
+Juan Sebastián Peña Bermúdez
+Jude Soonsup-Bell
+Julian Anaya
+Julien Boyer
+Julio Enciso
+Julius Lindberg
+Julián Brea
+Julián Carranza
+Jun Amano
+Juninho
+Junior Marabel
+Justin Butler
+Justo Giani
+Júlio Tavares
+Júnior Paredes
+Kabongo Tshimanga
+Kadu
+Kaina Tanimura
+Kaio
+Kaio Jorge
+Kamory Doumbia
+Keegan Jelacic
+Kein Sato
+Kelvin Ehibhatiomhan
+Kelvin Yeboah
+Kenan Kodro
+Keny Arroyo
+Kevin Serna
+Kevin Viveros
+Khalil Ayari
+Khetukuthula Ndlovu
+Kieffer Moore
+Kion Etete
+Kirill Glebov
+Konstantin Tyukavin
+Konstantinos Mavropanos
+Kristall Máni Ingason
+Kristian Lonebu
+Kristian Malt Arnstad
+Kristian Stromland Lien
+Kyle Wootton
+Kyreece Lisbie
+Kévin Denkey
+Lachlan Bayliss
+Lachlan Brook
+Lars Gindorf
+Lassine Sinayoko
+Leander Alvheim
+Leandro Antonetti
+Leandro Díaz
+Leandro Hernández
+Lebohang Maboe
+Lechii Sadulaev
+Lee Harry Erwin
+Leo Walta
+Leo Östman
+Leonardo
+Leonardo Bertone
+Leonardo Castro
+Libasse Gueye
+Lionel Altamirano
+Louie Marsh
+Louis Mafouta
+Lucas Assadi
+Lucas Boyé
+Lucas Da Cunha
+Lucas Ferreira
+Lucas Haren
+Lucas Ribeiro
+Luciano
+Luciano Juba
+Luciano Nequecaur
+Luciano Pons
+Ludovic Ajorque
+Luis Mandaca
+Luis Muriel
+Luis Sandoval
+Luiz Da Silva
+Luka Romero
+Luka Sucic
+Luke Hannant
+Luke Plange
+Lungelo Nguse
+Lyle Foster
+Léo Pereira
+Macaulay Langstaff
+Mads Frökjaer
+Mads Hansen
+Mads Søndergaard
+Maksim Glushenkov
+Mamadou Kaly Sene
+Manfred Ugalde
+Marcao
+Marcelino Moreno
+Marcelo Correa
+Marcelo Estigarribia
+Marcelo Ryan
+Marcelo Torres
+Marco Hoffman
+Marcus Haagensen Reed
+Mark Harris
+Martial Godo
+Martin Baturina
+Martin Braithwaite
+Martín Cauteruccio
+Martín Ojeda
+Mateo Pellegrino
+Mateusz Zukowski
+Matheus Jesus
+Mathias Christensen
+Mathias Kvistgaarden
+Mathys Houdayer
+Matteo Brunori Sandri
+Matteo Di Giusto
+Matthieu Udol
+Matthis Abline
+Matías Abaldo
+Matías Perello
+Matías Sen
+Maurice Krattenmacher
+Mauricio Alonso
+Mauro Méndez
+Maurício
+Maxi Romero
+Maílton dos Santos
+Melk
+Mexx Meerdink
+Michael Barrios
+Michael Estrada
+Michael Frey
+Michael Gregoritsch
+Michael Santos
+Michael Smith
+Miguel Di Pizio
+Miguel Merentiel
+Miguel de la Fuente
+Mihailo Perovic
+Mika Biereth
+Mikael
+Mike Themsen
+Mikkel Ladefoged
+Milan Iloski
+Milan Smit
+Milan Zonneveld
+Milutin Osmajic
+Miroslav Stevanovic
+Mohamed Alì Zoma
+Mohamed Elyounoussi
+Mohamed Haidara
+Mohamed Sankoh
+Mokrane Bentoumi
+Montader Madjed
+Moses Cobnan
+Moses Usor
+Muhammed Nemil
+Mustapha Ubandoma
+Mvelo Zikakayo
+Myron Bostdorp
+Myron van Brederode
+Nahki Wells
+Nahuel Bustos
+Nam Tae-Hee
+Nathan Saliba
+Nelson da Silva
+Neri Bandiera
+Nick Broekhuizen
+Nick Powell
+Nicolae Stanciu
+Nicolas Johansen
+Nicolas Milanovic
+Nicolas Pays
+Nicolas Schelotto
+Nicolo Tresoldi
+Nicolás Fernández
+Nicolás Gimenez
+Nicolás Ibáñez
+Nicolás Montiel
+Nikola Krstovic
+Nikolai Baden Frederiksen
+Njiva Rakotoharimalala
+Nkosi Tafari
+Noah Christofferson
+Noah Ganaus
+Noah Holm
+Norman Bassette
+Nqaba Xulu
+Oh Hyeon-Gyu
+Oh Se-Hun
+Olakunle Olusegun
+Ole Didrik Blomberg
+Olger Escobar
+Oliver Lavale
+Oliver McBurnie
+Oliver Ross
+Ollie Pearce
+Oluwaseun Adewumi
+Oscar Taty Maritu
+Oswin Appollis
+Oumar Diakité
+Ousmane Camara
+Ousmane Diawara
+Oussama Lamlaoui
+Ozziel Herrera
+Pablo Aránguiz
+Pablo Solari
+Pablo Vegetti
+Papagaio
+Pape Fall
+Patrick
+Patrick Agyemang
+Patrick Bamford
+Patrick Wood
+Pau Víctor
+Paul Gladon
+Paul Mullin
+Paulos Abraham
+Pedro Perotti
+Pedro Rocha
+Pepijn Reulen
+Percan
+Petar Musa
+Peter Christiansen
+Petter Dahl
+Phil Harres
+Philip Otele
+Philipp Hofmann
+Phillip Tietz
+Piet Scobel
+Pio Esposito
+Preston Judd
+Prince Obeng Ampem
+Prince Owusu
+Quwan Plaatjies
+Rafael Durán
+Rafael Ratão
+Raffaele Russo
+Rafik El Arguioui
+Rafiu Durosinmi
+Ramón Sosa
+Raphaël Éric Messi Bouli
+Raul Florucz
+Razvan Tanasa
+Raí
+Recco Hackett-Fairchild
+Renzo Garcés
+Renê
+Reuven Niemeijer
+Rey Manaj
+Ricardo Marín
+Ricardo Matos
+Riley Bidois
+Rilind Nivokazi
+Ro-Zangelo Daal
+Robbie Ure
+Robert Glatzel
+Roberto Fernández
+Roberto Piccoli
+Robson
+Rodrigo Aguirre
+Rodrigo Contreras
+Rodrigo Zalazar
+Rodriguinho
+Romell Quioto
+Ronan Coughlan
+Ronan Hale
+Ronie Carrillo
+Ruben Van Bommel
+Rubio Rubín
+Ryan Fraser
+Ryunosuke Sato
+Rômulo
+Rômulo Simão
+Safira
+Said El Mala
+Salieu Drammeh
+Salomón Rondón
+Sam Dalby
+Sam Holsink
+Sam Larsson
+Sam Surridge
+Samed Bazdar
+Sami Bouhoudane
+Samuel Adeniran
+Samuel Ballet
+Samuel Lino
+Samuel Mráz
+Sanches Fernandes
+Sander Egbers
+Santiago Hidalgo
+Sebastian Gronning
+Sebastian Mailat
+Sebastián Gutiérrez
+Sebastián Sáez
+Sergi Solans
+Sergio Arribas
+Sergio Camello
+Shunsuke Saito
+Siegert Baartmans
+Simen Kvia-Egeskog
+Simon Colyn
+Sinoxolo Kwayiba
+Siyanda Mthanti
+Soromon Sakuragawa
+Stefan Pino
+Stefan Schwab
+Stefano Marino
+Stephane Aziz Ki
+Steve Ngoura
+Steven Rodríguez
+Steven Zuber
+Sven Mijnans
+Sydie Peck
+Sören Tengstedt
+Tai Baribo
+Taisei Miyashiro
+Tashreeq Matthews
+Tasos Douvikas
+Teboho Mokoena
+Thandolwenkosi Ngwenya
+Theo Leoni
+Thiago
+Thiago Santana
+Thibault Rambaud
+Thierno Ballo
+Thom Van Bergen
+Thomas Jørgensen
+Thomas Sang
+Tiago Lima Leal
+Tiago Reis
+Tijjani Noslin
+Timothy Tillman
+Tino Kadewere
+Tobias Hedl
+Tobias Sana
+Todd Cantwell
+Tolcay Cigerci
+Tolu Arokodare
+Tom Barlow
+Tom Bradshaw
+Tomás Rodríguez
+Tonni Adamsen
+Troy Parrott
+Tshepang Moremi
+Valentin Costache
+Valentín Dávila
+Valeri Qazaishvili
+Vicente Besuijen
+Vicente Taborda
+Victor Adeboyejo
+Victor Froholdt
+Victor Letsoalo
+Victor Lind
+Vilinton Branda
+Vincent Pule
+Vinícius
+Vinícius Diniz
+Vladyslav Vanat
+Vá
+Walter Herrera
+Wandile Duba
+Wesley
+Will Evans
+Will Lankshear
+Willem Geubbels
+William Gillion
+Woobens Pacius
+Xherdan Shaqiri
+Yanela Mbuthuma
+Yann Gboho
+Yann Litawumba
+Yann Sturm
+Yassir Zabiri
+Yaya Fofana
+Yeison Guzmán
+Yoann Cathline
+Yorleys Mena
+Youcef Belaïli
+Younes Ebnoutalib
+Yousef Salech
+Yudai Kimura
+Yuito Suzuki
+Yuma Suzuki
+Yusuf Demir
+Yuya Yamagishi
+Yáser Asprilla
+Zhang Yuning
+Zini
+Zoran Mitrov
+Ángelo Sagal
+Ísak Jóhannesson
+Óscar Estupiñán
