@@ -697,7 +697,7 @@ def build_match(m, siblings, lang, today):
 
     rows ="".join(f"<tr><td>{esc(n)}</td><td dir=\"ltr\">{hhmm(start.astimezone(ZoneInfo(z)))}</td></tr>" for n, z in zip(t["zones"], ZONES))
     chips = []
-    px_seo = pre if lang in ("ar", "en") else ""  # pages clubs / buteurs : traduites en arabe et en anglais (les autres langues renvoient vers le français)
+    px_seo = pre  # pages clubs / buteurs : traduites dans les 7 langues (scripts/seo_i18n.py)
     if cp: chips.append(f'<a href="{pre}/{cp}.html">{esc(t["c_comp"].format(lg=lg))}</a>')
     bl = but_link(lgfr)
     if bl: chips.append(f'<a href="{px_seo}{bl}">{esc(BUT_LABEL.get(lang, BUT_LABEL["fr"]).format(lg=lg))}</a>')

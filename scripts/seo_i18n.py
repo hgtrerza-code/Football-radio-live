@@ -8,12 +8,12 @@ import os
 import re
 import unicodedata
 
-LANGS = ["fr", "ar", "en"]
-PREFIX = {"fr": "", "ar": "/ar", "en": "/en"}
-HTML_LANG = {"fr": "fr", "ar": "ar", "en": "en"}
-OG_LOCALE = {"fr": "fr_FR", "ar": "ar_AR", "en": "en_GB"}
-LANG_LABEL = {"fr": "Français", "ar": "العربية", "en": "English"}
-TZNAME = {"fr": "Europe/Paris", "ar": "Africa/Casablanca", "en": "Europe/London"}
+LANGS = ["fr", "ar", "en", "es", "it", "nl", "de"]
+PREFIX = {"fr": "", "ar": "/ar", "en": "/en", "es": "/es", "it": "/it", "nl": "/nl", "de": "/de"}
+HTML_LANG = {"fr": "fr", "ar": "ar", "en": "en", "es": "es", "it": "it", "nl": "nl", "de": "de"}
+OG_LOCALE = {"fr": "fr_FR", "ar": "ar_AR", "en": "en_GB", "es": "es_ES", "it": "it_IT", "nl": "nl_NL", "de": "de_DE"}
+LANG_LABEL = {"fr": "Français", "ar": "العربية", "en": "English", "es": "Español", "it": "Italiano", "nl": "Nederlands", "de": "Deutsch"}
+TZNAME = {"fr": "Europe/Paris", "ar": "Africa/Casablanca", "en": "Europe/London", "es": "Europe/Madrid", "it": "Europe/Rome", "nl": "Europe/Amsterdam", "de": "Europe/Berlin"}
 
 DAYS = {
     "fr": ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"],
@@ -33,16 +33,23 @@ MONTHS_SHORT = {
 
 
 def day_long(L, d):
-    if L == "en":
-        return f"{DAYS[L][d.weekday()]} {d.day} {MONTHS[L][d.month - 1]}"
-    return f"{DAYS[L][d.weekday()]} {d.day} {MONTHS[L][d.month - 1]}"
+    wd, mo = DAYS[L][d.weekday()], MONTHS[L][d.month - 1]
+    if L == "es":
+        return f"{wd} {d.day} de {mo}"
+    if L == "de":
+        return f"{wd}, {d.day}. {mo}"
+    return f"{wd} {d.day} {mo}"
 
 
 def day_short(L, d):
     if L == "fr":
         return f"{DAYS[L][d.weekday()][:3]}. {d.day} {MONTHS_SHORT[L][d.month - 1]}"
-    if L == "en":
+    if L == "nl":
+        return f"{DAYS[L][d.weekday()][:2]} {d.day} {MONTHS_SHORT[L][d.month - 1]}"
+    if L in ("en", "es", "it"):
         return f"{DAYS[L][d.weekday()][:3]} {d.day} {MONTHS_SHORT[L][d.month - 1]}"
+    if L == "de":
+        return f"{DAYS[L][d.weekday()][:2]}., {d.day}. {MONTHS_SHORT[L][d.month - 1]}"
     return f"{DAYS[L][d.weekday()]} {d.day} {MONTHS_SHORT[L][d.month - 1]}"
 
 
@@ -88,13 +95,21 @@ def ordinal(L, n):
     if L == "en":
         suf = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
         return f"{n}{suf}"
+    if L == "es":
+        return f"{n}.º"
+    if L == "it":
+        return f"{n}º"
+    if L == "nl":
+        return f"{n}e"
+    if L == "de":
+        return str(n)
     return f"المركز {n}" if n != 1 else "المركز الأول"
 
 
 def num(L, v, d=2):
     """Nombre décimal : virgule en français et en arabe, point en anglais."""
     s = f"{v:.{d}f}"
-    return s if L == "en" else s.replace(".", ",")
+    return s if L == "en" else s.replace(".", ",")   # virgule partout sauf en anglais
 
 
 # ----------------------------------------------------------------------------- noms de compétitions
@@ -287,31 +302,37 @@ def load_ar_dicts(root="."):
 def league_name(L, fr_name):
     if L == "fr":
         return fr_name
+    if L in LEAGUES_X and fr_name in LEAGUES_X[L]:
+        return LEAGUES_X[L][fr_name]
     t = LEAGUES.get(fr_name)
     if not t:
         return fr_name
-    return t[0] if L == "en" else t[1]
+    return t[1] if L == "ar" else t[0]
 
 
 def group_name(L, fr_name):
     if L == "fr":
         return fr_name
+    if L in GROUPS_X and fr_name in GROUPS_X[L]:
+        return GROUPS_X[L][fr_name]
     t = GROUPS.get(fr_name)
-    return fr_name if not t else (t[0] if L == "en" else t[1])
+    return fr_name if not t else (t[1] if L == "ar" else t[0])
 
 
 def country_name(L, fr_name):
     if L == "fr":
         return fr_name
+    if L in COUNTRIES_X and fr_name in COUNTRIES_X[L]:
+        return COUNTRIES_X[L][fr_name]
     t = COUNTRIES.get(fr_name)
-    return fr_name if not t else (t[0] if L == "en" else t[1])
+    return fr_name if not t else (t[1] if L == "ar" else t[0])
 
 
 def club_name(L, name, root="."):
     """Nom d'un club (celui d'index.html ou celui d'ESPN) dans la langue voulue ; un nom inconnu reste inchangé."""
     if L == "fr":
         return name
-    if L == "en":
+    if L != "ar":   # en, es, it, nl, de : noms internationaux (anglais)
         return CLUB_EN.get(name, name)
     d = load_ar_dicts(root)["club"]
     r = d.get(norm(name)) or d.get(norm(CLUB_EN.get(name, name)))
@@ -575,3 +596,433 @@ S = {
     },
 }
 S["ar"]["idx_club_p"] = "يتابع FootLive Pro {n} من أكبر أندية العالم. اختر ناديًا لمعرفة موعد مباراته القادمة وآخر نتائجه وجدول مبارياته وأفضل هدافيه."
+
+
+# ============================================================================= es / it / nl / de
+# Jours et mois
+DAYS.update({
+    "es": ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"],
+    "it": ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"],
+    "nl": ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"],
+    "de": ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
+})
+MONTHS.update({
+    "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    "it": ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
+    "nl": ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"],
+    "de": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+})
+MONTHS_SHORT.update({
+    "es": ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sept.", "oct.", "nov.", "dic."],
+    "it": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"],
+    "nl": ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
+    "de": ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."],
+})
+
+# Pluriels (singulier, pluriel)
+PL.update({
+    "es": {"win": ("victoria", "victorias"), "draw": ("empate", "empates"), "loss": ("derrota", "derrotas"),
+           "goal": ("gol", "goles"), "gf": ("gol a favor", "goles a favor"), "ga": ("gol en contra", "goles en contra"),
+           "point": ("punto", "puntos"), "team": ("equipo", "equipos"), "match": ("partido", "partidos")},
+    "it": {"win": ("vittoria", "vittorie"), "draw": ("pareggio", "pareggi"), "loss": ("sconfitta", "sconfitte"),
+           "goal": ("gol", "gol"), "gf": ("gol fatto", "gol fatti"), "ga": ("gol subito", "gol subiti"),
+           "point": ("punto", "punti"), "team": ("squadra", "squadre"), "match": ("partita", "partite")},
+    "nl": {"win": ("overwinning", "overwinningen"), "draw": ("gelijkspel", "gelijke spelen"), "loss": ("nederlaag", "nederlagen"),
+           "goal": ("doelpunt", "doelpunten"), "gf": ("doelpunt voor", "doelpunten voor"), "ga": ("doelpunt tegen", "doelpunten tegen"),
+           "point": ("punt", "punten"), "team": ("team", "teams"), "match": ("wedstrijd", "wedstrijden")},
+    "de": {"win": ("Sieg", "Siege"), "draw": ("Unentschieden", "Unentschieden"), "loss": ("Niederlage", "Niederlagen"),
+           "goal": ("Tor", "Tore"), "gf": ("erzieltes Tor", "erzielte Tore"), "ga": ("Gegentor", "Gegentore"),
+           "point": ("Punkt", "Punkte"), "team": ("Team", "Teams"), "match": ("Spiel", "Spiele")},
+})
+
+# Compétitions : seules les différences avec l'anglais sont listées (le reste garde le nom anglais / international).
+_LX = {  # nom français : (es, it, nl, de)
+    "Ligue des champions": ("Liga de Campeones", "Champions League", "Champions League", "Champions League"),
+    "Europa League": ("Liga Europa", "Europa League", "Europa League", "Europa League"),
+    "Conference League": ("Liga Conferencia", "Conference League", "Conference League", "Conference League"),
+    "Ligue des nations UEFA": ("Liga de Naciones de la UEFA", "UEFA Nations League", "UEFA Nations League", "UEFA Nations League"),
+    "Championnat d’Europe (Euro)": ("Eurocopa", "Campionato europeo (Euro)", "Europees kampioenschap (EK)", "Europameisterschaft (EM)"),
+    "Qualifications Euro": ("Clasificación para la Eurocopa", "Qualificazioni agli Europei", "EK-kwalificatie", "EM-Qualifikation"),
+    "Coupe du monde": ("Copa Mundial", "Coppa del Mondo", "Wereldkampioenschap (WK)", "Weltmeisterschaft"),
+    "Coupe du monde des clubs": ("Mundial de Clubes", "Mondiale per club", "WK voor clubteams", "Klub-Weltmeisterschaft"),
+    "Coupe d’Afrique des nations": ("Copa Africana de Naciones", "Coppa d’Africa", "Afrika Cup", "Afrika-Cup"),
+    "Gold Cup": ("Copa Oro", "Gold Cup", "Gold Cup", "Gold Cup"),
+    "Botola Pro": ("Botola Pro (Marruecos)", "Botola Pro (Marocco)", "Botola Pro (Marokko)", "Botola Pro (Marokko)"),
+    "Botola Pro (Maroc)": ("Botola Pro (Marruecos)", "Botola Pro (Marocco)", "Botola Pro (Marokko)", "Botola Pro (Marokko)"),
+    "Jupiler Pro League": ("Liga belga", "Pro League belga", "Belgische Pro League", "belgische Pro League"),
+    "Pro League": ("Liga belga", "Pro League belga", "Belgische Pro League", "belgische Pro League"),
+    "Championship (D2 anglaise)": ("Championship (2.ª división inglesa)", "Championship (seconda divisione inglese)", "Championship (Engelse tweede divisie)", "Championship (zweite englische Liga)"),
+    "Carabao Cup (EFL Cup)": ("Copa de la Liga inglesa (EFL Cup)", "Coppa di Lega inglese (EFL Cup)", "Engelse League Cup (EFL Cup)", "englischer Ligapokal (EFL Cup)"),
+    "Copa del Rey": ("Copa del Rey", "Coppa del Re", "Copa del Rey", "Copa del Rey"),
+    "Supercopa de España": ("Supercopa de España", "Supercoppa di Spagna", "Spaanse Supercup", "Spanischer Supercup"),
+    "DFB-Pokal": ("Copa de Alemania", "Coppa di Germania", "DFB-Pokal", "DFB-Pokal"),
+    "Coppa Italia": ("Copa de Italia", "Coppa Italia", "Italiaanse beker", "Coppa Italia"),
+    "Coupe de France": ("Copa de Francia", "Coppa di Francia", "Franse beker", "Französischer Pokal"),
+    "KNVB Beker": ("Copa de los Países Bajos", "Coppa d’Olanda", "KNVB Beker", "niederländischer Pokal (KNVB-Pokal)"),
+    "Copa do Brasil": ("Copa de Brasil", "Coppa del Brasile", "Braziliaanse beker", "Copa do Brasil"),
+}
+LEAGUES_X = {l: {k: v[i] for k, v in _LX.items()} for i, l in enumerate(("es", "it", "nl", "de"))}
+
+_GX = {  # (es, it, nl, de)
+    "⭐ Principaux championnats": ("⭐ Principales ligas", "⭐ Principali campionati", "⭐ Topcompetities", "⭐ Top-Ligen"),
+    "🏆 Compétitions européennes": ("🏆 Competiciones europeas", "🏆 Competizioni europee", "🏆 Europese competities", "🏆 Europäische Wettbewerbe"),
+    "🌐 Monde & continents": ("🌐 Mundo y continentes", "🌐 Mondo e continenti", "🌐 Wereld en continenten", "🌐 Welt und Kontinente"),
+    "🇪🇺 Autres championnats d’Europe": ("🇪🇺 Otras ligas europeas", "🇪🇺 Altri campionati europei", "🇪🇺 Andere Europese competities", "🇪🇺 Weitere europäische Ligen"),
+    "🏅 Coupes nationales": ("🏅 Copas nacionales", "🏅 Coppe nazionali", "🏅 Nationale bekers", "🏅 Nationale Pokale"),
+    "🌎 Amériques": ("🌎 América", "🌎 Americhe", "🌎 Amerika", "🌎 Amerika"),
+    "🌍 Afrique": ("🌍 África", "🌍 Africa", "🌍 Afrika", "🌍 Afrika"),
+    "🌏 Asie & Océanie": ("🌏 Asia y Oceanía", "🌏 Asia e Oceania", "🌏 Azië en Oceanië", "🌏 Asien und Ozeanien"),
+}
+GROUPS_X = {l: {k: v[i] for k, v in _GX.items()} for i, l in enumerate(("es", "it", "nl", "de"))}
+
+_CX = {  # (es, it, nl, de)
+    "Afrique du Sud": ("Sudáfrica", "Sudafrica", "Zuid-Afrika", "Südafrika"),
+    "Allemagne": ("Alemania", "Germania", "Duitsland", "Deutschland"),
+    "Angleterre": ("Inglaterra", "Inghilterra", "Engeland", "England"),
+    "Arabie saoudite": ("Arabia Saudita", "Arabia Saudita", "Saoedi-Arabië", "Saudi-Arabien"),
+    "Argentine": ("Argentina", "Argentina", "Argentinië", "Argentinien"),
+    "Autriche": ("Austria", "Austria", "Oostenrijk", "Österreich"),
+    "Belgique": ("Bélgica", "Belgio", "België", "Belgien"),
+    "Brésil": ("Brasil", "Brasile", "Brazilië", "Brasilien"),
+    "Espagne": ("España", "Spagna", "Spanje", "Spanien"),
+    "France": ("Francia", "Francia", "Frankrijk", "Frankreich"),
+    "Grèce": ("Grecia", "Grecia", "Griekenland", "Griechenland"),
+    "Italie": ("Italia", "Italia", "Italië", "Italien"),
+    "Japon": ("Japón", "Giappone", "Japan", "Japan"),
+    "Maroc": ("Marruecos", "Marocco", "Marokko", "Marokko"),
+    "Mexique": ("México", "Messico", "Mexico", "Mexiko"),
+    "Pays-Bas": ("Países Bajos", "Paesi Bassi", "Nederland", "Niederlande"),
+    "Portugal": ("Portugal", "Portogallo", "Portugal", "Portugal"),
+    "Qatar": ("Catar", "Qatar", "Qatar", "Katar"),
+    "Tunisie": ("Túnez", "Tunisia", "Tunesië", "Tunesien"),
+    "Turquie": ("Turquía", "Turchia", "Turkije", "Türkei"),
+    "Ukraine": ("Ucrania", "Ucraina", "Oekraïne", "Ukraine"),
+    "Égypte": ("Egipto", "Egitto", "Egypte", "Ägypten"),
+    "États-Unis": ("Estados Unidos", "Stati Uniti", "Verenigde Staten", "USA"),
+}
+COUNTRIES_X = {l: {k: v[i] for k, v in _CX.items()} for i, l in enumerate(("es", "it", "nl", "de"))}
+
+# Textes de gabarit
+S["es"] = {
+    "home": "Inicio", "nav_scores": "Resultados", "nav_clubs": "Clubes", "nav_scorers": "Goleadores",
+    "brand": "⚽ FootLive Pro", "legal": "Aviso legal", "privacy": "Privacidad", "contact": "Contacto",
+    "updated": "Página actualizada el {d} de {m} de {y} a las {t} ({tz}).", "tz": "hora de Madrid",
+    "nav_aria": "Navegación",
+    "live_tag": "● EN VIVO", "postponed": "Aplazado",
+    "club_h1": "{flag} {name}: resultados, próximo partido y calendario",
+    "club_title": "{name}: resultados, próximo partido y calendario | FootLive Pro",
+    "club_desc": "{name}: próximo partido, últimos resultados, calendario{sc}. Resultados en directo en FootLive Pro.",
+    "and_scorers": " y máximos goleadores", "and_scorers_intro": " y sus máximos goleadores",
+    "club_intro": "{name} ({country}) juega en {league}. Consulta su próximo partido, sus últimos resultados, su calendario{sc}, actualizados automáticamente por FootLive Pro. {nxt}",
+    "box_live": "En directo", "box_next": "Próximo partido",
+    "box_none": "Ningún partido anunciado en los próximos días", "box_none2": "El calendario se actualiza automáticamente.",
+    "at_tz": " a las {t} ({tz})", "in_progress": " (en juego)", "in_lg": ", en {lg}",
+    "next_line": "{home} – {away} el {day}{when}{lg}",
+    "q_next": "¿Cuándo juega {name}?",
+    "a_next": "El próximo partido de {name}: {nxt}.",
+    "a_next_none": "Por ahora no hay ningún partido anunciado de {name}; el calendario se actualiza varias veces al día.",
+    "q_last": "¿Cuál fue el último resultado de {name}?",
+    "a_last": "Último resultado de {name}: {m}{lg}, el {day}.",
+    "a_last_none": "Por ahora no hay ningún resultado reciente de {name}.",
+    "q_where": "¿Dónde ver a {name} en directo?",
+    "a_where": "Sigue el marcador de {name} en directo en FootLive Pro. Los canales que emiten los partidos del día figuran en la página Programación de TV.",
+    "q_top": "¿Quién es el máximo goleador de {name}?",
+    "a_top": "{p} es el máximo goleador de {name} en {lg} esta temporada con {g}.",
+    "lg_default": "la liga",
+    "cta_club": "▶ Seguir a {name} en directo",
+    "h_next": "Próximos partidos", "h_last": "Últimos resultados", "h_faq": "Preguntas frecuentes",
+    "h_form": "Forma reciente de {name}", "h_stats": "Estadísticas de {name} · {lg}",
+    "h_season": "Balance de la temporada de {name}", "h_scorers_club": "Máximos goleadores de {name}",
+    "h_others": "Otros clubes · {lg}", "h_more": "Para saber más",
+    "th_stat": "Estadística", "th_val": "Valor", "th_player": "Jugador", "th_team": "Equipo",
+    "th_mp": "Partidos", "th_ast": "Asistencias", "th_goals": "Goles",
+    "st_rank": "Clasificación", "st_gp": "Partidos jugados", "st_w": "Victorias", "st_d": "Empates", "st_l": "Derrotas",
+    "st_gf": "Goles a favor", "st_ga": "Goles en contra", "st_gd": "Diferencia de goles", "st_pts": "Puntos",
+    "st_ppg": "Puntos por partido", "st_gfpg": "Goles a favor por partido", "st_gapg": "Goles en contra por partido",
+    "st_wr": "Porcentaje de victorias",
+    "q_rank": "¿En qué posición está {name}?",
+    "a_rank": "{name} es {rk} en {lg} con {pts} en {gp} ({w}, {d}, {l}), {gf} y {ga}.",
+    "form_last1": "En su último partido conocido", "form_lastn": "En sus últimos {n} partidos conocidos",
+    "form_txt": "{deb}, {name} suma {w}, {d} y {l}, con {gf} y {ga}.",
+    "form_legend": "G = ganado, E = empatado, P = perdido. Del más antiguo al más reciente.",
+    "q_form": "¿Está {name} en buena forma?", "R_W": "G", "R_D": "E", "R_L": "P",
+    "s_rank": "{name} es {rk} en {lg}{of} con {pts} en {gp}, es decir, {ppg} puntos por partido.{band}",
+    "s_of": " de {n} equipos", "s_top": " El club ocupa los puestos altos de la tabla.",
+    "s_bot": " El club está en la parte baja de la tabla.", "s_mid": " El club está en la zona media de la tabla.",
+    "s_gap": "{name} está a {gap} del líder de {lg}.", "s_gap0": "{name} está igualado a puntos con el líder de {lg}.",
+    "q_gap": "¿A cuántos puntos del líder está {name}?",
+    "s_lead": "{name} lidera {lg} con {gap} de ventaja sobre su perseguidor más cercano.",
+    "s_gfga": "Con {gfm} goles a favor y {gam} en contra por partido, {name} presenta {att} y {dfn}.",
+    "att_hi": "un ataque muy goleador", "att_lo": "un ataque con problemas", "att_mid": "un ataque en la media",
+    "def_hi": "una defensa sólida", "def_lo": "una defensa frágil", "def_mid": "una defensa en la media",
+    "s_top_sc": "{p} ha marcado {g} de los {gf} del club, el {pct} % de su producción ofensiva.",
+    "more_lg": "{lg}: resultados y clasificación", "more_tv": "Fútbol en TV: programación", "more_today": "Partidos de hoy",
+    "more_stand": "Clasificaciones", "more_radio": "Radios de fútbol en directo",
+    "bt_link": "Máximos goleadores: {lg}",
+    "idx_club_h1": "Clubes de fútbol: resultados, próximo partido y calendario",
+    "idx_club_title": "Clubes de fútbol: resultados, próximo partido y calendario | FootLive Pro",
+    "idx_club_desc": "Resultados, próximo partido, calendario y máximos goleadores de {n} grandes clubes de fútbol. Gratis en FootLive Pro.",
+    "idx_club_p": "FootLive Pro sigue a {n} grandes clubes del mundo. Elige un club para ver su próximo partido, sus últimos resultados, su calendario y sus máximos goleadores.",
+    "idx_club_see": "Mira también: clasificaciones de goleadores por competición",
+    "sc_h1": "Máximos goleadores de {name}: clasificación de goleadores",
+    "sc_title": "Máximos goleadores de {name}: clasificación de goleadores | FootLive Pro",
+    "sc_desc": "Máximos goleadores de {name}: clasificación con los goles marcados por cada jugador{top}. Actualizada automáticamente en FootLive Pro.",
+    "sc_desc_top": ". {p} lidera con {g}",
+    "sc_p": "Clasificación de los máximos goleadores de {name} con los goles marcados por cada jugador, actualizada automáticamente. {ans}",
+    "sc_ans": "{p}{t} lidera la clasificación de goleadores de {name} con {g}.",
+    "sc_ans_none": "La clasificación de goleadores de {name} se actualiza en cuanto hay estadísticas disponibles.",
+    "sc_q1": "¿Quién es el máximo goleador de {name}?",
+    "sc_q2": "¿Cómo se calcula la clasificación de goleadores?",
+    "sc_a2": "La clasificación cuenta los goles marcados por cada jugador en la competición, según las estadísticas publicadas por ESPN. Los empates se deciden por el número de asistencias.",
+    "sc_cta": "▶ Ver en directo en la aplicación", "sc_na": "Clasificación no disponible por ahora.",
+    "sc_others": "Otras clasificaciones de goleadores", "sc_ld": "Máximos goleadores de {name}", "sc_item": "{p}: {g}",
+    "idx_sc_h1": "Máximos goleadores: clasificación por competición",
+    "idx_sc_title": "Máximos goleadores: clasificación por competición | FootLive Pro",
+    "idx_sc_desc": "Clasificación de máximos goleadores de la Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Liga de Campeones y más. Gratis en FootLive Pro.",
+    "idx_sc_p": "Los máximos goleadores de cada liga y competición europea, con los goles marcados, actualizados automáticamente.",
+    "idx_sc_see": "Mira también: resultados y calendario de los grandes clubes",
+    "lang_label": "Idioma",
+}
+
+S["it"] = {
+    "home": "Home", "nav_scores": "Risultati", "nav_clubs": "Club", "nav_scorers": "Marcatori",
+    "brand": "⚽ FootLive Pro", "legal": "Note legali", "privacy": "Privacy", "contact": "Contatti",
+    "updated": "Pagina aggiornata il {d} {m} {y} alle {t} ({tz}).", "tz": "ora di Roma",
+    "nav_aria": "Navigazione",
+    "live_tag": "● LIVE", "postponed": "Rinviata",
+    "club_h1": "{flag} {name}: risultati, prossima partita e calendario",
+    "club_title": "{name}: risultati, prossima partita e calendario | FootLive Pro",
+    "club_desc": "{name}: prossima partita, ultimi risultati, calendario{sc}. Risultati in diretta su FootLive Pro.",
+    "and_scorers": " e migliori marcatori", "and_scorers_intro": " e i suoi migliori marcatori",
+    "club_intro": "{name} ({country}) gioca in {league}. Trova la sua prossima partita, i suoi ultimi risultati, il suo calendario{sc}, aggiornati automaticamente da FootLive Pro. {nxt}",
+    "box_live": "In diretta", "box_next": "Prossima partita",
+    "box_none": "Nessuna partita annunciata nei prossimi giorni", "box_none2": "Il calendario si aggiorna automaticamente.",
+    "at_tz": " alle {t} ({tz})", "in_progress": " (in corso)", "in_lg": ", in {lg}",
+    "next_line": "{home} – {away} {day}{when}{lg}",
+    "q_next": "Quando gioca {name}?",
+    "a_next": "La prossima partita di {name}: {nxt}.",
+    "a_next_none": "Al momento non è annunciata nessuna partita di {name}; il calendario viene aggiornato più volte al giorno.",
+    "q_last": "Qual è l’ultimo risultato di {name}?",
+    "a_last": "Ultimo risultato di {name}: {m}{lg}, {day}.",
+    "a_last_none": "Al momento non ci sono risultati recenti per {name}.",
+    "q_where": "Dove vedere {name} in diretta?",
+    "a_where": "Segui il punteggio di {name} in diretta su FootLive Pro. I canali che trasmettono le partite del giorno sono indicati nella pagina Programmi TV.",
+    "q_top": "Chi è il miglior marcatore di {name}?",
+    "a_top": "{p} è il miglior marcatore di {name} in {lg} in questa stagione con {g}.",
+    "lg_default": "campionato",
+    "cta_club": "▶ Segui {name} in diretta",
+    "h_next": "Prossime partite", "h_last": "Ultimi risultati", "h_faq": "Domande frequenti",
+    "h_form": "Forma recente di {name}", "h_stats": "Statistiche di {name} · {lg}",
+    "h_season": "Bilancio della stagione di {name}", "h_scorers_club": "Migliori marcatori di {name}",
+    "h_others": "Altri club · {lg}", "h_more": "Per approfondire",
+    "th_stat": "Statistica", "th_val": "Valore", "th_player": "Giocatore", "th_team": "Squadra",
+    "th_mp": "Presenze", "th_ast": "Assist", "th_goals": "Gol",
+    "st_rank": "Posizione", "st_gp": "Partite giocate", "st_w": "Vittorie", "st_d": "Pareggi", "st_l": "Sconfitte",
+    "st_gf": "Gol fatti", "st_ga": "Gol subiti", "st_gd": "Differenza reti", "st_pts": "Punti",
+    "st_ppg": "Punti a partita", "st_gfpg": "Gol fatti a partita", "st_gapg": "Gol subiti a partita",
+    "st_wr": "Percentuale di vittorie",
+    "q_rank": "In che posizione è {name}?",
+    "a_rank": "{name} è {rk} in {lg} con {pts} in {gp} ({w}, {d}, {l}), {gf} e {ga}.",
+    "form_last1": "Nell’ultima partita nota", "form_lastn": "Nelle ultime {n} partite note",
+    "form_txt": "{deb}, {name} ha {w}, {d} e {l}, con {gf} e {ga}.",
+    "form_legend": "V = vittoria, N = pareggio, P = sconfitta. Dalla più vecchia alla più recente.",
+    "q_form": "{name} è in buona forma?", "R_W": "V", "R_D": "N", "R_L": "P",
+    "s_rank": "{name} è {rk} in {lg}{of} con {pts} in {gp}, ovvero {ppg} punti a partita.{band}",
+    "s_of": " su {n} squadre", "s_top": " Il club occupa la parte alta della classifica.",
+    "s_bot": " Il club si trova nella parte bassa della classifica.", "s_mid": " Il club si trova a metà classifica.",
+    "s_gap": "{name} ha {gap} di ritardo dalla capolista di {lg}.", "s_gap0": "{name} è a pari punti con la capolista di {lg}.",
+    "q_gap": "Quanti punti di ritardo ha {name} dalla capolista?",
+    "s_lead": "{name} è in testa a {lg} con {gap} di vantaggio sulla seconda.",
+    "s_gfga": "Con {gfm} gol fatti e {gam} subiti a partita, {name} ha {att} e {dfn}.",
+    "att_hi": "un attacco molto prolifico", "att_lo": "un attacco in difficoltà", "att_mid": "un attacco nella media",
+    "def_hi": "una difesa solida", "def_lo": "una difesa fragile", "def_mid": "una difesa nella media",
+    "s_top_sc": "{p} ha segnato {g} dei {gf} gol del club, il {pct}% della sua produzione offensiva.",
+    "more_lg": "{lg}: risultati e classifica", "more_tv": "Calcio in TV: programmi", "more_today": "Partite di oggi",
+    "more_stand": "Classifiche", "more_radio": "Radio calcio in diretta",
+    "bt_link": "Classifica marcatori: {lg}",
+    "idx_club_h1": "Club di calcio: risultati, prossima partita e calendario",
+    "idx_club_title": "Club di calcio: risultati, prossima partita e calendario | FootLive Pro",
+    "idx_club_desc": "Risultati, prossima partita, calendario e migliori marcatori di {n} grandi club di calcio. Gratis su FootLive Pro.",
+    "idx_club_p": "FootLive Pro segue {n} grandi club del mondo. Scegli un club per vedere la prossima partita, gli ultimi risultati, il calendario e i migliori marcatori.",
+    "idx_club_see": "Vedi anche: classifiche marcatori per competizione",
+    "sc_h1": "Marcatori {name}: classifica dei cannonieri",
+    "sc_title": "Marcatori {name}: classifica dei cannonieri | FootLive Pro",
+    "sc_desc": "Marcatori {name}: classifica con i gol segnati da ogni giocatore{top}. Aggiornata automaticamente su FootLive Pro.",
+    "sc_desc_top": ". {p} in testa con {g}",
+    "sc_p": "Classifica dei migliori marcatori di {name} con i gol segnati da ogni giocatore, aggiornata automaticamente. {ans}",
+    "sc_ans": "{p}{t} è in testa alla classifica marcatori di {name} con {g}.",
+    "sc_ans_none": "La classifica marcatori di {name} viene aggiornata non appena sono disponibili le statistiche.",
+    "sc_q1": "Chi è il miglior marcatore di {name}?",
+    "sc_q2": "Come viene calcolata la classifica marcatori?",
+    "sc_a2": "La classifica conta i gol segnati da ogni giocatore nella competizione, in base alle statistiche pubblicate da ESPN. In caso di parità decide il numero di assist.",
+    "sc_cta": "▶ Guarda in diretta nell’app", "sc_na": "Classifica non disponibile al momento.",
+    "sc_others": "Altre classifiche marcatori", "sc_ld": "Marcatori {name}", "sc_item": "{p}: {g}",
+    "idx_sc_h1": "Migliori marcatori: classifica per competizione",
+    "idx_sc_title": "Migliori marcatori: classifica per competizione | FootLive Pro",
+    "idx_sc_desc": "Classifica dei migliori marcatori di Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Champions League e altro. Gratis su FootLive Pro.",
+    "idx_sc_p": "I migliori marcatori di ogni campionato e competizione europea, con i gol segnati, aggiornati automaticamente.",
+    "idx_sc_see": "Vedi anche: risultati e calendario dei grandi club",
+    "lang_label": "Lingua",
+}
+
+S["nl"] = {
+    "home": "Home", "nav_scores": "Uitslagen", "nav_clubs": "Clubs", "nav_scorers": "Topscorers",
+    "brand": "⚽ FootLive Pro", "legal": "Juridische informatie", "privacy": "Privacy", "contact": "Contact",
+    "updated": "Pagina bijgewerkt op {d} {m} {y} om {t} ({tz}).", "tz": "Amsterdamse tijd",
+    "nav_aria": "Navigatie",
+    "live_tag": "● LIVE", "postponed": "Uitgesteld",
+    "club_h1": "{flag} {name}: uitslagen, volgende wedstrijd en speelschema",
+    "club_title": "{name}: uitslagen, volgende wedstrijd en speelschema | FootLive Pro",
+    "club_desc": "{name}: volgende wedstrijd, laatste uitslagen, speelschema{sc}. Live scores op FootLive Pro.",
+    "and_scorers": " en topscorers", "and_scorers_intro": " en de topscorers",
+    "club_intro": "{name} ({country}) speelt in de {league}. Bekijk de volgende wedstrijd, de laatste uitslagen, het speelschema{sc}, automatisch bijgewerkt door FootLive Pro. {nxt}",
+    "box_live": "Nu live", "box_next": "Volgende wedstrijd",
+    "box_none": "Geen wedstrijd aangekondigd de komende dagen", "box_none2": "Het speelschema wordt automatisch bijgewerkt.",
+    "at_tz": " om {t} ({tz})", "in_progress": " (bezig)", "in_lg": ", in de {lg}",
+    "next_line": "{home} – {away} op {day}{when}{lg}",
+    "q_next": "Wanneer speelt {name}?",
+    "a_next": "De volgende wedstrijd van {name}: {nxt}.",
+    "a_next_none": "Er is op dit moment geen wedstrijd van {name} aangekondigd; het speelschema wordt meerdere keren per dag bijgewerkt.",
+    "q_last": "Wat was de laatste uitslag van {name}?",
+    "a_last": "Laatste uitslag van {name}: {m}{lg}, op {day}.",
+    "a_last_none": "Er is op dit moment geen recente uitslag van {name} beschikbaar.",
+    "q_where": "Waar kan ik {name} live zien?",
+    "a_where": "Volg de live stand van {name} op FootLive Pro. De zenders die de wedstrijden van vandaag uitzenden staan op de pagina TV-gids.",
+    "q_top": "Wie is de topscorer van {name}?",
+    "a_top": "{p} is dit seizoen de topscorer van {name} in de {lg} met {g}.",
+    "lg_default": "competitie",
+    "cta_club": "▶ Volg {name} live",
+    "h_next": "Komende wedstrijden", "h_last": "Laatste uitslagen", "h_faq": "Veelgestelde vragen",
+    "h_form": "Recente vorm van {name}", "h_stats": "Statistieken van {name} · {lg}",
+    "h_season": "Seizoensoverzicht van {name}", "h_scorers_club": "Topscorers van {name}",
+    "h_others": "Andere clubs · {lg}", "h_more": "Verder kijken",
+    "th_stat": "Statistiek", "th_val": "Waarde", "th_player": "Speler", "th_team": "Team",
+    "th_mp": "Wedstrijden", "th_ast": "Assists", "th_goals": "Goals",
+    "st_rank": "Positie", "st_gp": "Gespeeld", "st_w": "Gewonnen", "st_d": "Gelijkspel", "st_l": "Verloren",
+    "st_gf": "Doelpunten voor", "st_ga": "Doelpunten tegen", "st_gd": "Doelsaldo", "st_pts": "Punten",
+    "st_ppg": "Punten per wedstrijd", "st_gfpg": "Doelpunten voor per wedstrijd", "st_gapg": "Doelpunten tegen per wedstrijd",
+    "st_wr": "Winstpercentage",
+    "q_rank": "Waar staat {name} in de stand?",
+    "a_rank": "{name} staat op de {rk} plaats in de {lg} met {pts} uit {gp} ({w}, {d}, {l}), {gf} en {ga}.",
+    "form_last1": "In de laatste bekende wedstrijd", "form_lastn": "In de laatste {n} bekende wedstrijden",
+    "form_txt": "{deb} heeft {name} {w}, {d} en {l}, met {gf} en {ga}.",
+    "form_legend": "W = winst, G = gelijkspel, V = verlies. Van oud naar recent.",
+    "q_form": "Is {name} in goede vorm?", "R_W": "W", "R_D": "G", "R_L": "V",
+    "s_rank": "{name} staat op de {rk} plaats in de {lg}{of} met {pts} uit {gp}, oftewel {ppg} punten per wedstrijd.{band}",
+    "s_of": " van {n} teams", "s_top": " De club staat in de bovenste regionen van de stand.",
+    "s_bot": " De club staat in de onderste regionen van de stand.", "s_mid": " De club staat in de middenmoot.",
+    "s_gap": "{name} staat {gap} achter op de koploper van de {lg}.", "s_gap0": "{name} staat gelijk in punten met de koploper van de {lg}.",
+    "q_gap": "Hoeveel punten staat {name} achter op de koploper?",
+    "s_lead": "{name} voert de {lg} aan met {gap} voorsprong op de naaste achtervolger.",
+    "s_gfga": "Met {gfm} doelpunten voor en {gam} tegen per wedstrijd heeft {name} {att} en {dfn}.",
+    "att_hi": "een zeer productieve aanval", "att_lo": "een aanval in moeilijkheden", "att_mid": "een gemiddelde aanval",
+    "def_hi": "een solide defensie", "def_lo": "een kwetsbare defensie", "def_mid": "een gemiddelde defensie",
+    "s_top_sc": "{p} scoorde {g} van de {gf} doelpunten van de club, oftewel {pct}% van de aanvallende productie.",
+    "more_lg": "{lg}: uitslagen en stand", "more_tv": "Voetbal op tv: tv-gids", "more_today": "Wedstrijden van vandaag",
+    "more_stand": "Standen", "more_radio": "Voetbalradio live",
+    "bt_link": "Topscorers: {lg}",
+    "idx_club_h1": "Voetbalclubs: uitslagen, volgende wedstrijd en speelschema",
+    "idx_club_title": "Voetbalclubs: uitslagen, volgende wedstrijd en speelschema | FootLive Pro",
+    "idx_club_desc": "Uitslagen, volgende wedstrijd, speelschema en topscorers van {n} grote voetbalclubs. Gratis op FootLive Pro.",
+    "idx_club_p": "FootLive Pro volgt {n} grote clubs wereldwijd. Kies een club voor de volgende wedstrijd, de laatste uitslagen, het speelschema en de topscorers.",
+    "idx_club_see": "Zie ook: topscorerslijsten per competitie",
+    "sc_h1": "Topscorers {name}: stand van de topscorers",
+    "sc_title": "Topscorers {name}: stand van de topscorers | FootLive Pro",
+    "sc_desc": "Topscorers {name}: ranglijst met het aantal doelpunten per speler{top}. Automatisch bijgewerkt op FootLive Pro.",
+    "sc_desc_top": ". {p} staat bovenaan met {g}",
+    "sc_p": "Ranglijst van de topscorers van {name} met het aantal doelpunten per speler, automatisch bijgewerkt. {ans}",
+    "sc_ans": "{p}{t} staat bovenaan de topscorerslijst van {name} met {g}.",
+    "sc_ans_none": "De topscorerslijst van {name} wordt bijgewerkt zodra de statistieken beschikbaar zijn.",
+    "sc_q1": "Wie is de topscorer van {name}?",
+    "sc_q2": "Hoe wordt de topscorerslijst berekend?",
+    "sc_a2": "De ranglijst telt de doelpunten die elke speler in de competitie maakte, op basis van statistieken van ESPN. Bij gelijke stand beslist het aantal assists.",
+    "sc_cta": "▶ Live bekijken in de app", "sc_na": "Ranglijst momenteel niet beschikbaar.",
+    "sc_others": "Andere topscorerslijsten", "sc_ld": "Topscorers {name}", "sc_item": "{p}: {g}",
+    "idx_sc_h1": "Topscorers: ranglijst per competitie",
+    "idx_sc_title": "Topscorers: ranglijst per competitie | FootLive Pro",
+    "idx_sc_desc": "Topscorerslijsten van de Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Champions League en meer. Gratis op FootLive Pro.",
+    "idx_sc_p": "De topscorers van elke competitie en elk Europees toernooi, met het aantal doelpunten, automatisch bijgewerkt.",
+    "idx_sc_see": "Zie ook: uitslagen en speelschema van de grootste clubs",
+    "lang_label": "Taal",
+}
+
+S["de"] = {
+    "home": "Startseite", "nav_scores": "Ergebnisse", "nav_clubs": "Vereine", "nav_scorers": "Torjäger",
+    "brand": "⚽ FootLive Pro", "legal": "Impressum", "privacy": "Datenschutz", "contact": "Kontakt",
+    "updated": "Seite aktualisiert am {d}. {m} {y} um {t} Uhr ({tz}).", "tz": "deutsche Zeit",
+    "nav_aria": "Navigation",
+    "live_tag": "● LIVE", "postponed": "Verschoben",
+    "club_h1": "{flag} {name}: Ergebnisse, nächstes Spiel und Spielplan",
+    "club_title": "{name}: Ergebnisse, nächstes Spiel und Spielplan | FootLive Pro",
+    "club_desc": "{name}: nächstes Spiel, letzte Ergebnisse, Spielplan{sc}. Live-Ergebnisse auf FootLive Pro.",
+    "and_scorers": " und Torjäger", "and_scorers_intro": " und seine Torjäger",
+    "club_intro": "{name} ({country}) spielt in der {league}. Finde das nächste Spiel, die letzten Ergebnisse, den Spielplan{sc}, automatisch aktualisiert von FootLive Pro. {nxt}",
+    "box_live": "Jetzt live", "box_next": "Nächstes Spiel",
+    "box_none": "Kein Spiel in den nächsten Tagen angekündigt", "box_none2": "Der Spielplan wird automatisch aktualisiert.",
+    "at_tz": " um {t} Uhr ({tz})", "in_progress": " (läuft)", "in_lg": ", in der {lg}",
+    "next_line": "{home} – {away} am {day}{when}{lg}",
+    "q_next": "Wann spielt {name}?",
+    "a_next": "Das nächste Spiel von {name}: {nxt}.",
+    "a_next_none": "Derzeit ist kein Spiel von {name} angekündigt; der Spielplan wird mehrmals täglich aktualisiert.",
+    "q_last": "Was war das letzte Ergebnis von {name}?",
+    "a_last": "Letztes Ergebnis von {name}: {m}{lg}, am {day}.",
+    "a_last_none": "Derzeit ist kein aktuelles Ergebnis von {name} verfügbar.",
+    "q_where": "Wo kann man {name} live sehen?",
+    "a_where": "Verfolge den Live-Spielstand von {name} auf FootLive Pro. Die Sender, die die heutigen Spiele übertragen, stehen auf der Seite TV-Programm.",
+    "q_top": "Wer ist der beste Torschütze von {name}?",
+    "a_top": "{p} ist in dieser Saison mit {g} der beste Torschütze von {name} in der {lg}.",
+    "lg_default": "Liga",
+    "cta_club": "▶ {name} live verfolgen",
+    "h_next": "Nächste Spiele", "h_last": "Letzte Ergebnisse", "h_faq": "Häufige Fragen",
+    "h_form": "Aktuelle Form von {name}", "h_stats": "Statistiken von {name} · {lg}",
+    "h_season": "Saisonbilanz von {name}", "h_scorers_club": "Torjäger von {name}",
+    "h_others": "Weitere Vereine · {lg}", "h_more": "Mehr entdecken",
+    "th_stat": "Statistik", "th_val": "Wert", "th_player": "Spieler", "th_team": "Team",
+    "th_mp": "Spiele", "th_ast": "Vorlagen", "th_goals": "Tore",
+    "st_rank": "Tabellenplatz", "st_gp": "Spiele", "st_w": "Siege", "st_d": "Unentschieden", "st_l": "Niederlagen",
+    "st_gf": "Erzielte Tore", "st_ga": "Gegentore", "st_gd": "Tordifferenz", "st_pts": "Punkte",
+    "st_ppg": "Punkte pro Spiel", "st_gfpg": "Erzielte Tore pro Spiel", "st_gapg": "Gegentore pro Spiel",
+    "st_wr": "Siegquote",
+    "q_rank": "Wo steht {name} in der Tabelle?",
+    "a_rank": "{name} steht in der {lg} auf Platz {rk} mit {pts} aus {gp} ({w}, {d}, {l}), {gf} und {ga}.",
+    "form_last1": "Im letzten bekannten Spiel", "form_lastn": "In den letzten {n} bekannten Spielen",
+    "form_txt": "{deb} verbucht {name} {w}, {d} und {l}; Torbilanz: {gf} und {ga}.",
+    "form_legend": "S = Sieg, U = Unentschieden, N = Niederlage. Vom ältesten zum neuesten Spiel.",
+    "q_form": "Ist {name} in guter Form?", "R_W": "S", "R_D": "U", "R_L": "N",
+    "s_rank": "{name} steht in der {lg}{of} auf Platz {rk} mit {pts} aus {gp}, also {ppg} Punkten pro Spiel.{band}",
+    "s_of": " von {n} Teams", "s_top": " Der Verein liegt im oberen Tabellendrittel.",
+    "s_bot": " Der Verein liegt im unteren Tabellendrittel.", "s_mid": " Der Verein liegt im Tabellenmittelfeld.",
+    "s_gap": "{name} liegt {gap} hinter dem Tabellenführer der {lg}.", "s_gap0": "{name} ist punktgleich mit dem Tabellenführer der {lg}.",
+    "q_gap": "Wie viele Punkte liegt {name} hinter dem Tabellenführer?",
+    "s_lead": "{name} führt die {lg} mit {gap} Vorsprung auf den ersten Verfolger an.",
+    "s_gfga": "Mit {gfm} erzielten Toren und {gam} Gegentoren pro Spiel hat {name} {att} und {dfn}.",
+    "att_hi": "einen sehr torgefährlichen Angriff", "att_lo": "einen Angriff in Schwierigkeiten", "att_mid": "einen durchschnittlichen Angriff",
+    "def_hi": "eine stabile Abwehr", "def_lo": "eine anfällige Abwehr", "def_mid": "eine durchschnittliche Abwehr",
+    "s_top_sc": "{p} erzielte {g} der {gf} Tore des Vereins, also {pct} % der Offensivproduktion.",
+    "more_lg": "{lg}: Ergebnisse und Tabelle", "more_tv": "Fußball im TV: Programm", "more_today": "Spiele heute",
+    "more_stand": "Tabellen", "more_radio": "Fußballradio live",
+    "bt_link": "Torjägerliste: {lg}",
+    "idx_club_h1": "Fußballvereine: Ergebnisse, nächstes Spiel und Spielplan",
+    "idx_club_title": "Fußballvereine: Ergebnisse, nächstes Spiel und Spielplan | FootLive Pro",
+    "idx_club_desc": "Ergebnisse, nächstes Spiel, Spielplan und Torjäger von {n} großen Fußballvereinen. Kostenlos auf FootLive Pro.",
+    "idx_club_p": "FootLive Pro verfolgt {n} große Vereine weltweit. Wähle einen Verein, um das nächste Spiel, die letzten Ergebnisse, den Spielplan und die Torjäger zu sehen.",
+    "idx_club_see": "Siehe auch: Torjägerlisten nach Wettbewerb",
+    "sc_h1": "Torjäger {name}: Torjägerliste",
+    "sc_title": "Torjäger {name}: Torjägerliste | FootLive Pro",
+    "sc_desc": "Torjäger {name}: Rangliste mit der Anzahl der Tore pro Spieler{top}. Automatisch aktualisiert auf FootLive Pro.",
+    "sc_desc_top": ". {p} führt mit {g}",
+    "sc_p": "Rangliste der Torjäger von {name} mit der Anzahl der Tore pro Spieler, automatisch aktualisiert. {ans}",
+    "sc_ans": "{p}{t} führt die Torjägerliste von {name} mit {g} an.",
+    "sc_ans_none": "Die Torjägerliste von {name} wird aktualisiert, sobald Statistiken vorliegen.",
+    "sc_q1": "Wer ist der beste Torschütze von {name}?",
+    "sc_q2": "Wie wird die Torjägerliste berechnet?",
+    "sc_a2": "Die Rangliste zählt die Tore jedes Spielers im Wettbewerb, basierend auf den von ESPN veröffentlichten Statistiken. Bei Gleichstand entscheidet die Zahl der Vorlagen.",
+    "sc_cta": "▶ Live in der App ansehen", "sc_na": "Rangliste derzeit nicht verfügbar.",
+    "sc_others": "Weitere Torjägerlisten", "sc_ld": "Torjäger {name}", "sc_item": "{p}: {g}",
+    "idx_sc_h1": "Torjäger: Ranglisten nach Wettbewerb",
+    "idx_sc_title": "Torjäger: Ranglisten nach Wettbewerb | FootLive Pro",
+    "idx_sc_desc": "Torjägerlisten der Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Champions League und mehr. Kostenlos auf FootLive Pro.",
+    "idx_sc_p": "Die Torjäger jeder Liga und jedes europäischen Wettbewerbs, mit der Anzahl der Tore, automatisch aktualisiert.",
+    "idx_sc_see": "Siehe auch: Ergebnisse und Spielplan der größten Vereine",
+    "lang_label": "Sprache",
+}

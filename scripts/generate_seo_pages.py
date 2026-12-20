@@ -4,8 +4,8 @@ FootLive Pro : génère des pages statiques (vraies URLs .html) pour le SEO.
 
   clubs/index.html, clubs/<club>.html        -> prochain match, résultats, buteurs du club
   buteurs/index.html, buteurs/<compet>.html  -> classement des buteurs par compétition
-  ar/clubs/..., ar/buteurs/...               -> mêmes pages en arabe (RTL, heure du Maroc)
-  en/clubs/..., en/buteurs/...               -> mêmes pages en anglais (heure du Royaume-Uni)
+  ar/, en/, es/, it/, nl/, de/ + clubs/... et buteurs/...  -> mêmes pages dans les 6 autres langues
+                                                (arabe en RTL ; chaque langue à l'heure de son pays)
   sitemap-seo.xml                            -> à soumettre dans Google Search Console (avec hreflang)
 
 Les textes et noms traduits sont dans scripts/seo_i18n.py.
@@ -415,7 +415,7 @@ def stats_html(L, c, st, league):
             (tx(L, "st_ppg"), f2(pts / gp) if pts is not None else ""),
             (tx(L, "st_gfpg"), f2(gf / gp) if gf is not None else ""),
             (tx(L, "st_gapg"), f2(ga / gp) if ga is not None else ""),
-            (tx(L, "st_wr"), (f"{round(w / gp * 100)} %" if L == "fr" else f"{round(w / gp * 100)}%") if w is not None else "")]
+            (tx(L, "st_wr"), (f"{round(w / gp * 100)} %" if L in ("fr", "de") else f"{round(w / gp * 100)}%") if w is not None else "")]
     rows = [r for r in rows if r[1] != ""]
     lgn = lg_en_ar_name(L, league) if league else ln(L, c["league"])
     html_ = (f"<h2>{e(tx(L, 'h_stats', name=name, lg=lgn))}</h2><table><thead><tr><th>{e(tx(L, 'th_stat'))}</th><th>{e(tx(L, 'th_val'))}</th></tr></thead><tbody>"
@@ -476,6 +476,7 @@ def page(L, title, desc, rel, body, ld, noindex=False):
     alts += f'<link rel="alternate" hreflang="x-default" href="{url_of("fr", rel)}">\n'
     sw = "".join(f'<a href="{I.PREFIX[x]}{rel}" hreflang="{x}" lang="{x}"' + (' aria-current="page"' if x == L else "") + f">{I.LANG_LABEL[x]}</a>" for x in I.LANGS)
     px = I.PREFIX[L]
+    lpx = px if L in ("ar", "en") else ""   # pages légales traduites seulement en ar / en : les autres langues pointent vers le français
     direction = ' dir="rtl"' if L == "ar" else ""
     others = "".join(f'<meta property="og:locale:alternate" content="{I.OG_LOCALE[x]}">' for x in I.LANGS if x != L)
     return f"""<!DOCTYPE html>
@@ -501,7 +502,7 @@ def page(L, title, desc, rel, body, ld, noindex=False):
 <main class="c">
 {body}
 </main>
-<footer><div class="c"><a href="{px}/mentions-legales.html">{e(tx(L, 'legal'))}</a><a href="{px}/confidentialite.html">{e(tx(L, 'privacy'))}</a><a href="{px}/contact.html">{e(tx(L, 'contact'))}</a>
+<footer><div class="c"><a href="{lpx}/mentions-legales.html">{e(tx(L, 'legal'))}</a><a href="{lpx}/confidentialite.html">{e(tx(L, 'privacy'))}</a><a href="{lpx}/contact.html">{e(tx(L, 'contact'))}</a>
 <p>FootLive Pro © {now.year} — {ts}</p></div></footer>
 <script src="/radio-lite.js" async></script>
 </body></html>
@@ -849,7 +850,7 @@ def main():
     # --- sitemap (avec les versions linguistiques de chaque page)
     today = datetime.now(PARIS).strftime("%Y-%m-%d")
     pages_fr = ["/clubs/", "/buteurs/"] + [f"/{p}" for p in written
-                                          if not p.startswith(("ar/", "en/")) and p not in ("clubs/index.html", "buteurs/index.html")
+                                          if not p.startswith(tuple(I.PREFIX[x].lstrip("/") + "/" for x in langs if x != "fr")) and p not in ("clubs/index.html", "buteurs/index.html")
                                           and p not in empty]
     urls = []
     for rel in pages_fr:
