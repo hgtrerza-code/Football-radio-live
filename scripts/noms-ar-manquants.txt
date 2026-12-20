@@ -60,7 +60,6 @@ Guayaquil City FC
 Guiseley
 HSV Hoek
 Hammarby IF
-Hapoel Be'er
 Henan
 Huracán
 IF Brommapojkarna
@@ -70,7 +69,6 @@ IK Sirius
 Independiente Rivadavia
 Independiente Santa Fe
 Internacional de Bogotá
-Jagiellonia Bialystok
 Jaguares de Córdoba
 Jeonbuk Hyundai Motors
 Johor Darul Ta'zim
@@ -93,7 +91,6 @@ Melgar
 Metaloglobus
 Minnesota United FC
 Mjällby AIF
-NK Celje
 Nacional Potosí
 Necaxa
 Newcastle Jets
@@ -115,7 +112,6 @@ Real Ávila
 Reipertswiller
 Remo
 Reus FC Reddis
-Riga FC
 Riviera
 Rodez Aveyron
 Royal Charleroi SC
@@ -139,7 +135,6 @@ Sønderjyske Fodbold
 Talleres (Córdoba)
 Tianjin Jinmen Tiger
 Tigre
-Torreense
 UTA Arad
 Unirea Slobozia
 Universitatea Cluj
