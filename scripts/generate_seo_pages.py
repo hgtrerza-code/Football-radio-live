@@ -32,6 +32,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seo_i18n as I  # noqa: E402
+import generate_match_pages as GM  # noqa: E402  (en-tête, logo, onglets et pied de page identiques à l'accueil)
 
 BASE = "https://www.footlivepro.com"
 ROOT = os.environ.get("SEO_ROOT", ".")
@@ -431,13 +432,10 @@ def stats_html(L, c, st, league):
 
 # ----------------------------------------------------------------------------- gabarit HTML
 CSS = """
-:root{--bg:#0a0f1e;--card:#111a2e;--bd:#1f2b45;--tx:#e8edf7;--mu:#93a1bd;--ac:#22c55e;--rd:#ef4444}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif}
+:root{--bg:#070b16;--card:#111a2e;--bd:#1f2b45;--tx:#e8edf7;--mu:#93a1bd;--ac:#22c55e;--rd:#ef4444}
+main{line-height:1.6}
 a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
 .c{max-width:860px;margin:0 auto;padding:0 16px}
-header{border-bottom:1px solid var(--bd);background:rgba(7,11,22,.8)}header .c{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
-.brand{font-weight:800;color:var(--tx);font-size:1.05rem}nav a{color:var(--mu);font-weight:700;font-size:.9rem;margin-inline-end:14px}nav a:hover{color:var(--ac)}
-.lang{margin-inline-start:auto;display:flex;gap:6px}.lang a{border:1px solid var(--bd);border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:700;color:var(--mu);margin:0}.lang a[aria-current]{background:var(--ac);color:#04210f;border-color:var(--ac)}
 h1{font-size:1.5rem;line-height:1.25;margin:1.4rem 0 .4rem}h2{font-size:1.1rem;margin:1.6rem 0 .6rem}h3{font-size:.95rem;margin:1rem 0 .2rem}
 p{margin:.4rem 0;color:var(--mu)}.crumbs{font-size:.8rem;color:var(--mu);margin-top:1rem}
 .next{background:linear-gradient(135deg,#0f2a1d,#11202f);border:1px solid rgba(34,197,94,.4);border-radius:16px;padding:14px 16px;margin:12px 0}
@@ -449,13 +447,15 @@ table{width:100%;border-collapse:collapse;background:var(--card);border:1px soli
 th,td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-size:.75rem;text-transform:uppercase}td.n,th.n{width:44px;text-align:center}td.g{font-weight:800;color:var(--ac)}tr:last-child td{border-bottom:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips a{border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;font-size:.82rem;padding:7px 12px;border-radius:999px}
 .cta{display:inline-block;background:var(--ac);color:#04210f;font-weight:800;padding:10px 16px;border-radius:12px;margin:10px 0}.cta:hover{text-decoration:none;filter:brightness(1.1)}
-footer{border-top:1px solid var(--bd);margin-top:2.5rem;padding:1rem 0 2rem;color:var(--mu);font-size:.82rem}footer a{color:var(--mu);margin-inline-end:14px}
+footer{border-top:1px solid var(--bd);margin-top:2.5rem;padding:1rem 0 2rem;color:var(--mu);font-size:.82rem;text-align:center}footer a{color:var(--mu);margin:0 7px}
+.lang-links{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:0 0 .8rem}.lang-links a{margin:0}.lang-links a[aria-current]{color:var(--ac);font-weight:700}
+.legal-links{margin:0 0 .6rem}
 .grp{font-weight:800;margin:1.2rem 0 .3rem}
 .frm{margin:6px 0 10px}.fb{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:8px;font-weight:800;margin-inline-end:6px;color:#04210f}.fb.V{background:#22c55e}.fb.N{background:#eab308}.fb.D{background:#ef4444;color:#fff}
 .pl{display:flex;align-items:center;gap:10px}.av{position:relative;width:40px;height:40px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#334155,#475569);color:#fff;font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center}
 .av::before{content:attr(data-i)}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1e293b}
-html[dir=rtl] body{font-family:-apple-system,"Segoe UI",Tahoma,Roboto,Arial,sans-serif}
-@media(max-width:560px){.m li{grid-template-columns:1fr auto}.m .d{grid-column:1/-1}.lang{margin-inline-start:0;width:100%}}
+html[dir=rtl] body{text-align:right}
+@media(max-width:560px){.m li{grid-template-columns:1fr auto}.m .d{grid-column:1/-1}}
 """
 
 TS_RE = re.compile(r"<!--TS-->.*?<!--/TS-->", re.S)
@@ -474,20 +474,23 @@ def page(L, title, desc, rel, body, ld, noindex=False):
     ts = "<!--TS-->" + tx(L, "updated", d=now.day, m=I.MONTHS[L][now.month - 1], y=now.year, t=f"{now:%H:%M}", tz=tx(L, "tz")) + "<!--/TS-->"
     alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{url_of(x, rel)}">\n' for x in I.LANGS)
     alts += f'<link rel="alternate" hreflang="x-default" href="{url_of("fr", rel)}">\n'
-    sw = "".join(f'<a href="{I.PREFIX[x]}{rel}" hreflang="{x}" lang="{x}"' + (' aria-current="page"' if x == L else "") + f">{I.LANG_LABEL[x]}</a>" for x in I.LANGS)
-    px = I.PREFIX[L]
-    lpx = px if L in ("ar", "en") else ""   # pages légales traduites seulement en ar / en : les autres langues pointent vers le français
-    direction = ' dir="rtl"' if L == "ar" else ""
+    alt_urls = {x: I.PREFIX[x] + rel for x in I.LANGS}   # sélecteur de langue de l'en-tête : même page dans chaque langue
+    direction = "rtl" if L == "ar" else "ltr"
     others = "".join(f'<meta property="og:locale:alternate" content="{I.OG_LOCALE[x]}">' for x in I.LANGS if x != L)
+    fontar = GM.FONT_AR if L == "ar" else ""
+    header = GM.header_html(L, alt_urls).replace('<a class="on" aria-current="page" ', "<a ", 1)   # aucun onglet « Matchs du jour » actif ici
+    footer = GM.footer_html(L, alt_urls).replace("</div></footer>", f"<p>{ts}</p></div></footer>", 1)
     return f"""<!DOCTYPE html>
-<html lang="{I.HTML_LANG[L]}"{direction}><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{I.HTML_LANG[L]}" dir="{direction}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 {alts}<meta name="robots" content="{ROBOTS}">
-<meta name="theme-color" content="#0a0f1e">
-<link rel="icon" href="/favicon.ico">
+<meta name="theme-color" content="#070b16">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2">
+<link rel="icon" href="/favicon.ico?v=2">
+<link rel="apple-touch-icon" href="/favicon-192x192.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="FootLive Pro">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
@@ -495,17 +498,18 @@ def page(L, title, desc, rel, body, ld, noindex=False):
 <meta property="og:locale" content="{I.OG_LOCALE[L]}">{others}
 <meta name="twitter:card" content="summary_large_image">
 {ld_json}
-<style>{CSS}</style></head><body>
-<header><div class="c"><a class="brand" href="{px}/">{tx(L, 'brand')}</a>
-<nav aria-label="{e(tx(L, 'nav_aria'))}"><a href="{px}/">{e(tx(L, 'nav_scores'))}</a><a href="{px}/clubs/">{e(tx(L, 'nav_clubs'))}</a><a href="{px}/buteurs/">{e(tx(L, 'nav_scorers'))}</a></nav>
-<nav class="lang" aria-label="{e(tx(L, 'lang_label'))}">{sw}</nav></div></header>
+<link rel="dns-prefetch" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="preload" as="style" onload="this.onload=null;if(matchMedia('(min-width:700px)').matches)this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/site-shell.css?v=6">
+{fontar}<style>{CSS}</style></head><body>
+{GM.shell_parts()[1]}
+{header}
 <main class="c">
 {body}
 </main>
-<footer><div class="c"><a href="{lpx}/mentions-legales.html">{e(tx(L, 'legal'))}</a><a href="{lpx}/confidentialite.html">{e(tx(L, 'privacy'))}</a><a href="{lpx}/contact.html">{e(tx(L, 'contact'))}</a>
-<p>FootLive Pro © {now.year} — {ts}</p></div></footer>
-<script src="/radio-lite.js" async></script>
-</body></html>
+{footer}</body></html>
 """
 
 
