@@ -97,6 +97,58 @@ def form_block(m, lang, today):
     return "".join(out)
 
 
+# Page /buteurs/ de la compétition (liée depuis chaque fiche match : maillage interne vers les classements de buteurs)
+BUT_PAGES = [
+    (r"^Ligue des champions$", "uefa.champions"), (r"^Ligue Europa$", "uefa.europa"), (r"^Ligue Conférence$", "uefa.europa.conf"),
+    (r"^Premier League$", "eng.1"), (r"^LaLiga$", "esp.1"), (r"^Serie A$", "ita.1"), (r"^Bundesliga$", "ger.1"),
+    (r"^Ligue 1$", "fra.1"), (r"^Liga Portugal$", "por.1"), (r"^Eredivisie$", "ned.1"), (r"botola", "mar.1"),
+]
+BUT_LABEL = {"fr": "Meilleurs buteurs – {lg}", "en": "Top scorers – {lg}", "es": "Máximos goleadores – {lg}",
+             "it": "Capocannonieri – {lg}", "nl": "Topscorers – {lg}", "de": "Torschützenliste – {lg}", "ar": "هدافو {lg}"}
+H2H_H = {"fr": "Confrontations directes {h} – {a}", "en": "{h} vs {a}: head-to-head", "es": "Enfrentamientos {h} – {a}",
+         "it": "Scontri diretti {h} – {a}", "nl": "Onderlinge duels {h} – {a}", "de": "Direkter Vergleich {h} – {a}", "ar": "المواجهات المباشرة {h} – {a}"}
+H2H_T = {"fr": "{w} a gagné {n} des {k} dernières confrontations connues, {l} a gagné {m} et {d} se sont terminées par un nul.",
+         "en": "{w} won {n} of the last {k} known meetings, {l} won {m} and {d} ended in a draw.",
+         "es": "{w} ganó {n} de los últimos {k} duelos conocidos, {l} ganó {m} y {d} acabaron en empate.",
+         "it": "{w} ha vinto {n} degli ultimi {k} scontri noti, {l} ne ha vinti {m} e {d} sono finiti in pareggio.",
+         "nl": "{w} won {n} van de laatste {k} bekende duels, {l} won er {m} en {d} eindigden in een gelijkspel.",
+         "de": "{w} gewann {n} der letzten {k} bekannten Duelle, {l} gewann {m} und {d} endeten unentschieden.",
+         "ar": "فاز {w} في {n} من آخر {k} مواجهات معروفة، وفاز {l} في {m}، وانتهت {d} بالتعادل."}
+
+
+def but_link(lg):
+    for rx, slug in BUT_PAGES:
+        if re.search(rx, lg or "", re.I) and os.path.exists(os.path.join("buteurs", slug + ".html")):
+            return f"/buteurs/{slug}.html"
+    return None
+
+
+def h2h_block(m, lang, today):
+    """Confrontations directes déjà jouées entre les deux équipes (registre) : bloc ajouté seulement s'il y en a au moins une."""
+    rows = [x for x in FORM_REG.values()
+            if x.get("state") == "post" and x["id"] != m["id"] and x["start"] < m["start"]
+            and {x["home"], x["away"]} == {m["home"], m["away"]} and x.get("h") is not None and x.get("a") is not None]
+    rows = sorted(rows, key=lambda x: x["start"], reverse=True)[:5]
+    if not rows:
+        return ""
+    wins = {m["home"]: 0, m["away"]: 0}
+    draws = 0
+    lis = ""
+    for x in rows:
+        if x["h"] == x["a"]:
+            draws += 1
+        else:
+            wins[x["home"] if x["h"] > x["a"] else x["away"]] += 1
+        d = datetime.fromisoformat(x["start"].replace("Z", "+00:00")).astimezone(PARIS)
+        lis += (f'<li><span><time datetime="{esc(x["start"])}">{d.strftime("%d/%m/%Y")}</time> '
+                f'<a href="{match_href(x, lang, today)}">{esc(ar_name(x["home"], lang))} {x["h"]}\u2013{x["a"]} {esc(ar_name(x["away"], lang))}</a></span>'
+                f'<small>{esc(x.get("lg") or "")}</small></li>')
+    first, second = sorted((m["home"], m["away"]), key=lambda n: -wins[n])
+    txt = H2H_T.get(lang, H2H_T["fr"]).format(w=ar_name(first, lang), n=wins[first], k=len(rows), l=ar_name(second, lang), m=wins[second], d=draws)
+    h = H2H_H.get(lang, H2H_H["fr"]).format(h=ar_name(m["home"], lang), a=ar_name(m["away"], lang))
+    return f'<h2>{esc(h)}</h2>' + (f'<p>{esc(txt)}</p>' if len(rows) > 1 else '') + f'<ul class="m">{lis}</ul>'
+
+
 def slugify(s):
     s = unicodedata.normalize("NFD", str(s))
     s = "".join(c for c in s if not unicodedata.combining(c)).lower()
@@ -621,6 +673,8 @@ def build_match(m, siblings, lang, today):
     rows = "".join(f"<tr><td>{esc(n)}</td><td dir=\"ltr\">{hhmm(start.astimezone(ZoneInfo(z)))}</td></tr>" for n, z in zip(t["zones"], ZONES))
     chips = []
     if cp: chips.append(f'<a href="{pre}/{cp}.html">{esc(t["c_comp"].format(lg=lg))}</a>')
+    bl = but_link(lgfr)
+    if bl: chips.append(f'<a href="{bl}">{esc(BUT_LABEL.get(lang, BUT_LABEL["fr"]).format(lg=lg))}</a>')
     if hl: chips.append(f'<a href="{hl}">{esc(t["c_club"].format(c=ar_name(home, lang)))}</a>')
     if al: chips.append(f'<a href="{al}">{esc(t["c_club"].format(c=ar_name(away, lang)))}</a>')
     chips += [f'<a href="{pre}/programme-tv.html">{esc(t["c_tv"])}</a>', f'<a href="{pre}/radio.html">{esc(t["c_radio"])}</a>',
@@ -658,6 +712,7 @@ def build_match(m, siblings, lang, today):
 <h2>{esc(t['h2_where'].format(**kwb))}</h2>
 <p>{t['p_where'].format(tv=pre + '/programme-tv.html', radio=pre + '/radio.html')}</p>
 {form_block(m, lang, today)}
+{h2h_block(m, lang, today)}
 <h2>{esc(t['h2_links'])}</h2>
 <div class="chips">{''.join(chips)}</div>
 {('<h2>' + esc(t['h2_others'].format(lg=lg)) + '</h2><ul class="m">' + sib + '</ul>') if sib else ''}
@@ -1080,7 +1135,7 @@ def main():
             open(os.path.join(match_dir(l), name + ".html"), "w", encoding="utf-8").write(fixlogo(page, l))
     for l in LANG_ORDER:               # pages orphelines (ex. ancien nom, match sorti de la fenêtre de traduction)
         for f in os.listdir(match_dir(l)):
-            if f.endswith(".html") and f not in keep[l]:
+            if f != os.path.basename(REG) and (not f.endswith(".html") or f not in keep[l]):   # inclut les fichiers parasites sans .html (ex. « 3 », « ... »)
                 os.remove(os.path.join(match_dir(l), f))
     json.dump(reg, open(REG, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 

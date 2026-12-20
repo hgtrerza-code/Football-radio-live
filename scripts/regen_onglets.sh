@@ -9,3 +9,4 @@ python3 scripts/internalize_js.py
 [ -f make_selections_page.py ] && python3 make_selections_page.py
 [ -f scripts/make_legal_pages.py ] && python3 scripts/make_legal_pages.py
 python3 scripts/externalize_js.py
+python3 scripts/externalize_css.py
