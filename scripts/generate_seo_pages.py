@@ -455,6 +455,7 @@ footer{border-top:1px solid var(--bd);margin-top:2.5rem;padding:1rem 0 2rem;colo
 .pl{display:flex;align-items:center;gap:10px}.av{position:relative;width:40px;height:40px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#334155,#475569);color:#fff;font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center}
 .av::before{content:attr(data-i)}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1e293b}
 html[dir=rtl] body{text-align:right}
+html.emb header,html.emb footer,html.emb #tabbar,html.emb .more-sheet{display:none!important}html.emb body{padding-bottom:0!important}
 @media(max-width:560px){.m li{grid-template-columns:1fr auto}.m .d{grid-column:1/-1}}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}.tw table{min-width:0}
 @media(max-width:700px){
@@ -509,6 +510,7 @@ def page(L, title, desc, rel, body, ld, noindex=False):
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="preload" as="style" onload="this.onload=null;if(matchMedia('(min-width:700px)').matches)this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/site-shell.css?v=6">
+<script>try{{if(self!==top)document.documentElement.classList.add('emb');parent.postMessage({{fl_url:location.pathname+location.search}},location.origin)}}catch(e){{document.documentElement.classList.add('emb')}}</script>
 {fontar}<style>{CSS}</style></head><body>
 {GM.shell_parts()[1]}
 {header}

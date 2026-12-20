@@ -378,7 +378,8 @@ h2.lgh{display:flex;align-items:center;gap:8px}h2.lgh img{flex:none;display:bloc
 footer{border-top:1px solid var(--bd);margin-top:2.5rem;padding:1rem 0 2rem;color:var(--mu);font-size:.82rem;text-align:center}footer a{color:var(--mu);margin:0 7px}
 .lang-links{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:0 0 .8rem}.lang-links a{margin:0}.lang-links a[aria-current]{color:var(--ac);font-weight:700}
 .legal-links{margin:0 0 .6rem}
-html[dir=rtl] body{text-align:right}"""
+html[dir=rtl] body{text-align:right}
+html.emb header,html.emb footer,html.emb #tabbar,html.emb .more-sheet{display:none!important}html.emb body{padding-bottom:0!important}"""
 
 FONT_AR = ('<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
            '<style id="font-ar">html[lang=ar] body,html[lang=ar] button,html[lang=ar] input{font-family:\'Cairo\',\'Inter\',sans-serif}</style>\n')
@@ -417,6 +418,7 @@ HEAD = """<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="preload" as="style" onload="this.onload=null;if(matchMedia('(min-width:700px)').matches)this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/site-shell.css?v=6">
+<script>try{{if(self!==top)document.documentElement.classList.add('emb');parent.postMessage({{fl_url:location.pathname+location.search}},location.origin)}}catch(e){{document.documentElement.classList.add('emb')}}</script>
 {fontar}<style>{css}</style></head><body>
 {flags}
 {header}
