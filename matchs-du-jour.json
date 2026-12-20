@@ -1,6 +1,6 @@
 {
  "date": "2026-12-20",
- "generated": "2026-12-20T15:40:32.598Z",
+ "generated": "2026-12-20T18:54:43.998Z",
  "extra": 49,
  "matches": [
   {
@@ -10,11 +10,11 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/23.png",
-   "state": "in",
-   "label": "81'",
+   "state": "post",
+   "label": "90'+5'",
    "home": "Brighton & Hove Albion",
    "away": "Ipswich Town",
-   "h": 3,
+   "h": 4,
    "a": 0,
    "venue": "American Express Stadium",
    "place": "Falmer, England"
@@ -26,8 +26,8 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/23.png",
-   "state": "in",
-   "label": "76'",
+   "state": "post",
+   "label": "90'+5'",
    "home": "Nottingham Forest",
    "away": "Everton",
    "h": 2,
@@ -42,11 +42,11 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/23.png",
-   "state": "in",
-   "label": "81'",
+   "state": "post",
+   "label": "90'+7'",
    "home": "Sunderland",
    "away": "Crystal Palace",
-   "h": 1,
+   "h": 2,
    "a": 2,
    "venue": "Stadium of Light",
    "place": "Sunderland, England"
@@ -58,12 +58,12 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/23.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+5'",
    "home": "Arsenal",
    "away": "Manchester United",
-   "h": 0,
-   "a": 0,
+   "h": 3,
+   "a": 2,
    "venue": "Emirates Stadium",
    "place": "London, England"
   },
@@ -90,12 +90,12 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/15.png",
-   "state": "in",
-   "label": "25'",
+   "state": "post",
+   "label": "90'+3'",
    "home": "Celta Vigo",
    "away": "Atlético Madrid",
    "h": 0,
-   "a": 0,
+   "a": 2,
    "venue": "Balaidos",
    "place": "Vigo, Spain"
   },
@@ -106,11 +106,11 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/15.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "in",
+   "label": "67'",
    "home": "Alavés",
    "away": "Elche",
-   "h": 0,
+   "h": 1,
    "a": 0,
    "venue": "Mendizorrotza",
    "place": "Vitoria-Gasteiz, Spain"
@@ -122,8 +122,8 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/15.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "in",
+   "label": "63'",
    "home": "Getafe",
    "away": "Levante",
    "h": 0,
@@ -170,8 +170,8 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/12.png",
-   "state": "in",
-   "label": "80'",
+   "state": "post",
+   "label": "90'+6'",
    "home": "Torino",
    "away": "Cagliari",
    "h": 1,
@@ -186,8 +186,8 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/12.png",
-   "state": "in",
-   "label": "82'",
+   "state": "post",
+   "label": "90'+5'",
    "home": "Venezia",
    "away": "Monza",
    "h": 1,
@@ -202,12 +202,12 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/12.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+5'",
    "home": "Genoa",
    "away": "Udinese",
    "h": 0,
-   "a": 0,
+   "a": 2,
    "venue": "Stadio Luigi Ferraris",
    "place": "Genova, Italy"
   },
@@ -234,11 +234,11 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/10.png",
-   "state": "in",
-   "label": "50'",
+   "state": "post",
+   "label": "90'+6'",
    "home": "SC Freiburg",
    "away": "VfB Stuttgart",
-   "h": 1,
+   "h": 2,
    "a": 1,
    "venue": "Europa-Park Stadion",
    "place": "Freiburg im Breisgau, Germany"
@@ -250,12 +250,12 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/10.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+4'",
    "home": "1. FC Union Berlin",
    "away": "TSG Hoffenheim",
-   "h": 0,
-   "a": 0,
+   "h": 1,
+   "a": 5,
    "venue": "Stadion An der Alten Försterei",
    "place": "Berlin, Germany"
   },
@@ -266,8 +266,8 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/10.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "in",
+   "label": "25'",
    "home": "Schalke 04",
    "away": "Borussia Mönchengladbach",
    "h": 0,
@@ -282,11 +282,11 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/3472.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/3696.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/14.png",
-   "state": "in",
-   "label": "9'",
+   "state": "post",
+   "label": "90'+5'",
    "home": "C.D. Nacional",
    "away": "Moreirense",
-   "h": 0,
+   "h": 1,
    "a": 1,
    "venue": "Estádio da Madeira",
    "place": "Funchal, Portugal"
@@ -298,12 +298,12 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/21610.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/552.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/14.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "in",
+   "label": "45'+2'",
    "home": "Estrela",
    "away": "Maritimo",
    "h": 0,
-   "a": 0,
+   "a": 1,
    "venue": "Estádio José Gomes",
    "place": "Amadora, Portugal"
   },
@@ -378,8 +378,8 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/3706.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/11.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+5'",
    "home": "Go Ahead Eagles",
    "away": "Ajax Amsterdam",
    "h": 0,
@@ -426,12 +426,12 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/936.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/5786.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/6.png",
-   "state": "in",
-   "label": "39'",
+   "state": "post",
+   "label": "90'",
    "home": "Sint-Truidense",
    "away": "KV Kortrijk",
-   "h": 2,
-   "a": 0,
+   "h": 5,
+   "a": 1,
    "venue": "Daio Wasabi Stayen Stadium",
    "place": "Sint-Truiden, Belgium"
   },
@@ -442,12 +442,12 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/5807.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/6.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "in",
+   "label": "63'",
    "home": "Union St.-Gilloise",
    "away": "Club Brugge",
-   "h": 0,
-   "a": 0,
+   "h": 2,
+   "a": 1,
    "venue": "Stade Joseph Marien",
    "place": "Saint-Gilles, Brussels, Belgium"
   },
@@ -458,11 +458,11 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/606.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/3611.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/6.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "in",
+   "label": "38'",
    "home": "KVC Westerlo",
    "away": "KAA Gent",
-   "h": 0,
+   "h": 2,
    "a": 0,
    "venue": "Het Kuipje",
    "place": "Westerlo, Belgium"
@@ -506,11 +506,11 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/7656.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/18.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+3'",
    "home": "Besiktas",
    "away": "Caykur Rizespor",
-   "h": 0,
+   "h": 3,
    "a": 0,
    "venue": "Vodafone Park",
    "place": "Istanbul, Türkiye"
@@ -538,8 +538,8 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/245.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/92.png",
    "ll": "http://a.espncdn.com/i/leaguelogos/soccer/500/107.png",
-   "state": "in",
-   "label": "24'",
+   "state": "post",
+   "label": "90'+9'",
    "home": "Tenerife",
    "away": "Real Oviedo",
    "h": 0,
@@ -554,11 +554,11 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/20179.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/3842.png",
    "ll": "http://a.espncdn.com/i/leaguelogos/soccer/500/107.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "in",
+   "label": "65'",
    "home": "FC Andorra",
    "away": "Cádiz",
-   "h": 0,
+   "h": 1,
    "a": 0,
    "venue": "Estadi de la FAF d'Encamp",
    "place": "Encamp, Andorra"
@@ -570,11 +570,11 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/3788.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/17534.png",
    "ll": "http://a.espncdn.com/i/leaguelogos/soccer/500/107.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "in",
+   "label": "67'",
    "home": "Sporting Gijón",
    "away": "Leganés",
-   "h": 0,
+   "h": 2,
    "a": 0,
    "venue": "Estadio El Molinón-Enrique Castro \"Quini\"",
    "place": "Gijón, Spain"
@@ -602,8 +602,8 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/3257.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/3345.png",
    "ll": "http://a.espncdn.com/i/leaguelogos/soccer/500/99.png",
-   "state": "in",
-   "label": "83'",
+   "state": "post",
+   "label": "90'+5'",
    "home": "Catanzaro",
    "away": "Arezzo",
    "h": 1,
@@ -618,11 +618,11 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/2923.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/11137.png",
    "ll": "http://a.espncdn.com/i/leaguelogos/soccer/500/99.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+2'",
    "home": "Palermo",
    "away": "Virtus Entella",
-   "h": 0,
+   "h": 5,
    "a": 0,
    "venue": "Stadio Renzo Barbera",
    "place": "Palermo, Italy"
@@ -697,8 +697,8 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/167.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/3267.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/182.png",
-   "state": "in",
-   "label": "90'+5'",
+   "state": "post",
+   "label": "95'",
    "home": "Lyon",
    "away": "AS Nancy Lorraine",
    "h": 2,
@@ -713,8 +713,8 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/6851.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/272.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/182.png",
-   "state": "in",
-   "label": "90'+6'",
+   "state": "post",
+   "label": "90'+7'",
    "home": "Paris FC",
    "away": "Sochaux",
    "h": 2,
@@ -758,12 +758,12 @@
    "lg": "Coupe de France",
    "start": "2026-12-20T16:30Z",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/182.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+4'",
    "home": "Bressuire",
    "away": "Anglet Genets",
-   "h": 0,
-   "a": 0,
+   "h": 2,
+   "a": 3,
    "venue": "Stade Alain Metayer",
    "place": "Bressuire, France"
   },
@@ -773,12 +773,12 @@
    "start": "2026-12-20T16:30Z",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/7718.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/182.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+6'",
    "home": "FC Fleury 91",
    "away": "Concarneau",
-   "h": 0,
-   "a": 0,
+   "h": 1,
+   "a": 2,
    "venue": "Stade Robert Bobin",
    "place": "Bondoufle, France"
   },
@@ -787,12 +787,12 @@
    "lg": "Coupe de France",
    "start": "2026-12-20T16:30Z",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/182.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+4'",
    "home": "Pays de Saint-Omer",
    "away": "Racing Besancon",
-   "h": 0,
-   "a": 0,
+   "h": 1,
+   "a": 3,
    "venue": "Stade Gaston Bonnet",
    "place": "Saint-Omer, France"
   },
@@ -802,12 +802,12 @@
    "start": "2026-12-20T16:30Z",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/174.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/182.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'",
    "home": "Riviera",
    "away": "AS Monaco",
    "h": 0,
-   "a": 0,
+   "a": 6,
    "venue": "Stade Charles Ehrmann",
    "place": "Nice, France"
   },
@@ -817,11 +817,11 @@
    "start": "2026-12-20T16:30Z",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/11895.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/182.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+7'",
    "home": "US Marseille Endoume",
    "away": "Bourg-Peronnas",
-   "h": 0,
+   "h": 1,
    "a": 0,
    "venue": "Stade Malpasse",
    "place": "Marseille, France"
@@ -862,11 +862,11 @@
    "lid": "2391",
    "lg": "Football · Angola",
    "start": "2026-12-20T16:00Z",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+4'",
    "home": "Wiliete SC",
    "away": "FC Nouadhibou",
-   "h": 0,
+   "h": 1,
    "a": 0,
    "venue": "Estádio 11 de Novembro",
    "place": "Estádio 11 de Novembro, Angola"
@@ -955,12 +955,12 @@
    "lg": "Football · Cameroon",
    "start": "2026-12-20T16:00Z",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/7085.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+6'",
    "home": "Colombe Sportiv Du Dja Et Lobo",
    "away": "Orlando Pirates",
    "h": 0,
-   "a": 0,
+   "a": 1,
    "venue": "Stade Omnisport Ahmadou Ahidjo",
    "place": "Yaoundé, Cameroon"
   },
@@ -1002,12 +1002,12 @@
    "lg": "Football · Egypt",
    "start": "2026-12-20T16:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/10207.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+8'",
    "home": "Al Ahly",
    "away": "Raja Casablanca",
-   "h": 0,
-   "a": 0,
+   "h": 3,
+   "a": 1,
    "venue": "Cairo International Stadium",
    "place": "Cairo, Egypt"
   },
@@ -1066,8 +1066,8 @@
    "start": "2026-12-20T14:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/3887.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/642.png",
-   "state": "in",
-   "label": "79'",
+   "state": "post",
+   "label": "90'+6'",
    "home": "Wealdstone",
    "away": "Barrow",
    "h": 1,
@@ -1082,12 +1082,12 @@
    "start": "2026-12-20T16:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/322.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/632.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+4'",
    "home": "Carlisle United",
    "away": "Aldershot Town",
-   "h": 0,
-   "a": 0,
+   "h": 3,
+   "a": 2,
    "venue": "Brunton Park",
    "place": "Carlisle, England"
   },
@@ -1130,8 +1130,8 @@
    "start": "2026-12-20T14:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/19971.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/21037.png",
-   "state": "in",
-   "label": "84'",
+   "state": "post",
+   "label": "90'+4'",
    "home": "Liverpool",
    "away": "Crystal Palace",
    "h": 1,
@@ -1146,11 +1146,11 @@
    "start": "2026-12-20T14:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/19975.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/19968.png",
-   "state": "in",
-   "label": "82'",
+   "state": "post",
+   "label": "90'+6'",
    "home": "West Ham United",
    "away": "Birmingham City",
-   "h": 0,
+   "h": 1,
    "a": 2,
    "venue": "Victoria Road",
    "place": "Dagenham, England"
@@ -1162,8 +1162,8 @@
    "start": "2026-12-20T14:30Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/20061.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/20062.png",
-   "state": "in",
-   "label": "54'",
+   "state": "post",
+   "label": "90'+3'",
    "home": "Manchester United",
    "away": "Tottenham Hotspur",
    "h": 0,
@@ -1192,11 +1192,11 @@
    "start": "2026-12-20T15:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/435.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/11431.png",
-   "state": "in",
-   "label": "40'",
+   "state": "post",
+   "label": "90'+2'",
    "home": "Olympiacos",
    "away": "Panetolikos",
-   "h": 1,
+   "h": 4,
    "a": 0,
    "venue": "Georgios Karaiskakis Stadium",
    "place": "Piraeus, Greece"
@@ -1208,12 +1208,12 @@
    "start": "2026-12-20T15:30Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/2575.png",
-   "state": "in",
-   "label": "9'",
+   "state": "post",
+   "label": "90'+3'",
    "home": "Panathinaikos",
    "away": "Iraklis",
-   "h": 0,
-   "a": 0,
+   "h": 3,
+   "a": 1,
    "venue": "Athens Olympic Stadium",
    "place": "Athens, Greece"
   },
@@ -1224,11 +1224,11 @@
    "start": "2026-12-20T16:30Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/132429.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+3'",
    "home": "OFI Crete",
    "away": "Kalamata",
-   "h": 0,
+   "h": 1,
    "a": 0,
    "venue": "Pankritio Stadium",
    "place": "Crete, Greece"
@@ -1240,8 +1240,8 @@
    "start": "2026-12-20T17:30Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/11553.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "in",
+   "label": "64'",
    "home": "Aris",
    "away": "AEK Athens",
    "h": 0,
@@ -1315,8 +1315,8 @@
    "start": "2026-12-20T14:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/17998.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/17997.png",
-   "state": "in",
-   "label": "83'",
+   "state": "post",
+   "label": "90'+7'",
    "home": "Odisha FC",
    "away": "Kerala Blasters FC",
    "h": 0,
@@ -1329,12 +1329,12 @@
    "lid": "18000",
    "lg": "Football · Mali",
    "start": "2026-12-20T16:00Z",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+5'",
    "home": "Réal Bamako",
    "away": "Associação Black Bulls",
-   "h": 0,
-   "a": 0,
+   "h": 1,
+   "a": 3,
    "venue": "Stade du 26 Mars",
    "place": "Bamako, Mali"
   },
@@ -1377,11 +1377,11 @@
    "start": "2026-12-20T15:45Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/20796.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/21978.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+1'",
    "home": "Ajax Amsterdam",
    "away": "FC Utrecht",
-   "h": 0,
+   "h": 5,
    "a": 0,
    "venue": "Sportpark De Toekomst",
    "place": "Amsterdam-Duivendrecht, Netherlands"
@@ -1393,12 +1393,12 @@
    "start": "2026-12-20T15:45Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/20800.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/131428.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'+4'",
    "home": "Heerenveen",
    "away": "De Graafschap",
-   "h": 0,
-   "a": 0,
+   "h": 2,
+   "a": 3,
    "venue": "Sportpark Skoatterwald",
    "place": "Heerenveen, Netherlands"
   },
@@ -1441,12 +1441,12 @@
    "start": "2026-12-20T14:30Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/262.png",
-   "state": "in",
-   "label": "51'",
+   "state": "post",
+   "label": "90'+3'",
    "home": "Rangers",
    "away": "Heart of Midlothian",
-   "h": 2,
-   "a": 0,
+   "h": 4,
+   "a": 1,
    "venue": "Ibrox Stadium",
    "place": "Glasgow, Scotland"
   },
@@ -1610,5 +1610,931 @@
    "place": ""
   }
  ],
- "soon": []
+ "soon": [],
+ "yesterday": [
+  {
+   "id": "401874813",
+   "state": "post",
+   "h": 0,
+   "a": 3
+  },
+  {
+   "id": "401874973",
+   "state": "post",
+   "h": 4,
+   "a": 1
+  },
+  {
+   "id": "401875044",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401875481",
+   "state": "post",
+   "h": 0,
+   "a": 1
+  },
+  {
+   "id": "401875508",
+   "state": "post",
+   "h": 1,
+   "a": 2
+  },
+  {
+   "id": "401875510",
+   "state": "post",
+   "h": 0,
+   "a": 0
+  },
+  {
+   "id": "401875511",
+   "state": "post",
+   "h": 1,
+   "a": 3
+  },
+  {
+   "id": "401876077",
+   "state": "post",
+   "h": 2,
+   "a": 3
+  },
+  {
+   "id": "401877492",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401877493",
+   "state": "post",
+   "h": 2,
+   "a": 1
+  },
+  {
+   "id": "401877494",
+   "state": "post",
+   "h": 1,
+   "a": 0
+  },
+  {
+   "id": "401877497",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401877499",
+   "state": "post",
+   "h": 0,
+   "a": 4
+  },
+  {
+   "id": "401877500",
+   "state": "post",
+   "h": 4,
+   "a": 0
+  },
+  {
+   "id": "401877502",
+   "state": "post",
+   "h": 0,
+   "a": 0
+  },
+  {
+   "id": "401877503",
+   "state": "post",
+   "h": 2,
+   "a": 1
+  },
+  {
+   "id": "401878303",
+   "state": "post",
+   "h": 2,
+   "a": 2
+  },
+  {
+   "id": "401878305",
+   "state": "post",
+   "h": 2,
+   "a": 0
+  },
+  {
+   "id": "401878306",
+   "state": "post",
+   "h": 2,
+   "a": 2
+  },
+  {
+   "id": "401878307",
+   "state": "post",
+   "h": 1,
+   "a": 0
+  },
+  {
+   "id": "401878502",
+   "state": "post",
+   "h": 2,
+   "a": 1
+  },
+  {
+   "id": "401878504",
+   "state": "post",
+   "h": 2,
+   "a": 1
+  },
+  {
+   "id": "401878505",
+   "state": "post",
+   "h": 0,
+   "a": 2
+  },
+  {
+   "id": "401878506",
+   "state": "post",
+   "h": 0,
+   "a": 1
+  },
+  {
+   "id": "401878740",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401878911",
+   "state": "post",
+   "h": 3,
+   "a": 3
+  },
+  {
+   "id": "401878912",
+   "state": "post",
+   "h": 2,
+   "a": 3
+  },
+  {
+   "id": "401878913",
+   "state": "post",
+   "h": 3,
+   "a": 3
+  },
+  {
+   "id": "401878915",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401879199",
+   "state": "post",
+   "h": 2,
+   "a": 1
+  },
+  {
+   "id": "401879200",
+   "state": "post",
+   "h": 2,
+   "a": 1
+  },
+  {
+   "id": "401879201",
+   "state": "post",
+   "h": 3,
+   "a": 0
+  },
+  {
+   "id": "401879203",
+   "state": "post",
+   "h": 1,
+   "a": 4
+  },
+  {
+   "id": "401880050",
+   "state": "post",
+   "h": 0,
+   "a": 1
+  },
+  {
+   "id": "401880051",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401880052",
+   "state": "post",
+   "h": 2,
+   "a": 0
+  },
+  {
+   "id": "401880053",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401880054",
+   "state": "post",
+   "h": 2,
+   "a": 1
+  },
+  {
+   "id": "401880055",
+   "state": "post",
+   "h": 2,
+   "a": 2
+  },
+  {
+   "id": "401880056",
+   "state": "post",
+   "h": 0,
+   "a": 1
+  },
+  {
+   "id": "401880058",
+   "state": "post",
+   "h": 0,
+   "a": 1
+  },
+  {
+   "id": "401880059",
+   "state": "post",
+   "h": 0,
+   "a": 1
+  },
+  {
+   "id": "401880060",
+   "state": "post",
+   "h": 3,
+   "a": 4
+  },
+  {
+   "id": "401880061",
+   "state": "post",
+   "h": 0,
+   "a": 1
+  },
+  {
+   "id": "401880077",
+   "state": "post",
+   "h": 2,
+   "a": 1
+  },
+  {
+   "id": "401880079",
+   "state": "post",
+   "h": 3,
+   "a": 2
+  },
+  {
+   "id": "401880080",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401880081",
+   "state": "post",
+   "h": 3,
+   "a": 2
+  },
+  {
+   "id": "401880082",
+   "state": "post",
+   "h": 3,
+   "a": 1
+  },
+  {
+   "id": "401880083",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401880084",
+   "state": "post",
+   "h": 1,
+   "a": 0
+  },
+  {
+   "id": "401880085",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401880086",
+   "state": "post",
+   "h": 3,
+   "a": 3
+  },
+  {
+   "id": "401880087",
+   "state": "post",
+   "h": 1,
+   "a": 4
+  },
+  {
+   "id": "401880088",
+   "state": "post",
+   "h": 0,
+   "a": 2
+  },
+  {
+   "id": "401880701",
+   "state": "post",
+   "h": 4,
+   "a": 1
+  },
+  {
+   "id": "401881206",
+   "state": "post",
+   "h": 1,
+   "a": 2
+  },
+  {
+   "id": "401881207",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401881208",
+   "state": "post",
+   "h": 1,
+   "a": 0
+  },
+  {
+   "id": "401881209",
+   "state": "post",
+   "h": 3,
+   "a": 1
+  },
+  {
+   "id": "401881210",
+   "state": "post",
+   "h": 2,
+   "a": 2
+  },
+  {
+   "id": "401881211",
+   "state": "post",
+   "h": 0,
+   "a": 0
+  },
+  {
+   "id": "401881212",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401881213",
+   "state": "post",
+   "h": 1,
+   "a": 0
+  },
+  {
+   "id": "401881216",
+   "state": "post",
+   "h": 3,
+   "a": 1
+  },
+  {
+   "id": "401882127",
+   "state": "post",
+   "h": 1,
+   "a": 5
+  },
+  {
+   "id": "401882285",
+   "state": "post",
+   "h": 2,
+   "a": 2
+  },
+  {
+   "id": "401882757",
+   "state": "post",
+   "h": 0,
+   "a": 2
+  },
+  {
+   "id": "401882758",
+   "state": "post",
+   "h": 4,
+   "a": 0
+  },
+  {
+   "id": "401882760",
+   "state": "post",
+   "h": 1,
+   "a": 3
+  },
+  {
+   "id": "401882762",
+   "state": "post",
+   "h": 3,
+   "a": 0
+  },
+  {
+   "id": "401883082",
+   "state": "post",
+   "h": 2,
+   "a": 1
+  },
+  {
+   "id": "401883083",
+   "state": "post",
+   "h": 0,
+   "a": 2
+  },
+  {
+   "id": "401883084",
+   "state": "post",
+   "h": 3,
+   "a": 1
+  },
+  {
+   "id": "401883086",
+   "state": "post",
+   "h": 1,
+   "a": 3
+  },
+  {
+   "id": "401884692",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401884695",
+   "state": "post",
+   "h": 2,
+   "a": 2
+  },
+  {
+   "id": "401884696",
+   "state": "post",
+   "h": 3,
+   "a": 2
+  },
+  {
+   "id": "401884698",
+   "state": "post",
+   "h": 4,
+   "a": 1
+  },
+  {
+   "id": "401884699",
+   "state": "post",
+   "h": 2,
+   "a": 0
+  },
+  {
+   "id": "401885013",
+   "state": "post",
+   "h": 3,
+   "a": 4
+  },
+  {
+   "id": "401885014",
+   "state": "post",
+   "h": 2,
+   "a": 3
+  },
+  {
+   "id": "401885019",
+   "state": "post",
+   "h": 1,
+   "a": 4
+  },
+  {
+   "id": "401885020",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401885364",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401885366",
+   "state": "post",
+   "h": 0,
+   "a": 1
+  },
+  {
+   "id": "401885594",
+   "state": "post",
+   "h": 0,
+   "a": 1
+  },
+  {
+   "id": "401885596",
+   "state": "post",
+   "h": 5,
+   "a": 0
+  },
+  {
+   "id": "401885689",
+   "state": "post",
+   "h": 2,
+   "a": 0
+  },
+  {
+   "id": "401885690",
+   "state": "post",
+   "h": 0,
+   "a": 0
+  },
+  {
+   "id": "401888023",
+   "state": "post",
+   "h": 3,
+   "a": 5
+  },
+  {
+   "id": "401888216",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401888217",
+   "state": "post",
+   "h": 1,
+   "a": 0
+  },
+  {
+   "id": "401888218",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401889139",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401889140",
+   "state": "post",
+   "h": 1,
+   "a": 0
+  },
+  {
+   "id": "401889141",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401889142",
+   "state": "post",
+   "h": 1,
+   "a": 0
+  },
+  {
+   "id": "401889143",
+   "state": "post",
+   "h": 4,
+   "a": 2
+  },
+  {
+   "id": "401889144",
+   "state": "post",
+   "h": 1,
+   "a": 2
+  },
+  {
+   "id": "401889145",
+   "state": "post",
+   "h": 1,
+   "a": 3
+  },
+  {
+   "id": "401889412",
+   "state": "post",
+   "h": 2,
+   "a": 2
+  },
+  {
+   "id": "401892119",
+   "state": "post",
+   "h": 0,
+   "a": 0
+  },
+  {
+   "id": "401892120",
+   "state": "post",
+   "h": 0,
+   "a": 3
+  },
+  {
+   "id": "401896705",
+   "state": "post",
+   "h": 2,
+   "a": 1
+  },
+  {
+   "id": "401896706",
+   "state": "post",
+   "h": 2,
+   "a": 2
+  },
+  {
+   "id": "401896708",
+   "state": "post",
+   "h": 1,
+   "a": 2
+  },
+  {
+   "id": "401899481",
+   "state": "post",
+   "h": 2,
+   "a": 0
+  },
+  {
+   "id": "401899482",
+   "state": "post",
+   "h": 0,
+   "a": 1
+  },
+  {
+   "id": "401899483",
+   "state": "post",
+   "h": 1,
+   "a": 2
+  },
+  {
+   "id": "401899485",
+   "state": "post",
+   "h": 2,
+   "a": 0
+  },
+  {
+   "id": "401899487",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401899488",
+   "state": "post",
+   "h": 4,
+   "a": 1
+  },
+  {
+   "id": "401899489",
+   "state": "post",
+   "h": 0,
+   "a": 2
+  },
+  {
+   "id": "401901982",
+   "state": "post",
+   "h": 0,
+   "a": 2
+  },
+  {
+   "id": "401901983",
+   "state": "post",
+   "h": 0,
+   "a": 0
+  },
+  {
+   "id": "401902841",
+   "state": "post",
+   "h": 0,
+   "a": 1
+  },
+  {
+   "id": "401902844",
+   "state": "post",
+   "h": 1,
+   "a": 2
+  },
+  {
+   "id": "401913218",
+   "state": "post",
+   "h": 3,
+   "a": 0
+  },
+  {
+   "id": "401913219",
+   "state": "post",
+   "h": 1,
+   "a": 0
+  },
+  {
+   "id": "401913220",
+   "state": "post",
+   "h": 0,
+   "a": 1
+  },
+  {
+   "id": "401930667",
+   "state": "off",
+   "h": 0,
+   "a": 0
+  },
+  {
+   "id": "401930668",
+   "state": "post",
+   "h": 2,
+   "a": 2
+  },
+  {
+   "id": "401932098",
+   "state": "post",
+   "h": 1,
+   "a": 0
+  },
+  {
+   "id": "401932100",
+   "state": "post",
+   "h": 1,
+   "a": 0
+  },
+  {
+   "id": "401932116",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401932117",
+   "state": "post",
+   "h": 0,
+   "a": 5
+  },
+  {
+   "id": "401932149",
+   "state": "post",
+   "h": 4,
+   "a": 0
+  },
+  {
+   "id": "401932150",
+   "state": "post",
+   "h": 1,
+   "a": 0
+  },
+  {
+   "id": "401932152",
+   "state": "post",
+   "h": 3,
+   "a": 1
+  },
+  {
+   "id": "401932153",
+   "state": "post",
+   "h": 0,
+   "a": 1
+  },
+  {
+   "id": "401936049",
+   "state": "post",
+   "h": 3,
+   "a": 2
+  },
+  {
+   "id": "401936726",
+   "state": "post",
+   "h": 0,
+   "a": 1
+  },
+  {
+   "id": "401937514",
+   "state": "post",
+   "h": 8,
+   "a": 1
+  },
+  {
+   "id": "401937560",
+   "state": "post",
+   "h": 0,
+   "a": 7
+  },
+  {
+   "id": "401937561",
+   "state": "post",
+   "h": 4,
+   "a": 2
+  },
+  {
+   "id": "401937564",
+   "state": "post",
+   "h": 0,
+   "a": 0
+  },
+  {
+   "id": "401937567",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401937572",
+   "state": "post",
+   "h": 0,
+   "a": 1
+  },
+  {
+   "id": "401937575",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "401937576",
+   "state": "post",
+   "h": 0,
+   "a": 2
+  },
+  {
+   "id": "401937577",
+   "state": "post",
+   "h": 0,
+   "a": 6
+  },
+  {
+   "id": "401937582",
+   "state": "post",
+   "h": 1,
+   "a": 2
+  },
+  {
+   "id": "401937594",
+   "state": "post",
+   "h": 2,
+   "a": 1
+  },
+  {
+   "id": "401937595",
+   "state": "post",
+   "h": 4,
+   "a": 0
+  },
+  {
+   "id": "401937598",
+   "state": "post",
+   "h": 1,
+   "a": 0
+  },
+  {
+   "id": "401938815",
+   "state": "post",
+   "h": 3,
+   "a": 2
+  },
+  {
+   "id": "401938996",
+   "state": "post",
+   "h": 2,
+   "a": 0
+  },
+  {
+   "id": "401939213",
+   "state": "post",
+   "h": 2,
+   "a": 1
+  },
+  {
+   "id": "401939314",
+   "state": "pre",
+   "h": 0,
+   "a": 0
+  },
+  {
+   "id": "401939365",
+   "state": "pre",
+   "h": 0,
+   "a": 0
+  },
+  {
+   "id": "401939381",
+   "state": "post",
+   "h": 2,
+   "a": 0
+  },
+  {
+   "id": "401942556",
+   "state": "post",
+   "h": 0,
+   "a": 0
+  },
+  {
+   "id": "401945610",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  }
+ ]
 }
