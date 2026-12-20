@@ -7,7 +7,8 @@
 - [Scores en direct (accueil)](https://www.footlivepro.com/): scores en direct, résultats et heures des matchs des grandes compétitions.
 - [Radios](https://www.footlivepro.com/radio.html): radios foot et sport à écouter en direct, classées par compétition.
 - [Classements](https://www.footlivepro.com/classements.html): classements en direct des principaux championnats et de la Ligue des champions.
-- [Buteurs](https://www.footlivepro.com/buteurs/): meilleurs buteurs de chaque championnat et compétition, avec le nombre de buts.
+- [Buteurs](https://www.footlivepro.com/buteurs/): meilleurs buteurs de chaque championnat et compétition, avec le nombre de buts (aussi en arabe : https://www.footlivepro.com/ar/buteurs/ et en anglais : https://www.footlivepro.com/en/buteurs/).
+- [Clubs](https://www.footlivepro.com/clubs/): prochain match, résultats, calendrier et statistiques de plus de 100 grands clubs (aussi en arabe : https://www.footlivepro.com/ar/clubs/ et en anglais : https://www.footlivepro.com/en/clubs/).
 
 ## Matchs et programme
 
