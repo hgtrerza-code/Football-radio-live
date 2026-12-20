@@ -697,11 +697,12 @@ def build_match(m, siblings, lang, today):
 
     rows ="".join(f"<tr><td>{esc(n)}</td><td dir=\"ltr\">{hhmm(start.astimezone(ZoneInfo(z)))}</td></tr>" for n, z in zip(t["zones"], ZONES))
     chips = []
+    px_seo = pre if lang in ("ar", "en") else ""  # pages clubs / buteurs : traduites en arabe et en anglais (les autres langues renvoient vers le français)
     if cp: chips.append(f'<a href="{pre}/{cp}.html">{esc(t["c_comp"].format(lg=lg))}</a>')
     bl = but_link(lgfr)
-    if bl: chips.append(f'<a href="{bl}">{esc(BUT_LABEL.get(lang, BUT_LABEL["fr"]).format(lg=lg))}</a>')
-    if hl: chips.append(f'<a href="{hl}">{esc(t["c_club"].format(c=ar_name(home, lang)))}</a>')
-    if al: chips.append(f'<a href="{al}">{esc(t["c_club"].format(c=ar_name(away, lang)))}</a>')
+    if bl: chips.append(f'<a href="{px_seo}{bl}">{esc(BUT_LABEL.get(lang, BUT_LABEL["fr"]).format(lg=lg))}</a>')
+    if hl: chips.append(f'<a href="{px_seo}{hl}">{esc(t["c_club"].format(c=ar_name(home, lang)))}</a>')
+    if al: chips.append(f'<a href="{px_seo}{al}">{esc(t["c_club"].format(c=ar_name(away, lang)))}</a>')
     chips += [f'<a href="{pre}/programme-tv.html">{esc(t["c_tv"])}</a>', f'<a href="{pre}/radio.html">{esc(t["c_radio"])}</a>',
               f'<a href="{pre}/classements.html">{esc(t["c_table"])}</a>', f'<a href="{pre}/matchs-du-jour.html">{esc(t["c_all"])}</a>']
     sib = "".join(

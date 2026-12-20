@@ -4,7 +4,11 @@ FootLive Pro : génère des pages statiques (vraies URLs .html) pour le SEO.
 
   clubs/index.html, clubs/<club>.html        -> prochain match, résultats, buteurs du club
   buteurs/index.html, buteurs/<compet>.html  -> classement des buteurs par compétition
-  sitemap-seo.xml                            -> à soumettre dans Google Search Console
+  ar/clubs/..., ar/buteurs/...               -> mêmes pages en arabe (RTL, heure du Maroc)
+  en/clubs/..., en/buteurs/...               -> mêmes pages en anglais (heure du Royaume-Uni)
+  sitemap-seo.xml                            -> à soumettre dans Google Search Console (avec hreflang)
+
+Les textes et noms traduits sont dans scripts/seo_i18n.py.
 
 La liste des clubs (CLUBS) et des compétitions (LEAGUES) est lue directement dans index.html :
 ajouter un club dans index.html suffit, il aura sa page au prochain passage du script.
@@ -25,6 +29,9 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seo_i18n as I  # noqa: E402
 
 BASE = "https://www.footlivepro.com"
 ROOT = os.environ.get("SEO_ROOT", ".")
@@ -189,10 +196,20 @@ def load_matches(slug_names, days_back=10, days_fwd=14):
                 off=bool(re.search(r"postponed|cancel|suspend|abandon",
                                    (st.get("name") or "") + " " + (st.get("description") or ""), re.I)),
                 home=ht.get("displayName") or ht.get("name") or "", away=at.get("displayName") or at.get("name") or "",
-                hs=h.get("score"), as_=a.get("score"), hid=str(ht.get("id") or ""), aid=str(at.get("id") or ""),
+                hs=_score(h.get("score")), as_=_score(a.get("score")), hid=str(ht.get("id") or ""), aid=str(at.get("id") or ""),
                 slug=slug, lg=slug_names[slug],
             )
     return [m for m in seen.values() if m["start"] and first <= m["start"].date() <= last]
+
+
+def _score(v):
+    """Score ESPN (texte « 2 », parfois dict ou vide) -> entier, sinon None. Évite les comparaisons de texte et les erreurs de somme."""
+    if isinstance(v, dict):
+        v = v.get("value", v.get("displayValue"))
+    try:
+        return int(float(str(v).strip()))
+    except (TypeError, ValueError):
+        return None
 
 
 def club_matches(club, matches, lg_names, own=()):
@@ -349,7 +366,37 @@ def _n(st, k):
         return None
 
 
-def stats_html(c, st, league):
+# ----------------------------------------------------------------------------- textes et noms par langue
+def tx(L, key, **kw):
+    return I.S[L][key].format(**kw)
+
+
+def tz_of(L):
+    return ZoneInfo(I.TZNAME[L])
+
+
+def local(L, d):
+    return d.astimezone(tz_of(L))
+
+
+def cn(L, name):
+    return I.club_name(L, name, ROOT)
+
+
+def pn(L, name):
+    return I.player_name(L, name, ROOT)
+
+
+def ln(L, fr_name):
+    return I.league_name(L, fr_name)
+
+
+def lg_en_ar_name(L, league):
+    """Nom de compétition d'un dict league (clé « name » en français)."""
+    return ln(L, league["name"]) if league else ""
+
+
+def stats_html(L, c, st, league):
     """Tableau des statistiques de la saison du club (rang, bilan, buts, points par match)."""
     if not st:
         return "", None
@@ -358,24 +405,27 @@ def stats_html(c, st, league):
     if not gp:
         return "", None
     i = lambda v: "" if v is None else str(int(v))
-    f2 = lambda v: "" if v is None else f"{v:.2f}".replace(".", ",")
+    f2 = lambda v: "" if v is None else I.num(L, v)
     diff = (gf - ga) if gf is not None and ga is not None else None
-    rows = [("Classement", (("1er" if rk == 1 else f"{int(rk)}e") if rk else "")), ("Matchs joués", i(gp)), ("Victoires", i(w)), ("Nuls", i(d)), ("Défaites", i(l)),
-            ("Buts marqués", i(gf)), ("Buts encaissés", i(ga)),
-            ("Différence de buts", "" if diff is None else f"{int(diff):+d}"), ("Points", i(pts)),
-            ("Points par match", f2(pts / gp) if pts is not None else ""),
-            ("Buts marqués par match", f2(gf / gp) if gf is not None else ""),
-            ("Buts encaissés par match", f2(ga / gp) if ga is not None else ""),
-            ("Taux de victoire", f"{round(w / gp * 100)} %" if w is not None else "")]
+    name = cn(L, c["name"])
+    rows = [(tx(L, "st_rank"), (I.ordinal(L, rk).replace("المركز ", "") if L == "ar" and rk else I.ordinal(L, rk) if rk else "")),
+            (tx(L, "st_gp"), i(gp)), (tx(L, "st_w"), i(w)), (tx(L, "st_d"), i(d)), (tx(L, "st_l"), i(l)),
+            (tx(L, "st_gf"), i(gf)), (tx(L, "st_ga"), i(ga)),
+            (tx(L, "st_gd"), "" if diff is None else f"{int(diff):+d}"), (tx(L, "st_pts"), i(pts)),
+            (tx(L, "st_ppg"), f2(pts / gp) if pts is not None else ""),
+            (tx(L, "st_gfpg"), f2(gf / gp) if gf is not None else ""),
+            (tx(L, "st_gapg"), f2(ga / gp) if ga is not None else ""),
+            (tx(L, "st_wr"), (f"{round(w / gp * 100)} %" if L == "fr" else f"{round(w / gp * 100)}%") if w is not None else "")]
     rows = [r for r in rows if r[1] != ""]
-    lgn = league["name"] if league else c["league"]
-    html_ = (f"<h2>Statistiques de {e(c['name'])} · {e(lgn)}</h2><table><thead><tr><th>Statistique</th><th>Valeur</th></tr></thead><tbody>"
+    lgn = lg_en_ar_name(L, league) if league else ln(L, c["league"])
+    html_ = (f"<h2>{e(tx(L, 'h_stats', name=name, lg=lgn))}</h2><table><thead><tr><th>{e(tx(L, 'th_stat'))}</th><th>{e(tx(L, 'th_val'))}</th></tr></thead><tbody>"
              + "".join(f"<tr><td>{e(a)}</td><td class='g'>{e(b)}</td></tr>" for a, b in rows) + "</tbody></table>")
     faq = None
     if rk:
-        faq = (f"Où se classe {c['name']} ?",
-               f"{c['name']} est {'1er' if rk == 1 else str(int(rk)) + 'e'} de {lgn} avec {i(pts)} points en {i(gp)} matchs ({plural(int(w or 0), 'victoire', 'victoires')}, {plural(int(d or 0), 'nul', 'nuls')}, {plural(int(l or 0), 'défaite', 'défaites')}), "
-               f"{i(gf)} buts marqués et {i(ga)} encaissés.")
+        faq = (tx(L, "q_rank", name=name),
+               tx(L, "a_rank", name=name, rk=I.ordinal(L, rk), lg=lgn, pts=I.plural(L, pts or 0, "point"), gp=I.plural(L, gp, "match"),
+                  w=I.plural(L, w or 0, "win"), d=I.plural(L, d or 0, "draw"), l=I.plural(L, l or 0, "loss"),
+                  gf=I.plural(L, gf or 0, "gf"), ga=I.plural(L, ga or 0, "ga")))
     return html_, faq
 
 
@@ -386,7 +436,8 @@ CSS = """
 a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
 .c{max-width:860px;margin:0 auto;padding:0 16px}
 header{border-bottom:1px solid var(--bd);background:rgba(7,11,22,.8)}header .c{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
-.brand{font-weight:800;color:var(--tx);font-size:1.05rem}nav a{color:var(--mu);font-weight:700;font-size:.9rem;margin-right:14px}nav a:hover{color:var(--ac)}
+.brand{font-weight:800;color:var(--tx);font-size:1.05rem}nav a{color:var(--mu);font-weight:700;font-size:.9rem;margin-inline-end:14px}nav a:hover{color:var(--ac)}
+.lang{margin-inline-start:auto;display:flex;gap:6px}.lang a{border:1px solid var(--bd);border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:700;color:var(--mu);margin:0}.lang a[aria-current]{background:var(--ac);color:#04210f;border-color:var(--ac)}
 h1{font-size:1.5rem;line-height:1.25;margin:1.4rem 0 .4rem}h2{font-size:1.1rem;margin:1.6rem 0 .6rem}h3{font-size:.95rem;margin:1rem 0 .2rem}
 p{margin:.4rem 0;color:var(--mu)}.crumbs{font-size:.8rem;color:var(--mu);margin-top:1rem}
 .next{background:linear-gradient(135deg,#0f2a1d,#11202f);border:1px solid rgba(34,197,94,.4);border-radius:16px;padding:14px 16px;margin:12px 0}
@@ -395,48 +446,62 @@ p{margin:.4rem 0;color:var(--mu)}.crumbs{font-size:.8rem;color:var(--mu);margin-
 .m .d{color:var(--mu);font-size:.78rem;font-weight:700}.m .s{font-weight:800;color:var(--ac);white-space:nowrap}.m .l{color:var(--mu);font-size:.72rem;display:block}
 .live{color:var(--rd)!important}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;font-size:.92rem}
-th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-size:.75rem;text-transform:uppercase}td.n,th.n{width:44px;text-align:center}td.g{font-weight:800;color:var(--ac)}tr:last-child td{border-bottom:0}
+th,td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-size:.75rem;text-transform:uppercase}td.n,th.n{width:44px;text-align:center}td.g{font-weight:800;color:var(--ac)}tr:last-child td{border-bottom:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chips a{border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;font-size:.82rem;padding:7px 12px;border-radius:999px}
 .cta{display:inline-block;background:var(--ac);color:#04210f;font-weight:800;padding:10px 16px;border-radius:12px;margin:10px 0}.cta:hover{text-decoration:none;filter:brightness(1.1)}
-footer{border-top:1px solid var(--bd);margin-top:2.5rem;padding:1rem 0 2rem;color:var(--mu);font-size:.82rem}footer a{color:var(--mu);margin-right:14px}
+footer{border-top:1px solid var(--bd);margin-top:2.5rem;padding:1rem 0 2rem;color:var(--mu);font-size:.82rem}footer a{color:var(--mu);margin-inline-end:14px}
 .grp{font-weight:800;margin:1.2rem 0 .3rem}
-.frm{margin:6px 0 10px}.fb{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:8px;font-weight:800;margin-right:6px;color:#04210f}.fb.V{background:#22c55e}.fb.N{background:#eab308}.fb.D{background:#ef4444;color:#fff}
+.frm{margin:6px 0 10px}.fb{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:8px;font-weight:800;margin-inline-end:6px;color:#04210f}.fb.V{background:#22c55e}.fb.N{background:#eab308}.fb.D{background:#ef4444;color:#fff}
 .pl{display:flex;align-items:center;gap:10px}.av{position:relative;width:40px;height:40px;flex:0 0 auto;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#334155,#475569);color:#fff;font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center}
 .av::before{content:attr(data-i)}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1e293b}
-@media(max-width:560px){.m li{grid-template-columns:1fr auto}.m .d{grid-column:1/-1}}
+html[dir=rtl] body{font-family:-apple-system,"Segoe UI",Tahoma,Roboto,Arial,sans-serif}
+@media(max-width:560px){.m li{grid-template-columns:1fr auto}.m .d{grid-column:1/-1}.lang{margin-inline-start:0;width:100%}}
 """
 
 TS_RE = re.compile(r"<!--TS-->.*?<!--/TS-->", re.S)
 
 
-def page(title, desc, path, body, ld, noindex=False):
-    url = BASE + path
+def url_of(L, rel):
+    """URL absolue de la version L d'une page (rel = chemin français : /clubs/x.html ou /clubs/)."""
+    return BASE + I.PREFIX[L] + rel
+
+
+def page(L, title, desc, rel, body, ld, noindex=False):
+    url = url_of(L, rel)
     ROBOTS = "noindex,follow" if noindex else "index,follow,max-image-preview:large"
     ld_json = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
-    now = datetime.now(PARIS)
-    ts = f"<!--TS-->Page mise à jour le {now.day} {MOIS[now.month - 1]} {now.year} à {now:%H:%M} (heure de Paris).<!--/TS-->"
+    now = datetime.now(tz_of(L))
+    ts = "<!--TS-->" + tx(L, "updated", d=now.day, m=I.MONTHS[L][now.month - 1], y=now.year, t=f"{now:%H:%M}", tz=tx(L, "tz")) + "<!--/TS-->"
+    alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{url_of(x, rel)}">\n' for x in I.LANGS)
+    alts += f'<link rel="alternate" hreflang="x-default" href="{url_of("fr", rel)}">\n'
+    sw = "".join(f'<a href="{I.PREFIX[x]}{rel}" hreflang="{x}" lang="{x}"' + (' aria-current="page"' if x == L else "") + f">{I.LANG_LABEL[x]}</a>" for x in I.LANGS)
+    px = I.PREFIX[L]
+    direction = ' dir="rtl"' if L == "ar" else ""
+    others = "".join(f'<meta property="og:locale:alternate" content="{I.OG_LOCALE[x]}">' for x in I.LANGS if x != L)
     return f"""<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
+<html lang="{I.HTML_LANG[L]}"{direction}><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="robots" content="{ROBOTS}">
+{alts}<meta name="robots" content="{ROBOTS}">
 <meta name="theme-color" content="#0a0f1e">
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="FootLive Pro">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/og-image.png">
+<meta property="og:locale" content="{I.OG_LOCALE[L]}">{others}
 <meta name="twitter:card" content="summary_large_image">
 {ld_json}
 <style>{CSS}</style></head><body>
-<header><div class="c"><a class="brand" href="/">⚽ FootLive Pro</a>
-<nav aria-label="Navigation"><a href="/">Scores</a><a href="/clubs/">Clubs</a><a href="/buteurs/">Buteurs</a></nav></div></header>
+<header><div class="c"><a class="brand" href="{px}/">{tx(L, 'brand')}</a>
+<nav aria-label="{e(tx(L, 'nav_aria'))}"><a href="{px}/">{e(tx(L, 'nav_scores'))}</a><a href="{px}/clubs/">{e(tx(L, 'nav_clubs'))}</a><a href="{px}/buteurs/">{e(tx(L, 'nav_scorers'))}</a></nav>
+<nav class="lang" aria-label="{e(tx(L, 'lang_label'))}">{sw}</nav></div></header>
 <main class="c">
 {body}
 </main>
-<footer><div class="c"><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="/contact.html">Contact</a>
+<footer><div class="c"><a href="{px}/mentions-legales.html">{e(tx(L, 'legal'))}</a><a href="{px}/confidentialite.html">{e(tx(L, 'privacy'))}</a><a href="{px}/contact.html">{e(tx(L, 'contact'))}</a>
 <p>FootLive Pro © {now.year} — {ts}</p></div></footer>
 <script src="/radio-lite.js" async></script>
 </body></html>
@@ -455,9 +520,9 @@ def write_if_changed(rel, content, written):
     return True
 
 
-def breadcrumb(items):
+def breadcrumb(L, items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + p} for i, (n, p) in enumerate(items)]}
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + I.PREFIX[L] + p} for i, (n, p) in enumerate(items)]}
 
 
 def faq_ld(faqs):
@@ -466,25 +531,26 @@ def faq_ld(faqs):
 
 
 # ----------------------------------------------------------------------------- pages clubs
-def match_li(m):
-    d = m["start"]
+def match_li(L, m):
+    d = local(L, m["start"])
     live = m["state"] == "in"
     if m["off"]:
-        s, cls = "Reporté", ""
+        s, cls = tx(L, "postponed"), ""
     elif m["state"] == "pre":
         s, cls = f"{d:%H:%M}", ""
     else:
         s, cls = f"{m['hs'] if m['hs'] is not None else 0} – {m['as_'] if m['as_'] is not None else 0}", ("live" if live else "")
-    h = f"<b>{e(m['home'])}</b>" if m["is_h"] else e(m["home"])
-    a = e(m["away"]) if m["is_h"] else f"<b>{e(m['away'])}</b>"
-    when = '<span class="live">● EN DIRECT</span>' if live else fr_short(d)
-    return (f'<li><span class="d">{when}</span><span>{h} – {a}<span class="l">{e(m["lg"])}</span></span>'
+    hn, an = cn(L, m["home"]), cn(L, m["away"])
+    h = f"<b>{e(hn)}</b>" if m["is_h"] else e(hn)
+    a = e(an) if m["is_h"] else f"<b>{e(an)}</b>"
+    when = f'<span class="live">{e(tx(L, "live_tag"))}</span>' if live else I.day_short(L, d)
+    return (f'<li><span class="d">{when}</span><span>{h} – {a}<span class="l">{e(ln(L, m["lg"]))}</span></span>'
             f'<span class="s {cls}">{s}</span></li>')
 
 
-def match_text(m):
+def match_text(L, m):
     sc = f"{m['hs'] if m['hs'] is not None else 0}–{m['as_'] if m['as_'] is not None else 0}"
-    return f"{m['home']} {sc} {m['away']}"
+    return f"{cn(L, m['home'])} {sc} {cn(L, m['away'])}"
 
 
 LEAGUE_PAGE = {"Premier League": "/premier-league.html", "Bundesliga": "/bundesliga.html", "Serie A": "/serie-a.html",
@@ -498,7 +564,7 @@ def result_of(m):
     return ("V" if mine > opp else "D" if mine < opp else "N"), mine, opp
 
 
-def form_block(name, past):
+def form_block(L, name, past):
     """Forme récente : pastilles V/N/D et résumé des 5 derniers matchs connus."""
     last = past[:5]
     if not last:
@@ -509,17 +575,17 @@ def form_block(name, past):
     l = sum(1 for r in res if r[0] == "D")
     gf = sum(r[1] for r in res)
     ga = sum(r[2] for r in res)
-    badges = "".join(f'<span class="fb {r[0]}">{r[0]}</span>' for r in reversed(res))
-    deb = "Lors de son dernier match connu" if len(res) == 1 else f"Sur ses {len(res)} derniers matchs connus"
-    txt = (f"{deb}, {name} compte {plural(w, 'victoire', 'victoires')}, {plural(d, 'nul', 'nuls')} et "
-           f"{plural(l, 'défaite', 'défaites')}, avec {gf} {'but marqué' if gf <= 1 else 'buts marqués'} et "
-           f"{ga} {'but encaissé' if ga <= 1 else 'buts encaissés'}.")
-    html_ = (f"<h2>Forme récente de {e(name)}</h2><div class='frm'>{badges}</div><p>{e(txt)}</p>"
-             "<p><small>V = victoire, N = match nul, D = défaite. Du plus ancien au plus récent.</small></p>")
-    return html_, (f"{name} est-il en forme ?", txt)
+    lab = {"V": tx(L, "R_W"), "N": tx(L, "R_D"), "D": tx(L, "R_L")}
+    badges = "".join(f'<span class="fb {r[0]}">{lab[r[0]]}</span>' for r in reversed(res))
+    deb = tx(L, "form_last1") if len(res) == 1 else tx(L, "form_lastn", n=len(res))
+    txt = tx(L, "form_txt", deb=deb, name=name, w=I.plural(L, w, "win"), d=I.plural(L, d, "draw"), l=I.plural(L, l, "loss"),
+             gf=I.plural(L, gf, "gf"), ga=I.plural(L, ga, "ga"))
+    html_ = (f"<h2>{e(tx(L, 'h_form', name=name))}</h2><div class='frm'>{badges}</div><p>{e(txt)}</p>"
+             f"<p><small>{e(tx(L, 'form_legend'))}</small></p>")
+    return html_, (tx(L, "q_form", name=name), txt)
 
 
-def season_block(c, st, rows, league, scorers):
+def season_block(L, c, st, rows, league, scorers):
     """Bilan de la saison rédigé à partir du classement (aucun chiffre inventé)."""
     if not st:
         return "", []
@@ -527,9 +593,9 @@ def season_block(c, st, rows, league, scorers):
     gf, ga, pts, rk = _n(st, "pointsFor"), _n(st, "pointsAgainst"), _n(st, "points"), _n(st, "rank")
     if not gp or pts is None:
         return "", []
-    name = c["name"]
-    lgn = league["name"] if league else c["league"]
-    f1 = lambda v: f"{v:.2f}".replace(".", ",")
+    name = cn(L, c["name"])
+    lgn = lg_en_ar_name(L, league) if league else ln(L, c["league"])
+    f1 = lambda v: I.num(L, v)
     parts, faqs = [], []
     n = len(rows or [])
     lead = None
@@ -538,122 +604,126 @@ def season_block(c, st, rows, league, scorers):
         allp = [x for x in allp if x is not None]
         lead = max(allp) if allp else None
     if rk:
-        rkt = "1er" if rk == 1 else f"{int(rk)}e"
         band = ""
         if n >= 6:
-            band = (" Le club occupe le haut du classement." if rk <= n / 3
-                    else " Le club se situe dans le bas du classement." if rk > 2 * n / 3
-                    else " Le club se situe dans le ventre mou du classement.")
-        parts.append(f"{name} est {rkt} de {lgn}{' sur ' + str(n) + ' équipes' if n else ''} avec {int(pts)} points en {int(gp)} matchs, "
-                     f"soit {f1(pts / gp)} points par match.{band}")
+            band = tx(L, "s_top") if rk <= n / 3 else tx(L, "s_bot") if rk > 2 * n / 3 else tx(L, "s_mid")
+        parts.append(tx(L, "s_rank", name=name, rk=I.ordinal(L, rk), lg=lgn, of=(tx(L, "s_of", n=n) if n else ""),
+                        pts=I.plural(L, pts, "point"), gp=I.plural(L, gp, "match"), ppg=f1(pts / gp), band=band))
     if lead is not None and rk and rk != 1:
         gap = int(lead - pts)
-        t = f"{name} compte {plural(gap, 'point', 'points')} de retard sur le leader de {lgn}." if gap > 0 else f"{name} est à égalité de points avec le leader de {lgn}."
+        t = tx(L, "s_gap", name=name, gap=I.plural(L, gap, "point"), lg=lgn) if gap > 0 else tx(L, "s_gap0", name=name, lg=lgn)
         parts.append(t)
-        faqs.append((f"À combien de points {name} est-il du leader ?", t))
+        faqs.append((tx(L, "q_gap", name=name), t))
     elif rk == 1 and rows and len(rows) > 1:
         sec = sorted([x for x in (_n(r["st"], "points") for r in rows) if x is not None], reverse=True)
         if len(sec) > 1:
-            t = f"{name} est leader de {lgn} avec {int(sec[0] - sec[1])} {'point' if int(sec[0] - sec[1]) <= 1 else 'points'} d’avance sur son premier poursuivant."
-            parts.append(t)
+            parts.append(tx(L, "s_lead", name=name, lg=lgn, gap=I.plural(L, int(sec[0] - sec[1]), "point")))
     if gf is not None and ga is not None:
         gfm, gam = gf / gp, ga / gp
-        att = ("une attaque très prolifique" if gfm >= 2.0 else "une attaque en difficulté" if gfm <= 1.0 else "une attaque dans la moyenne")
-        dfn = ("une défense solide" if gam <= 0.9 else "une défense friable" if gam >= 1.6 else "une défense dans la moyenne")
-        parts.append(f"Avec {f1(gfm)} buts marqués et {f1(gam)} encaissés par match, {name} présente {att} et {dfn}.")
+        att = tx(L, "att_hi") if gfm >= 2.0 else tx(L, "att_lo") if gfm <= 1.0 else tx(L, "att_mid")
+        dfn = tx(L, "def_hi") if gam <= 0.9 else tx(L, "def_lo") if gam >= 1.6 else tx(L, "def_mid")
+        parts.append(tx(L, "s_gfga", gfm=f1(gfm), gam=f1(gam), name=name, att=att, dfn=dfn))
     if scorers and gf and scorers[0]["g"] <= gf and scorers[0]["g"] > 0:
         t = scorers[0]
-        parts.append(f"{t['n']} a inscrit {plural(t['g'], 'but', 'buts')} sur les {int(gf)} du club, soit {round(t['g'] / gf * 100)} % de la production offensive.")
+        parts.append(tx(L, "s_top_sc", p=pn(L, t["n"]), g=I.plural(L, t["g"], "goal"), gf=int(gf), pct=round(t["g"] / gf * 100)))
     if not parts:
         return "", faqs
-    return f"<h2>Bilan de la saison de {e(name)}</h2>" + "".join(f"<p>{e(x)}</p>" for x in parts), faqs
+    return f"<h2>{e(tx(L, 'h_season', name=name))}</h2>" + "".join(f"<p>{e(x)}</p>" for x in parts), faqs
 
 
-def more_links(c, league):
+def more_links(L, c, league):
+    px = I.PREFIX[L]
     items = []
     lp = LEAGUE_PAGE.get(c["league"])
     if lp:
-        items.append((lp, f"{c['league']} : scores et classement"))
-    items += [("/programme-tv.html", "Programme TV du foot"), ("/matchs-du-jour.html", "Matchs du jour"),
-              ("/classements.html", "Classements"), ("/radio.html", "Radios foot en direct")]
-    return ("<h2>Pour aller plus loin</h2><div class='chips'>"
+        items.append((px + lp, tx(L, "more_lg", lg=ln(L, c["league"]))))
+    items += [(px + "/programme-tv.html", tx(L, "more_tv")), (px + "/matchs-du-jour.html", tx(L, "more_today")),
+              (px + "/classements.html", tx(L, "more_stand")), (px + "/radio.html", tx(L, "more_radio"))]
+    return (f"<h2>{e(tx(L, 'h_more'))}</h2><div class='chips'>"
             + "".join(f'<a href="{u}">{e(t)}</a>' for u, t in items) + "</div>")
 
 
-def club_page(c, ms, scorers, league, same_league, stand=None, rows=None):
-    now = datetime.now(PARIS)
+def club_page(L, c, ms, scorers, league, same_league, stand=None, rows=None):
+    px = I.PREFIX[L]
     up = sorted([m for m in ms if m["state"] != "post" and not m["off"]], key=lambda m: m["start"])
     past = sorted([m for m in ms if m["state"] == "post"], key=lambda m: m["start"], reverse=True)
-    name = c["name"]
+    name = cn(L, c["name"])
+    tzn = tx(L, "tz")
+    lgn_club = ln(L, c["league"])
     if up:
         n = up[0]
-        nxt = (f"{n['home']} – {n['away']} le {fr_day(n['start'])}"
-               + (f" à {n['start']:%H:%M} (heure de Paris)" if n["state"] == "pre" else " (en cours)")
-               + (f", en {n['lg']}" if n["lg"] else ""))
-        box = (f'<div class="next"><small>{"En direct" if n["state"] == "in" else "Prochain match"}</small>'
-               f'<b>{e(n["home"])} – {e(n["away"])}</b><span>{e(fr_day(n["start"]))}'
-               + (f" à {n['start']:%H:%M} (heure de Paris)" if n["state"] == "pre" else "")
-               + (f" · {e(n['lg'])}" if n["lg"] else "") + "</span></div>")
+        nd = local(L, n["start"])
+        when = tx(L, "at_tz", t=f"{nd:%H:%M}", tz=tzn) if n["state"] == "pre" else tx(L, "in_progress")
+        nlg = ln(L, n["lg"]) if n["lg"] else ""
+        nxt = tx(L, "next_line", home=cn(L, n["home"]), away=cn(L, n["away"]), day=I.day_long(L, nd), when=when,
+                 lg=(tx(L, "in_lg", lg=nlg) if nlg else ""))
+        box = (f'<div class="next"><small>{e(tx(L, "box_live") if n["state"] == "in" else tx(L, "box_next"))}</small>'
+               f'<b>{e(cn(L, n["home"]))} – {e(cn(L, n["away"]))}</b><span>{e(I.day_long(L, nd))}'
+               + (e(tx(L, "at_tz", t=f"{nd:%H:%M}", tz=tzn)) if n["state"] == "pre" else "")
+               + (f" · {e(nlg)}" if nlg else "") + "</span></div>")
     else:
         nxt = None
-        box = '<div class="next"><small>Prochain match</small><b>Aucun match annoncé dans les prochains jours</b><span>Le calendrier est mis à jour automatiquement.</span></div>'
-    q_next = f"Quand joue {name} ?"
-    a_next = (f"Le prochain match de {name} : {nxt}." if nxt else f"Aucun match de {name} n’est annoncé pour le moment ; le calendrier est mis à jour plusieurs fois par jour.")
-    q_last = f"Quel est le dernier résultat de {name} ?"
-    a_last = (f"Dernier résultat de {name} : {match_text(past[0])}{(' (' + past[0]['lg'] + ')') if past[0]['lg'] else ''}, le {fr_day(past[0]['start'])}." if past else f"Aucun résultat récent n’est disponible pour {name} pour le moment.")
+        box = f'<div class="next"><small>{e(tx(L, "box_next"))}</small><b>{e(tx(L, "box_none"))}</b><span>{e(tx(L, "box_none2"))}</span></div>'
+    q_next = tx(L, "q_next", name=name)
+    a_next = tx(L, "a_next", name=name, nxt=nxt) if nxt else tx(L, "a_next_none", name=name)
+    q_last = tx(L, "q_last", name=name)
+    if past:
+        pl = ln(L, past[0]["lg"]) if past[0]["lg"] else ""
+        a_last = tx(L, "a_last", name=name, m=match_text(L, past[0]), lg=(f" ({pl})" if pl else ""), day=I.day_long(L, local(L, past[0]["start"])))
+    else:
+        a_last = tx(L, "a_last_none", name=name)
     faqs = [(q_next, a_next), (q_last, a_last)]
-    st_html, st_faq = stats_html(c, stand, league)
+    st_html, st_faq = stats_html(L, c, stand, league)
     if st_faq:
         faqs.append(st_faq)
-    form_html, form_faq = form_block(name, past)
+    form_html, form_faq = form_block(L, name, past)
     if form_faq:
         faqs.append(form_faq)
-    season_html, season_faqs = season_block(c, stand, rows, league, scorers)
+    season_html, season_faqs = season_block(L, c, stand, rows, league, scorers)
     faqs.extend(season_faqs)
-    faqs.append((f"Où regarder {name} en direct ?",
-                 f"Suivez le score de {name} en direct sur FootLive Pro. Les chaînes qui diffusent les matchs du jour sont indiquées sur la page Programme TV."))
+    faqs.append((tx(L, "q_where", name=name), tx(L, "a_where", name=name)))
     sc_html = ""
     if scorers:
         t = scorers[0]
-        a_top = f"{t['n']} est le meilleur buteur de {name} en {league['name'] if league else 'championnat'} cette saison avec {plural(t['g'], 'but', 'buts')}."
-        faqs.append((f"Qui est le meilleur buteur de {name} ?", a_top))
-        sc_html = (f"<h2>Meilleurs buteurs de {e(name)}</h2><table><thead><tr><th class='n'>#</th><th>Joueur</th><th>Matchs</th><th>Passes déc.</th><th>Buts</th></tr></thead><tbody>"
-                   + "".join(f"<tr><td class='n'>{i + 1}</td><td>{e(r['n'])}</td><td>{'' if r['p'] is None else r['p']}</td><td>{'' if r['a'] is None else r['a']}</td><td class='g'>{r['g']}</td></tr>"
+        a_top = tx(L, "a_top", p=pn(L, t["n"]), name=name, lg=(lg_en_ar_name(L, league) if league else tx(L, "lg_default")), g=I.plural(L, t["g"], "goal"))
+        faqs.append((tx(L, "q_top", name=name), a_top))
+        sc_html = (f"<h2>{e(tx(L, 'h_scorers_club', name=name))}</h2><table><thead><tr><th class='n'>#</th><th>{e(tx(L, 'th_player'))}</th><th>{e(tx(L, 'th_mp'))}</th><th>{e(tx(L, 'th_ast'))}</th><th>{e(tx(L, 'th_goals'))}</th></tr></thead><tbody>"
+                   + "".join(f"<tr><td class='n'>{i + 1}</td><td>{e(pn(L, r['n']))}</td><td>{'' if r['p'] is None else r['p']}</td><td>{'' if r['a'] is None else r['a']}</td><td class='g'>{r['g']}</td></tr>"
                              for i, r in enumerate(scorers[:10])) + "</tbody></table>")
-    intro = (f"{name} ({c['country']}) évolue en {c['league']}. Retrouvez son prochain match, ses derniers résultats, son calendrier"
-             + (" et ses meilleurs buteurs" if scorers else "") + f", mis à jour automatiquement par FootLive Pro. {a_next if nxt else ''}")
-    links = "".join(f'<a href="/clubs/{x["slug"]}.html">{e(x["name"])}</a>' for x in same_league[:14])
-    bt = (f'<p><a href="/buteurs/{league["key"]}.html">Classement des buteurs : {e(league["name"])}</a></p>' if league else "")
-    body = (f'<p class="crumbs"><a href="/">Accueil</a> › <a href="/clubs/">Clubs</a> › {e(name)}</p>'
-            f"<h1>{c['flag']} {e(name)} : résultats, prochain match et calendrier</h1><p>{e(intro)}</p>{box}"
-            f'<a class="cta" href="/#club-{c["slug"]}">▶ Suivre {e(name)} en direct</a>'
-            + (f'<h2>Prochains matchs</h2><ul class="m">{"".join(match_li(m) for m in up[:5])}</ul>' if up else "")
-            + (f'<h2>Derniers résultats</h2><ul class="m">{"".join(match_li(m) for m in past[:5])}</ul>' if past else "")
+    sc_txt = tx(L, "and_scorers_intro") if scorers else ""
+    intro = tx(L, "club_intro", name=name, country=I.country_name(L, c["country"]), league=lgn_club, sc=sc_txt, nxt=(a_next if nxt else "")).strip()
+    links = "".join(f'<a href="{px}/clubs/{x["slug"]}.html">{e(cn(L, x["name"]))}</a>' for x in same_league[:14])
+    bt = (f'<p><a href="{px}/buteurs/{league["key"]}.html">{e(tx(L, "bt_link", lg=lg_en_ar_name(L, league)))}</a></p>' if league else "")
+    body = (f'<p class="crumbs"><a href="{px}/">{e(tx(L, "home"))}</a> › <a href="{px}/clubs/">{e(tx(L, "nav_clubs"))}</a> › {e(name)}</p>'
+            f"<h1>{e(tx(L, 'club_h1', flag=c['flag'], name=name))}</h1><p>{e(intro)}</p>{box}"
+            f'<a class="cta" href="{px}/#club-{c["slug"]}">{e(tx(L, "cta_club", name=name))}</a>'
+            + (f'<h2>{e(tx(L, "h_next"))}</h2><ul class="m">{"".join(match_li(L, m) for m in up[:5])}</ul>' if up else "")
+            + (f'<h2>{e(tx(L, "h_last"))}</h2><ul class="m">{"".join(match_li(L, m) for m in past[:5])}</ul>' if past else "")
             + form_html + st_html + season_html + sc_html
-            + "<h2>Questions fréquentes</h2>" + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in faqs)
-            + (f"<h2>Autres clubs · {e(c['league'])}</h2><div class='chips'>{links}</div>" if links else "")
-            + bt + more_links(c, league))
-    desc = f"{name} : prochain match, derniers résultats, calendrier" + (" et meilleurs buteurs" if scorers else "") + ". Scores en direct sur FootLive Pro."
-    path = f"/clubs/{c['slug']}.html"
+            + f"<h2>{e(tx(L, 'h_faq'))}</h2>" + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in faqs)
+            + (f"<h2>{e(tx(L, 'h_others', lg=lgn_club))}</h2><div class='chips'>{links}</div>" if links else "")
+            + bt + more_links(L, c, league))
+    desc = tx(L, "club_desc", name=name, sc=(tx(L, "and_scorers") if scorers else ""))
+    rel = f"/clubs/{c['slug']}.html"
     ld = [{"@context": "https://schema.org", "@type": "SportsTeam", "name": name, "sport": "Soccer",
-           "memberOf": {"@type": "SportsOrganization", "name": c["league"]},
-           "location": {"@type": "Place", "name": c["country"]}, "url": BASE + path},
-          breadcrumb([("Accueil", "/"), ("Clubs", "/clubs/"), (name, path)]), faq_ld(faqs)]
-    return page(f"{name} : résultats, prochain match et calendrier | FootLive Pro", desc, path, body, ld)
+           "memberOf": {"@type": "SportsOrganization", "name": lgn_club},
+           "location": {"@type": "Place", "name": I.country_name(L, c["country"])}, "url": url_of(L, rel)},
+          breadcrumb(L, [(tx(L, "home"), "/"), (tx(L, "nav_clubs"), "/clubs/"), (name, rel)]), faq_ld(faqs)]
+    return page(L, tx(L, "club_title", name=name), desc, rel, body, ld)
 
 
-def clubs_index(clubs):
+def clubs_index(L, clubs):
+    px = I.PREFIX[L]
     groups = {}
     for c in clubs:
         groups.setdefault(c["country"], []).append(c)
-    body = ('<p class="crumbs"><a href="/">Accueil</a> › Clubs</p>'
-            f"<h1>Clubs de football : résultats, prochain match et calendrier</h1>"
-            f"<p>FootLive Pro suit {len(clubs)} grands clubs du monde. Choisissez un club pour voir son prochain match, ses derniers résultats, son calendrier et ses meilleurs buteurs.</p>"
-            + "".join(f"<div class='grp'>{g[0]['flag']} {e(k)}</div><div class='chips'>" + "".join(f'<a href="/clubs/{x["slug"]}.html">{e(x["name"])}</a>' for x in g) + "</div>" for k, g in groups.items())
-            + '<p><a href="/buteurs/">Voir aussi : classements des buteurs par compétition</a></p>')
-    return page("Clubs de football : résultats, prochain match et calendrier | FootLive Pro",
-                f"Résultats, prochain match, calendrier et meilleurs buteurs de {len(clubs)} grands clubs de football. Gratuit sur FootLive Pro.",
-                "/clubs/", body, [breadcrumb([("Accueil", "/"), ("Clubs", "/clubs/")])])
+    body = (f'<p class="crumbs"><a href="{px}/">{e(tx(L, "home"))}</a> › {e(tx(L, "nav_clubs"))}</p>'
+            f"<h1>{e(tx(L, 'idx_club_h1'))}</h1><p>{e(tx(L, 'idx_club_p', n=len(clubs)))}</p>"
+            + "".join(f"<div class='grp'>{g[0]['flag']} {e(I.country_name(L, k))}</div><div class='chips'>"
+                      + "".join(f'<a href="{px}/clubs/{x["slug"]}.html">{e(cn(L, x["name"]))}</a>' for x in g) + "</div>" for k, g in groups.items())
+            + f'<p><a href="{px}/buteurs/">{e(tx(L, "idx_club_see"))}</a></p>')
+    return page(L, tx(L, "idx_club_title"), tx(L, "idx_club_desc", n=len(clubs)), "/clubs/", body,
+                [breadcrumb(L, [(tx(L, "home"), "/"), (tx(L, "nav_clubs"), "/clubs/")])])
 
 
 # ----------------------------------------------------------------------------- pages buteurs
@@ -662,46 +732,46 @@ def av_img(r):
             if r.get("img") else "")
 
 
-def scorers_page(lg, rows, others):
-    name = lg["name"]
+def scorers_page(L, lg, rows, others):
+    px = I.PREFIX[L]
+    name = ln(L, lg["name"])
     if rows:
         t = rows[0]
-        ans = f"{t['n']}" + (f" ({t['t']})" if t["t"] else "") + f" est en tête du classement des buteurs de {name} avec {plural(t['g'], 'but', 'buts')}."
+        tm = f" ({cn(L, t['t'])})" if t["t"] else ""
+        ans = tx(L, "sc_ans", p=pn(L, t["n"]), t=tm, name=name, g=I.plural(L, t["g"], "goal"))
     else:
-        ans = f"Le classement des buteurs de {name} est mis à jour dès que les statistiques sont disponibles."
-    faqs = [(f"Qui est le meilleur buteur de {name} ?", ans),
-            ("Comment est calculé le classement des buteurs ?",
-             "Le classement compte les buts marqués par chaque joueur dans la compétition, d’après les statistiques publiées par ESPN. Les égalités sont départagées par le nombre de passes décisives.")]
-    table = ("<table><thead><tr><th class='n'>#</th><th>Joueur</th><th>Équipe</th><th>Matchs</th><th>Passes déc.</th><th>Buts</th></tr></thead><tbody>"
-             + "".join(f"<tr><td class='n'>{i + 1}</td><td><span class='pl'><span class='av' data-i='{e(initials(r['n']))}'>{av_img(r)}</span>{e(r['n'])}</span></td><td>{e(r['t'])}</td><td>{'' if r['p'] is None else r['p']}</td><td>{'' if r['a'] is None else r['a']}</td><td class='g'>{r['g']}</td></tr>" for i, r in enumerate(rows[:25]))
-             + "</tbody></table>") if rows else "<p>Classement indisponible pour le moment.</p>"
-    chips = "".join(f'<a href="/buteurs/{o["key"]}.html">{e(o["name"])}</a>' for o in others)
-    path = f"/buteurs/{lg['key']}.html"
-    body = (f'<p class="crumbs"><a href="/">Accueil</a> › <a href="/buteurs/">Buteurs</a> › {e(name)}</p>'
-            f"<h1>Meilleurs buteurs {e(name)} : classement des buteurs</h1>"
-            f"<p>Classement des meilleurs buteurs de {e(name)} avec le nombre de buts marqués par joueur, mis à jour automatiquement. {e(ans)}</p>"
-            f'<a class="cta" href="/#buteurs-{lg["key"]}">▶ Voir en direct dans l’application</a>{table}'
-            "<h2>Questions fréquentes</h2>" + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in faqs)
-            + f"<h2>Autres classements de buteurs</h2><div class='chips'>{chips}</div>")
-    ld = [breadcrumb([("Accueil", "/"), ("Buteurs", "/buteurs/"), (name, path)]), faq_ld(faqs)]
+        ans = tx(L, "sc_ans_none", name=name)
+    faqs = [(tx(L, "sc_q1", name=name), ans), (tx(L, "sc_q2"), tx(L, "sc_a2"))]
+    table = (f"<table><thead><tr><th class='n'>#</th><th>{e(tx(L, 'th_player'))}</th><th>{e(tx(L, 'th_team'))}</th><th>{e(tx(L, 'th_mp'))}</th><th>{e(tx(L, 'th_ast'))}</th><th>{e(tx(L, 'th_goals'))}</th></tr></thead><tbody>"
+             + "".join(f"<tr><td class='n'>{i + 1}</td><td><span class='pl'><span class='av' data-i='{e(initials(r['n']))}'>{av_img(r)}</span>{e(pn(L, r['n']))}</span></td><td>{e(cn(L, r['t']))}</td><td>{'' if r['p'] is None else r['p']}</td><td>{'' if r['a'] is None else r['a']}</td><td class='g'>{r['g']}</td></tr>" for i, r in enumerate(rows[:25]))
+             + "</tbody></table>") if rows else f"<p>{e(tx(L, 'sc_na'))}</p>"
+    chips = "".join(f'<a href="{px}/buteurs/{o["key"]}.html">{e(ln(L, o["name"]))}</a>' for o in others)
+    rel = f"/buteurs/{lg['key']}.html"
+    body = (f'<p class="crumbs"><a href="{px}/">{e(tx(L, "home"))}</a> › <a href="{px}/buteurs/">{e(tx(L, "nav_scorers"))}</a> › {e(name)}</p>'
+            f"<h1>{e(tx(L, 'sc_h1', name=name))}</h1>"
+            f"<p>{e(tx(L, 'sc_p', name=name, ans=ans))}</p>"
+            f'<a class="cta" href="{px}/#buteurs-{lg["key"]}">{e(tx(L, "sc_cta"))}</a>{table}'
+            f"<h2>{e(tx(L, 'h_faq'))}</h2>" + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in faqs)
+            + f"<h2>{e(tx(L, 'sc_others'))}</h2><div class='chips'>{chips}</div>")
+    ld = [breadcrumb(L, [(tx(L, "home"), "/"), (tx(L, "nav_scorers"), "/buteurs/"), (name, rel)]), faq_ld(faqs)]
     if rows:
-        ld.append({"@context": "https://schema.org", "@type": "ItemList", "name": f"Meilleurs buteurs {name}",
-                   "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"{r['n']} : {plural(r['g'], 'but', 'buts')}"} for i, r in enumerate(rows[:10])]})
-    desc = f"Meilleurs buteurs {name} : classement des buteurs avec le nombre de buts marqués" + (f". {rows[0]['n']} en tête avec {plural(rows[0]['g'], 'but', 'buts')}" if rows else "") + ". Mis à jour automatiquement sur FootLive Pro."
-    return page(f"Meilleurs buteurs {name} : classement des buteurs | FootLive Pro", desc, path, body, ld, noindex=not rows)
+        ld.append({"@context": "https://schema.org", "@type": "ItemList", "name": tx(L, "sc_ld", name=name),
+                   "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": tx(L, "sc_item", p=pn(L, r["n"]), g=I.plural(L, r["g"], "goal"))} for i, r in enumerate(rows[:10])]})
+    top = tx(L, "sc_desc_top", p=pn(L, rows[0]["n"]), g=I.plural(L, rows[0]["g"], "goal")) if rows else ""
+    return page(L, tx(L, "sc_title", name=name), tx(L, "sc_desc", name=name, top=top), rel, body, ld, noindex=not rows)
 
 
-def scorers_index(leagues):
+def scorers_index(L, leagues):
+    px = I.PREFIX[L]
     groups = {}
     for l in leagues:
         groups.setdefault(l["group"], []).append(l)
-    body = ('<p class="crumbs"><a href="/">Accueil</a> › Buteurs</p><h1>Meilleurs buteurs : classement par compétition</h1>'
-            "<p>Le classement des buteurs de chaque championnat et compétition européenne, avec le nombre de buts marqués, mis à jour automatiquement.</p>"
-            + "".join(f"<div class='grp'>{e(k)}</div><div class='chips'>" + "".join(f'<a href="/buteurs/{x["key"]}.html">{e(x["name"])}</a>' for x in g) + "</div>" for k, g in groups.items())
-            + '<p><a href="/clubs/">Voir aussi : résultats et calendrier des grands clubs</a></p>')
-    return page("Meilleurs buteurs : classement par compétition | FootLive Pro",
-                "Classement des meilleurs buteurs de la Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Ligue des champions et plus. Gratuit sur FootLive Pro.",
-                "/buteurs/", body, [breadcrumb([("Accueil", "/"), ("Buteurs", "/buteurs/")])])
+    body = (f'<p class="crumbs"><a href="{px}/">{e(tx(L, "home"))}</a> › {e(tx(L, "nav_scorers"))}</p><h1>{e(tx(L, "idx_sc_h1"))}</h1>'
+            f"<p>{e(tx(L, 'idx_sc_p'))}</p>"
+            + "".join(f"<div class='grp'>{e(I.group_name(L, k))}</div><div class='chips'>" + "".join(f'<a href="{px}/buteurs/{x["key"]}.html">{e(ln(L, x["name"]))}</a>' for x in g) + "</div>" for k, g in groups.items())
+            + f'<p><a href="{px}/clubs/">{e(tx(L, "idx_sc_see"))}</a></p>')
+    return page(L, tx(L, "idx_sc_title"), tx(L, "idx_sc_desc"), "/buteurs/", body,
+                [breadcrumb(L, [(tx(L, "home"), "/"), (tx(L, "nav_scorers"), "/buteurs/")])])
 
 
 # ----------------------------------------------------------------------------- principal
@@ -721,8 +791,12 @@ def main():
     changed = 0
     bt_leagues = [l for l in leagues if not BT_SKIP.search(l["key"])]
     by_key = {l["key"]: l for l in bt_leagues}
+    langs = I.LANGS
 
-    # --- clubs
+    def out(L, rel):  # chemin de fichier d'une page dans la langue L
+        return (I.PREFIX[L].lstrip("/") + "/" if L != "fr" else "") + rel
+
+    # --- clubs (données lues une fois, pages écrites dans chaque langue)
     for c in clubs:
         try:
             lg = next((l for l in bt_leagues if same_league(l, c["league"])), None)
@@ -741,10 +815,12 @@ def main():
             same = [x for x in clubs if x["league"] == c["league"] and x["slug"] != c["slug"]]
             rows = league_standings(lg) if lg else []
             stand = club_standing(c, rows) if lg else None
-            changed += write_if_changed(f"clubs/{c['slug']}.html", club_page(c, ms, scorers, lg, same, stand, rows), written)
+            for L in langs:
+                changed += write_if_changed(out(L, f"clubs/{c['slug']}.html"), club_page(L, c, ms, scorers, lg, same, stand, rows), written)
         except Exception as ex:  # noqa : une erreur sur un club ne doit pas bloquer les autres
             print("  ! club", c["slug"], ex, file=sys.stderr)
-    changed += write_if_changed("clubs/index.html", clubs_index(clubs), written)
+    for L in langs:
+        changed += write_if_changed(out(L, "clubs/index.html"), clubs_index(L, clubs), written)
 
     # --- buteurs
     done = []
@@ -754,27 +830,50 @@ def main():
             rows = league_scorers(l, pages=1)
             old = os.path.join(ROOT, f"buteurs/{l['key']}.html")
             if not rows and os.path.exists(old) and "Classement indisponible" not in open(old, encoding="utf-8").read():
-                written.append(f"buteurs/{l['key']}.html")  # données indisponibles : on garde l'ancienne page qui, elle, a des données
+                for L in langs:  # données indisponibles : on garde les anciennes pages qui, elles, ont des données
+                    written.append(out(L, f"buteurs/{l['key']}.html"))
                 done.append(l)
                 continue
             if not rows:
-                empty.add(f"buteurs/{l['key']}.html")  # page vide : noindex et hors sitemap
+                for L in langs:  # page vide : noindex et hors sitemap
+                    empty.add(out(L, f"buteurs/{l['key']}.html"))
             others = [by_key[k] for k in BT_TOP if k in by_key and k != l["key"]]
-            changed += write_if_changed(f"buteurs/{l['key']}.html", scorers_page(l, rows, others), written)
+            for L in langs:
+                changed += write_if_changed(out(L, f"buteurs/{l['key']}.html"), scorers_page(L, l, rows, others), written)
             done.append(l)
         except Exception as ex:  # noqa
             print("  ! buteurs", l["key"], ex, file=sys.stderr)
-    changed += write_if_changed("buteurs/index.html", scorers_index(done), written)
+    for L in langs:
+        changed += write_if_changed(out(L, "buteurs/index.html"), scorers_index(L, done), written)
 
-    # --- sitemap
+    # --- sitemap (avec les versions linguistiques de chaque page)
     today = datetime.now(PARIS).strftime("%Y-%m-%d")
-    urls = ["/clubs/", "/buteurs/"] + [f"/{p}" for p in written if p not in ("clubs/index.html", "buteurs/index.html") and p not in empty]
-    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-           + "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    pages_fr = ["/clubs/", "/buteurs/"] + [f"/{p}" for p in written
+                                          if not p.startswith(("ar/", "en/")) and p not in ("clubs/index.html", "buteurs/index.html")
+                                          and p not in empty]
+    urls = []
+    for rel in pages_fr:
+        for L in langs:
+            urls.append((L, rel))
+    entries = []
+    for L, rel in urls:
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{url_of(x, rel)}"/>' for x in langs)
+        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{url_of("fr", rel)}"/>'
+        entries.append(f"  <url><loc>{url_of(L, rel)}</loc><lastmod>{today}</lastmod>{alts}</url>\n")
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+           + "".join(entries) + "</urlset>\n")
     sm = os.path.join(ROOT, "sitemap-seo.xml")
     if not os.path.exists(sm) or re.sub(r"<lastmod>.*?</lastmod>", "", open(sm, encoding="utf-8").read()) != re.sub(r"<lastmod>.*?</lastmod>", "", xml):
         open(sm, "w", encoding="utf-8").write(xml)
         changed += 1
+    # --- rapport : noms sans traduction arabe (restent en lettres latines sur les pages /ar/) ; à compléter dans names-ar.js
+    rep = os.path.join(ROOT, "scripts", "noms-ar-manquants.txt")
+    lines = (["# Clubs sans nom arabe"] + sorted(I.MISSING["club"]) + ["", "# Joueurs sans nom arabe"] + sorted(I.MISSING["player"]))
+    new = "\n".join(lines) + "\n"
+    if not os.path.exists(rep) or open(rep, encoding="utf-8").read() != new:
+        open(rep, "w", encoding="utf-8").write(new)
+        changed += 1
+    print(f"{len(I.MISSING['club'])} clubs et {len(I.MISSING['player'])} joueurs sans nom arabe (voir scripts/noms-ar-manquants.txt)")
     print(f"{len(written)} pages traitées, {changed} fichiers modifiés")
     return 0
 
