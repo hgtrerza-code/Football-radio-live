@@ -456,6 +456,12 @@ footer{border-top:1px solid var(--bd);margin-top:2.5rem;padding:1rem 0 2rem;colo
 .av::before{content:attr(data-i)}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1e293b}
 html[dir=rtl] body{text-align:right}
 @media(max-width:560px){.m li{grid-template-columns:1fr auto}.m .d{grid-column:1/-1}}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}.tw table{min-width:0}
+@media(max-width:700px){
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+table{font-size:.82rem}th,td{padding:8px 6px}th{font-size:.62rem;letter-spacing:0}td.n,th.n{width:26px;padding-inline:4px}
+.pl{gap:6px}.av{width:28px;height:28px;font-size:.6rem}.av img{width:28px;height:28px}
+td:nth-child(n+4),th:nth-child(n+4){text-align:center;width:34px}}
 """
 
 TS_RE = re.compile(r"<!--TS-->.*?<!--/TS-->", re.S)
@@ -507,7 +513,7 @@ def page(L, title, desc, rel, body, ld, noindex=False):
 {GM.shell_parts()[1]}
 {header}
 <main class="c">
-{body}
+{body.replace('<table>', '<div class="tw"><table>').replace('</table>', '</table></div>')}
 </main>
 {footer}</body></html>
 """
