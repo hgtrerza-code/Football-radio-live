@@ -45,8 +45,9 @@
     if (!box) build(href);
     var sh = document.querySelector("#tabbar .more-sheet"); if (sh) sh.hidden = true; document.body.classList.remove("more-open");
     var mb = document.querySelector("#tabbar .more-btn"); if (mb) mb.setAttribute("aria-expanded", "false");
+    window.scrollTo(0, 0);   // l'accueil revient en haut : le cadre se cale sous la barre d'onglets, jamais au milieu de la page
     open = true; box.hidden = false; place(); mark(true);
-    lock(true);
+    lock(true); if (window.requestAnimationFrame) requestAnimationFrame(place);
     if (push && location.pathname !== href) { try { history.pushState({ mj: 1 }, "", href); } catch (e) { } }
   }
   function hide() {
