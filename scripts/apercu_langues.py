@@ -78,6 +78,16 @@ def main():
         f = f"{lang}/index.html"
         h = open(f, encoding="utf8").read()
         sec = section(lang, d)
+        # emplacement manquant : on le recrée après la note de la page
+        if not re_marks.search(h) and not re_empty.search(h):
+            h = h.replace('<p class="note" id="static-note"></p>', '<p class="note" id="static-note"></p>\n        <!--APERCU-START--><!--APERCU-END-->', 1)
+        # le script de la page reconstruit l'aperçu en français : on le réserve aux pages françaises
+        js = 'var sec = document.getElementById("apercu-matchs"); if (!sec) return true;'
+        guard = ' if (document.documentElement.lang !== "fr") return true;'
+        if guard not in h:
+            h = h.replace(js, js + guard)
+        css = '<style>#apercu-matchs::after{content:"▼"}#apercu-matchs.open::after{content:"▲"}</style>'
+        sec = sec.replace('</section>', css + '</section>')
         if re_marks.search(h):
             new = re_marks.sub(lambda _: sec, h)
         elif re_empty.search(h):
