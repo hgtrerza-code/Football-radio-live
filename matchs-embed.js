@@ -29,6 +29,12 @@
     var rm = document.getElementById("radio-mini");
     if (rm && window.MutationObserver) new MutationObserver(place).observe(rm, { attributes: true, attributeFilter: ["class"] });
   }
+  // Une seule barre de défilement : la page de l'accueil est figée tant que le cadre « Matchs » est ouvert (sinon deux barres se superposent).
+  function lock(on) {
+    var h = document.documentElement, b = document.body;
+    if (on) { h.style.overflow = "hidden"; b.style.overflow = "hidden"; }
+    else { h.style.overflow = ""; b.style.overflow = ""; }
+  }
   function mark(on) {
     var a = document.querySelector("#tabbar a[data-mj]");
     var all = document.querySelectorAll("#tabbar [data-go]");
@@ -40,11 +46,13 @@
     var sh = document.querySelector("#tabbar .more-sheet"); if (sh) sh.hidden = true; document.body.classList.remove("more-open");
     var mb = document.querySelector("#tabbar .more-btn"); if (mb) mb.setAttribute("aria-expanded", "false");
     open = true; box.hidden = false; place(); mark(true);
+    lock(true);
     if (push && location.pathname !== href) { try { history.pushState({ mj: 1 }, "", href); } catch (e) { } }
   }
   function hide() {
     if (!open) return;
     open = false; box.hidden = true; mark(false);
+    lock(false);
   }
   document.addEventListener("click", function (e) {
     var tb = e.target.closest && e.target.closest("#tabbar");
