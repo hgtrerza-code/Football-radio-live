@@ -1,0 +1,53 @@
+name: Corrections SEO
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  corriger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Appliquer et publier
+        run: |
+          cat > /tmp/fix.py <<'PY'
+          import glob, re
+          BRAND = '<b>FootLive <span>Pro</span></b><span class="sr-only">'
+          CSS = '<style id="bw-css">h1 .bw::before{content:"FootLive "}h1 .bw::after{content:"Pro";color:var(--accent)}</style>\n'
+          LOOP = 'track.innerHTML = html + html;'
+          NEW = 'track.innerHTML = html + \'<span aria-hidden="true" data-nosnippet style="display:contents">\' + html + \'</span>\';'
+          h = t = 0
+          for p in glob.glob("**/*.html", recursive=True):
+              s = o = open(p, encoding="utf-8", newline="").read()
+              if BRAND in s and "</head>" in s:
+                  # H1 : le texte ne contient plus que le sujet de la page ; la marque est dessinée en CSS
+                  s = re.sub(re.escape(BRAND) + r'\s*(?:[:–—-]\s*)?', '<b class="bw"></b><span class="sr-only">', s)
+                  s = s.replace("</head>", CSS + "</head>", 1)
+                  h += 1
+              if LOOP in s:
+                  s = s.replace(LOOP, NEW); t += 1
+              if s != o:
+                  open(p, "w", encoding="utf-8", newline="").write(s)
+          s = open("sw.js", encoding="utf-8").read()
+          s = re.sub(r'const VERSION = "[^"]*";', 'const VERSION = "2026-12-21-seo1";', s)
+          s = s.replace("fetch(req).then(function (res) {\n        if (res && res.ok) { var copy = res.clone(); caches.open(PAGE_CACHE)",
+                        'fetch(req, { cache: "no-cache" }).then(function (res) {\n        if (res && res.ok) { var copy = res.clone(); caches.open(PAGE_CACHE)')
+          open("sw.js", "w", encoding="utf-8").write(s)
+          print("H1 :", h, "| bandeaux :", t)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            python3 /tmp/fix.py
+            node --check sw.js
+            git add -u
+            if git diff --cached --quiet; then echo "Rien à changer"; exit 0; fi
+            git commit -m "SEO : H1, bandeau, service worker"
+            git push && exit 0
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard "origin/$GITHUB_REF_NAME"
+          done
+          exit 1

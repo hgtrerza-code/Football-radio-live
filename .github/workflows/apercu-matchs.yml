@@ -37,6 +37,10 @@ jobs:
           echo "== Fichiers modifiés non ajoutés :"; git status --short | grep -v '^[AMDR] ' || echo "aucun"
           if ! git diff --cached --quiet; then
             git commit -m "Aperçu des matchs du jour"
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && exit 0
+              git rebase --abort || true
+              sleep 20
+            done
+            exit 1
           fi
