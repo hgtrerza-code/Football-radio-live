@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "generated": "2026-12-21T21:38:32.925Z",
+ "generated": "2026-12-21T21:59:46.505Z",
  "extra": 7,
  "matches": [
   {
@@ -10,8 +10,8 @@
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/23.png",
-   "state": "in",
-   "label": "80'",
+   "state": "post",
+   "label": "90'+10'",
    "home": "Chelsea",
    "away": "Aston Villa",
    "h": 0,
@@ -27,7 +27,7 @@
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/15.png",
    "state": "in",
-   "label": "75'",
+   "label": "90'+6'",
    "home": "Athletic Club",
    "away": "Real Betis",
    "h": 2,
@@ -59,10 +59,10 @@
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
    "ll": "https://a.espncdn.com/i/leaguelogos/soccer/500-dark/14.png",
    "state": "in",
-   "label": "45'+3'",
+   "label": "51'",
    "home": "FC Famalicao",
    "away": "FC Porto",
-   "h": 1,
+   "h": 2,
    "a": 3,
    "venue": "Estádio Municipal 22 de Junho",
    "place": "Vila Nova de Famalicão, Portugal"
