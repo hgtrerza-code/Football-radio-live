@@ -1,0 +1,48 @@
+name: Style 5 des scores
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Appliquer et publier
+        run: |
+          cat > /tmp/s5.py <<'PY'
+          import glob
+          OLD = "if(m){el.appendChild(mk('s1',m[1]));el.appendChild(mk('sep',' - '));el.appendChild(mk('s2',m[2]));}"
+          NEW = ("if(m){var a=+m[1],b=+m[2];el.appendChild(mk(a>b?'s1 w':'s1',m[1]));el.appendChild(mk('sep',' - '));"
+                 "el.appendChild(mk(b>a?'s2 w':'s2',m[2]));el.classList.toggle('hw',a!==b);}")
+          CSS = ('<style id="sc5">'
+                 '.m-row .m-score:not(.next),.m-row .m-score:not(.next) .s1,.m-row .m-score:not(.next) .s2{color:var(--text-main)!important;'
+                 'background:rgba(255,255,255,.05)!important;border-color:var(--border)!important;box-shadow:none!important}'
+                 '.m-row .m-score.hw .s1:not(.w),.m-row .m-score.hw .s2:not(.w){color:var(--text-muted)!important}'
+                 '.m-row .m-score.hw .w{color:var(--accent)!important}'
+                 '@media(min-width:601px){.m-row .m-score:not(.next) .s1,.m-row .m-score:not(.next) .s2{background:transparent!important;border-color:transparent!important}}'
+                 '</style>\n')
+          n = 0
+          for p in glob.glob("**/*.html", recursive=True):
+              s = open(p, encoding="utf-8", newline="").read()
+              if OLD in s and "</head>" in s:
+                  s = s.replace(OLD, NEW).replace("</head>", CSS + "</head>", 1)
+                  open(p, "w", encoding="utf-8", newline="").write(s)
+                  n += 1
+          print("pages modifiées :", n)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            python3 /tmp/s5.py
+            git add -u
+            if git diff --cached --quiet; then echo "Rien à changer"; exit 0; fi
+            git commit -m "Scores : vert pour l'équipe qui mène"
+            git push && exit 0
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard "origin/$GITHUB_REF_NAME"
+          done
+          exit 1
