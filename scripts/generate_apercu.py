@@ -326,6 +326,44 @@ def write_if_changed(path, old, new):
     print(f"✓ {path} : mis à jour")
 
 
+def botola_365(now):
+    """Secours Botola Pro : matchs lus sur 365Scores (J-7 à J+14). Renvoie [] en cas d'échec."""
+    found = {}
+    for n in range(-7, 15):
+        d = (now.date() + timedelta(days=n)).strftime("%d/%m/%Y")
+        try:
+            j = http_get("https://webws.365scores.com/web/games/allscores/?appTypeId=5&langId=1&timezoneName=Europe/Paris"
+                         f"&userCountryId=-1&startDate={d}&endDate={d}&sports=1&showOdds=false")
+            countries = {c["id"]: c.get("name") or "" for c in j.get("countries") or []}
+            ids = set()
+            for c in j.get("competitions") or []:
+                nm = c.get("name") or ""
+                if (re.search(r"botola", nm, re.I) and not re.search(r"\b(2|II|women|u\d\d)\b", nm, re.I)
+                        and re.search(r"morocco|maroc", countries.get(c.get("countryId"), ""), re.I)):
+                    ids.add(c["id"])
+            for g in j.get("games") or []:
+                if g.get("competitionId") not in ids:
+                    continue
+                h, a = g.get("homeCompetitor") or {}, g.get("awayCompetitor") or {}
+                if not h.get("name") or not a.get("name"):
+                    continue
+                txt = str(g.get("statusText") or "")
+                off = bool(re.search(r"postpon|cancel|suspend|abandon", txt, re.I))
+                state = "post" if g.get("statusGroup") == 4 else "in" if g.get("statusGroup") == 3 else "pre"
+                score = lambda v: None if v is None or v < 0 else int(v)
+                found[g["id"]] = {
+                    "id": "n" + str(g["id"]), "start": datetime.fromisoformat(g["startTime"].replace("Z", "+00:00")),
+                    "league": "Botola Pro", "off": off, "state": "pre" if off else state,
+                    "clock": str(g.get("gameTimeDisplay") or ""), "home": h["name"], "away": a["name"],
+                    "hs": score(h.get("score")), "as": score(a.get("score")),
+                    "venue": (g.get("venue") or {}).get("name") or "", "place": "",
+                }
+        except Exception as e:
+            print(f"  ! 365Scores {d} : {e}")
+    print(f"  Botola Pro (365Scores) : {len(found)} matchs")
+    return sorted(found.values(), key=lambda m: m["start"])
+
+
 def main():
     now = datetime.now(PARIS)
     per_comp = []
@@ -339,6 +377,10 @@ def main():
             ev = ev or e
         events = parse_events(ev, name)
         rows = parse_standings(std)
+        if slug == "botola-pro" and not events:
+            events = botola_365(now)
+            if events:
+                ev = ev or {}
         print(f"  {name} : {len(events)} matchs récupérés, {len(rows)} lignes de classement")
         path = f"{slug}.html"
         if ev is None and std is None:
