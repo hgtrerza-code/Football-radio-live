@@ -4,7 +4,7 @@
  * - Jamais de cache pour les API (Workers, ESPN, 365Scores, YouTube), les flux radio ni les requêtes non GET.
  * Pour forcer une mise à jour chez tous les visiteurs, changer VERSION.
  */
-const VERSION = "2026-12-21-4";
+const VERSION = "2026-12-21-seo1";
 const STATIC_CACHE = "flp-static-" + VERSION;
 const PAGE_CACHE = "flp-pages-" + VERSION;
 const MAX_PAGES = 40;   // le cache des pages visitées ne grossit pas sans limite
@@ -48,7 +48,7 @@ self.addEventListener("fetch", function (event) {
 
   if (req.mode === "navigate" || (req.headers.get("accept") || "").indexOf("text/html") !== -1) {
     event.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req, { cache: "no-cache" }).then(function (res) {
         if (res && res.ok) { var copy = res.clone(); caches.open(PAGE_CACHE).then(function (c) { return c.put(req, copy).then(function () { return trimPages(c); }); }).catch(function () {}); }
         return res;
       }).catch(function () {
