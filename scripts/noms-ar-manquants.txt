@@ -86,7 +86,6 @@ Lommel SK
 Londrina
 Los Chankas
 Macarthur FC
-Melbourne City FC
 Melgar
 Metaloglobus
 Minnesota United FC
@@ -166,8 +165,9 @@ Aboubakary Kanté
 Aboubakary Koita
 Abraham Marcus
 Adam Armstrong
+Adam Daghim
+Adam Hlozek
 Adam Phillips
-Adam Žulevič
 Adil Rhaili
 Adnane Abid
 Adrian Benedyczak
@@ -199,6 +199,7 @@ Alexander Bernabei
 Alexander Hofleitner
 Alexander Lind
 Alexandre Mendy
+Alexandros Kyziridis
 Alexandru Dobre
 Alexandru Mihai Isfan
 Alexandru Mitrita
@@ -222,7 +223,6 @@ Andrea Belotti
 Andrea Silipo
 Andreas Helmersen
 Andres Montaño
-Andrew Nabbout
 Andrew Neal
 Andrews Tetteh
 Andrey Estupiñán
@@ -248,6 +248,7 @@ Aribim Pepple
 Arnaldo Castillo
 Artem Maksimenko
 Artem Stepanov
+Arão Manuel Lologi
 August Priske
 Augustine Boakye
 Aune Heggebo
@@ -338,6 +339,7 @@ Dani Ramírez
 Dani de Wit
 Daniel Castro
 Daniel Karlsbakk
+Daniel Maldini
 Daniel Mosquera
 Daniele Montevago
 Danijel Sturm
@@ -355,7 +357,6 @@ Dejan Drazic
 Deniz Hümmet
 Dennis Dargahi
 Dennis Johnsen
-Devon Titus
 Dia Saba
 Diber Cambindo
 Diego Diellos
@@ -426,7 +427,6 @@ Florin Tanase
 Florián Monzón
 Francesco Salvemini
 Francis Amuzu
-Francis-Ikechukwu Onyeka
 Franco Ayunta
 Franco Fagúndez
 Franco Posse
@@ -443,7 +443,6 @@ Gabriel Ávalos
 Gamid Agalarov
 Gaspar Gentile
 Gatlin O'Donkor
-Gennaro Borrelli
 Geny Catamo
 George Byers
 George Melkadze
@@ -456,6 +455,7 @@ Gianluca Prestianni
 Gift Orban
 Gilson Benchimol
 Giuseppe Ambrosino
+Gjivai Zechiël
 Gonzalo Sosa
 Gonçalo Paciência
 Guilherme Augusto
@@ -519,6 +519,7 @@ Jajá
 Jake Evans
 Jalen Blesa
 Jamal Lowe
+Jan Schöppner
 Janderson
 Jann-Fiete Arp
 Janni Serra
@@ -537,7 +538,6 @@ Jesús Rodriguez
 Jhonder Cádiz
 Jhonny Vidales
 Jimmy Morgan
-Jithin Madathil Subran
 Joaquim
 Joaquin Larrivey
 Jochem Ritmeester Van De Kamp
@@ -568,6 +568,7 @@ Josh Woods
 Josias Lukembila
 Josimar Alcócer
 Josip Brekalo
+Josué Yamir Vergara Ortega
 José Alvarado
 José Angulo
 José Fajardo
@@ -584,6 +585,7 @@ Juan
 Juan Brunetta
 Juan Luis Anangono
 Juan Miritello
+Juan Muñiz
 Juan Sebastián Peña Bermúdez
 Jude Soonsup-Bell
 Julian Anaya
@@ -609,7 +611,6 @@ Keegan Jelacic
 Kein Sato
 Kelvin Ehibhatiomhan
 Kelvin Yeboah
-Kenan Kodro
 Keny Arroyo
 Kevin Serna
 Kevin Viveros
@@ -666,7 +667,6 @@ Luka Romero
 Luka Sucic
 Luke Hannant
 Luke Plange
-Lungelo Nguse
 Lyle Foster
 Léo Pereira
 Macaulay Langstaff
@@ -713,7 +713,6 @@ Melk
 Mexx Meerdink
 Michael Barrios
 Michael Estrada
-Michael Frey
 Michael Gregoritsch
 Michael Santos
 Michael Smith
@@ -734,9 +733,11 @@ Mohamed Alì Zoma
 Mohamed Elyounoussi
 Mohamed Haidara
 Mohamed Sankoh
+Mohammed Aimen
 Mokrane Bentoumi
 Montader Madjed
 Moses Cobnan
+Moses Mthembu
 Moses Usor
 Muhammed Nemil
 Mustapha Ubandoma
@@ -800,6 +801,7 @@ Pau Víctor
 Paul Gladon
 Paul Mullin
 Paulos Abraham
+Pedro Marques
 Pedro Perotti
 Pedro Rocha
 Pepijn Reulen
@@ -901,6 +903,7 @@ Tai Baribo
 Taisei Miyashiro
 Tashreeq Matthews
 Tasos Douvikas
+Taxiarchis Fountas
 Teboho Mokoena
 Thandolwenkosi Ngwenya
 Theo Leoni
@@ -912,18 +915,17 @@ Thom Van Bergen
 Thomas Jørgensen
 Thomas Sang
 Tiago Lima Leal
-Tiago Reis
 Tijjani Noslin
 Timothy Tillman
 Tino Kadewere
 Tobias Hedl
 Tobias Sana
 Todd Cantwell
-Tolcay Cigerci
 Tolu Arokodare
 Tom Barlow
 Tom Bradshaw
 Tomás Rodríguez
+Toni Martínez
 Tonni Adamsen
 Troy Parrott
 Tshepang Moremi
@@ -958,7 +960,6 @@ Yann Sturm
 Yassir Zabiri
 Yaya Fofana
 Yeison Guzmán
-Yoann Cathline
 Yorleys Mena
 Youcef Belaïli
 Younes Ebnoutalib
