@@ -20,7 +20,7 @@
   }
   function build(href) {
     box = document.createElement("div"); box.id = "mj-embed"; box.hidden = true;
-    box.style.cssText = "position:fixed;left:0;right:0;z-index:900;background:var(--bg-dark,#070b16)";
+    box.style.cssText = "position:fixed;left:0;right:0;z-index:90;background:var(--bg-dark,#070b16)";
     frame = document.createElement("iframe"); frame.title = "Matchs du jour"; frame.src = href;
     frame.style.cssText = "width:100%;height:100%;border:0;display:block;background:var(--bg-dark,#070b16)";
     frame.setAttribute("allow", "fullscreen");
