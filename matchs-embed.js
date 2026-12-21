@@ -16,6 +16,10 @@
     }
     var rm = document.getElementById("radio-mini");
     if (rm && rm.classList.contains("on")) { var rr = rm.getBoundingClientRect(); if (rr.top > h / 2) bottom = Math.max(bottom, h - rr.top); }
+    // L'en-tête (logo, Buts/langue, bandeau) reste collé en haut, au-dessus du cadre : le cadre démarre juste sous lui,
+    // sinon le titre « Matchs de foot aujourd'hui » et le début de la page passent dessous (mobile surtout).
+    var hd = document.querySelector("body > header") || document.querySelector("header");
+    if (hd) { var hb = Math.ceil(hd.getBoundingClientRect().bottom); if (hb > top && hb < h * 0.8) top = hb; }
     box.style.top = top + "px"; box.style.bottom = bottom + "px";
   }
   function build(href) {
@@ -25,7 +29,14 @@
     frame.style.cssText = "width:100%;height:100%;border:0;display:block;background:var(--bg-dark,#070b16)";
     frame.setAttribute("allow", "fullscreen");
     box.appendChild(frame); document.body.appendChild(box);
+    // Mobile : le bandeau de score de l'en-tête est masqué tant que « Matchs » est ouvert (plus de place pour les matchs).
+    var st = document.createElement("style");
+    st.textContent = "@media(max-width:700px){html.mj-open header #ticker{display:none!important}}";
+    document.head.appendChild(st);
     window.addEventListener("resize", place);
+    window.addEventListener("load", place);
+    var hd = document.querySelector("body > header") || document.querySelector("header");
+    if (hd && window.ResizeObserver) new ResizeObserver(place).observe(hd);   // l'en-tête change de hauteur (bandeau chargé, police, rotation)
     var rm = document.getElementById("radio-mini");
     if (rm && window.MutationObserver) new MutationObserver(place).observe(rm, { attributes: true, attributeFilter: ["class"] });
   }
@@ -46,13 +57,13 @@
     var sh = document.querySelector("#tabbar .more-sheet"); if (sh) sh.hidden = true; document.body.classList.remove("more-open");
     var mb = document.querySelector("#tabbar .more-btn"); if (mb) mb.setAttribute("aria-expanded", "false");
     window.scrollTo(0, 0);   // l'accueil revient en haut : le cadre se cale sous la barre d'onglets, jamais au milieu de la page
-    open = true; box.hidden = false; place(); mark(true);
+    open = true; document.documentElement.classList.add("mj-open"); box.hidden = false; place(); mark(true);
     lock(true); if (window.requestAnimationFrame) requestAnimationFrame(place);
     if (push && location.pathname !== href) { try { history.pushState({ mj: 1 }, "", href); } catch (e) { } }
   }
   function hide() {
     if (!open) return;
-    open = false; box.hidden = true; mark(false);
+    open = false; document.documentElement.classList.remove("mj-open"); box.hidden = true; mark(false);
     lock(false);
   }
   document.addEventListener("click", function (e) {
