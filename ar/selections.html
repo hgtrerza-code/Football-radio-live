@@ -1129,6 +1129,7 @@ html[data-selpage] #compbar{display:none!important}
 </style>
 <style id="rf-fix">.rf .rf-row{flex-wrap:wrap}.rf .rf-row #rb-q{flex:1 1 100%;width:100%;box-sizing:border-box}.rf .rf-row .region-select{flex:1 1 100%;width:100%;box-sizing:border-box;padding:11px 14px;font-size:.88rem;border-radius:14px}@media(min-width:700px){.rf .rf-row #rb-q{flex:1 1 0;width:auto}.rf .rf-row .region-select{flex:0 0 230px;width:230px}}.rgt{flex-wrap:wrap;row-gap:2px}</style>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style id="font-ar">html[lang=ar] body,html[lang=ar] button,html[lang=ar] input,html[lang=ar] select,html[lang=ar] textarea{font-family:'Cairo','Inter',sans-serif}</style><style id="bw-css">h1 .bw::before{content:"FootLive "}h1 .bw::after{content:"Pro";color:var(--accent)}</style>
+<style id="sc5">.m-row .m-score:not(.next),.m-row .m-score:not(.next) .s1,.m-row .m-score:not(.next) .s2{color:var(--text-main)!important;background:rgba(255,255,255,.05)!important;border-color:var(--border)!important;box-shadow:none!important}.m-row .m-score.hw .s1:not(.w),.m-row .m-score.hw .s2:not(.w){color:var(--text-muted)!important}.m-row .m-score.hw .w{color:var(--accent)!important}@media(min-width:601px){.m-row .m-score:not(.next) .s1,.m-row .m-score:not(.next) .s2{background:transparent!important;border-color:transparent!important}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="flcc"><circle cx="10" cy="10" r="10"/></clipPath>
@@ -4677,7 +4678,7 @@ document.addEventListener("click", function (e) { var s = e.target.closest && e.
   function split(el){
     if(el.dataset.sp)return; el.dataset.sp='1';
     var t=el.textContent,m=re.exec(t); el.textContent='';
-    if(m){el.appendChild(mk('s1',m[1]));el.appendChild(mk('sep',' - '));el.appendChild(mk('s2',m[2]));}
+    if(m){var a=+m[1],b=+m[2];el.appendChild(mk(a>b?'s1 w':'s1',m[1]));el.appendChild(mk('sep',' - '));el.appendChild(mk(b>a?'s2 w':'s2',m[2]));el.classList.toggle('hw',a!==b);}
     else{t=t.trim();el.appendChild(mk(t.toLowerCase()==='vs'?'vs':'lbl',t));}
   }
   function scan(n){
