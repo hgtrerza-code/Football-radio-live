@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "generated": "2026-12-20T23:37:26.457Z",
+ "generated": "2026-12-21T01:16:46.197Z",
  "extra": 7,
  "matches": [
   {
@@ -124,11 +124,11 @@
    "start": "2026-12-21T00:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/7258.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/7259.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "in",
+   "label": "47'",
    "home": "Municipal",
    "away": "Xelajú MC",
-   "h": 0,
+   "h": 1,
    "a": 0,
    "venue": "Estadio El Trébol",
    "place": "Estadio Cementos Progreso, Guatemala"
