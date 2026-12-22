@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "generated": "2026-12-21T23:32:42.408Z",
+ "generated": "2026-12-22T00:30:17.353Z",
  "extra": 10,
  "matches": [
   {
@@ -40,7 +40,7 @@
   {
    "id": "401936562",
    "lid": "18481",
-   "lg": "Football · England",
+   "lg": "England · EFL Trophy - Round of 32",
    "start": "2026-12-22T19:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/280.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/375.png",
@@ -51,12 +51,14 @@
    "h": 0,
    "a": 0,
    "venue": "The Hive Stadium",
-   "place": "Barnet, England"
+   "place": "Barnet, England",
+   "comp": "England · EFL Trophy - Round of 32",
+   "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/6986"
   },
   {
    "id": "401936573",
    "lid": "18481",
-   "lg": "Football · England",
+   "lg": "England · EFL Trophy - Round of 32",
    "start": "2026-12-22T19:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/301.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/21033.png",
@@ -67,12 +69,14 @@
    "h": 0,
    "a": 0,
    "venue": "Kenilworth Road",
-   "place": "Luton, England"
+   "place": "Luton, England",
+   "comp": "England · EFL Trophy - Round of 32",
+   "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/6986"
   },
   {
    "id": "401936575",
    "lid": "18481",
-   "lg": "Football · England",
+   "lg": "England · EFL Trophy - Round of 32",
    "start": "2026-12-22T19:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/340.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/346.png",
@@ -83,12 +87,14 @@
    "h": 0,
    "a": 0,
    "venue": "Meadow Lane",
-   "place": "Nottingham, England"
+   "place": "Nottingham, England",
+   "comp": "England · EFL Trophy - Round of 32",
+   "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/6986"
   },
   {
    "id": "401936555",
    "lid": "18481",
-   "lg": "Football · England",
+   "lg": "England · EFL Trophy - Round of 32",
    "start": "2026-12-22T19:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/344.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/19299.png",
@@ -99,12 +105,14 @@
    "h": 0,
    "a": 0,
    "venue": "Adams Park",
-   "place": "Wycombe, England"
+   "place": "Wycombe, England",
+   "comp": "England · EFL Trophy - Round of 32",
+   "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/6986"
   },
   {
    "id": "401880833",
    "lid": "3915",
-   "lg": "Football · England",
+   "lg": "England · League One",
    "start": "2026-12-22T19:45Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/304.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/309.png",
@@ -115,12 +123,14 @@
    "h": 0,
    "a": 0,
    "venue": "One Call Stadium",
-   "place": "Mansfield, England"
+   "place": "Mansfield, England",
+   "comp": "England · League One",
+   "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/2"
   },
   {
    "id": "401925379",
    "lid": "8316",
-   "lg": "Football · India",
+   "lg": "India · Indian Super League",
    "start": "2026-12-22T11:30Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/18851.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/18894.png",
@@ -131,12 +141,14 @@
    "h": 0,
    "a": 0,
    "venue": "Sree Kanteerava Stadium",
-   "place": "Bangalore, India"
+   "place": "Bangalore, India",
+   "comp": "India · Indian Super League",
+   "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/6172"
   },
   {
    "id": "401925378",
    "lid": "8316",
-   "lg": "Football · India",
+   "lg": "India · Indian Super League",
    "start": "2026-12-22T14:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/18003.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/20774.png",
@@ -147,7 +159,45 @@
    "h": 0,
    "a": 0,
    "venue": "Pandit Jawaharlal Nehru Stadium",
-   "place": "Fatorda, Goa, India"
+   "place": "Fatorda, Goa, India",
+   "comp": "India · Indian Super League",
+   "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/6172"
+  },
+  {
+   "id": "401945609",
+   "lid": "19834",
+   "lg": "International · Club Friendlies",
+   "start": "2026-12-22T14:00Z",
+   "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/232.png",
+   "al": "https://a.espncdn.com/i/teamlogos/soccer/500/17851.png",
+   "state": "pre",
+   "label": "0'",
+   "home": "Tigres UANL",
+   "away": "FC Juárez",
+   "h": 0,
+   "a": 0,
+   "venue": "Estadio Universitario",
+   "place": "San Nicolás de los Garza, Mexico",
+   "comp": "International · Club Friendlies",
+   "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/321"
+  },
+  {
+   "id": "401901980",
+   "lid": "3937",
+   "lg": "South Africa · Premier League",
+   "start": "2026-12-22T17:30Z",
+   "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/7085.png",
+   "al": "https://a.espncdn.com/i/teamlogos/soccer/500/7099.png",
+   "state": "off",
+   "label": "0'",
+   "home": "Orlando Pirates",
+   "away": "Polokwane City FC",
+   "h": 0,
+   "a": 0,
+   "venue": "Orlando Stadium",
+   "place": "Johannesburg, South Africa",
+   "comp": "South Africa · Premier League",
+   "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/414"
   },
   {
    "id": "401928184",
@@ -164,38 +214,6 @@
    "a": 0,
    "venue": "San Siro",
    "place": "Milano, Italy"
-  },
-  {
-   "id": "401945609",
-   "lid": "19834",
-   "lg": "Football · Mexico",
-   "start": "2026-12-22T14:00Z",
-   "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/232.png",
-   "al": "https://a.espncdn.com/i/teamlogos/soccer/500/17851.png",
-   "state": "pre",
-   "label": "0'",
-   "home": "Tigres UANL",
-   "away": "FC Juárez",
-   "h": 0,
-   "a": 0,
-   "venue": "Estadio Universitario",
-   "place": "San Nicolás de los Garza, Mexico"
-  },
-  {
-   "id": "401901980",
-   "lid": "3937",
-   "lg": "Football · South Africa",
-   "start": "2026-12-22T17:30Z",
-   "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/7085.png",
-   "al": "https://a.espncdn.com/i/teamlogos/soccer/500/7099.png",
-   "state": "off",
-   "label": "0'",
-   "home": "Orlando Pirates",
-   "away": "Polokwane City FC",
-   "h": 0,
-   "a": 0,
-   "venue": "Orlando Stadium",
-   "place": "Johannesburg, South Africa"
   }
  ],
  "soon": [],
