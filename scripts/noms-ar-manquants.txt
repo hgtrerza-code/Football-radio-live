@@ -426,7 +426,7 @@ Florián Monzón
 Francesco Salvemini
 Francis Amuzu
 Franco Ayunta
-Franco Fagúndez
+Franco Fagundez
 Franco Posse
 Franco Torres
 Frank Acheampong
@@ -875,7 +875,7 @@ Sander Egbers
 Santiago Hidalgo
 Sebastian Gronning
 Sebastian Mailat
-Sebastián Gutiérrez
+Sebastián Gutierrez
 Sebastián Sáez
 Sergi Solans
 Sergio Arribas
