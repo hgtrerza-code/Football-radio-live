@@ -833,7 +833,7 @@ function stat(){return get('/matchs-du-jour.json?t='+(Date.now()/60000|0)).then(
 function lgl(j){var o={};(j&&j.leagues||[]).forEach(function(l){var a=l.logos||[],d=a.filter(function(x){return(x.rel||[]).indexOf('dark')>-1})[0]||a[0];if(d&&d.href)o[String(l.id)]=d.href});return o}
 function th(u,s){return u&&u.indexOf('https://')===0?(u.indexOf('https://a.espncdn.com/i/')===0?'https://a.espncdn.com/combiner/i?img='+u.slice(21)+'&w='+s+'&h='+s:u):''}
 function badge(i,u){if(!i||!u||i.className==='lg')return;var s=th(u,48);if(!s)return;var ini=i.textContent,im=new Image();im.width=20;im.height=20;im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';im.onerror=function(){i.className='';i.textContent=ini};im.src=s;i.className='lg';i.textContent='';i.appendChild(im)}
-function lgh(li,u){var h=li.parentNode.previousElementSibling;if(!h||h.tagName!=='H2'||h.className==='lgh'||!u)return;var s=th(u,52);if(!s)return;var im=new Image();im.width=22;im.height=22;im.alt='';im.referrerPolicy='no-referrer';im.onerror=function(){im.remove()};im.src=s;h.className='lgh';h.insertBefore(im,h.firstChild)}
+function lgh(li,u){var h=li.parentNode.previousElementSibling;if(!h||h.tagName!=='H2'||!u)return;var x=h.querySelector('.lgx'),s=th(u,52);if(!x||!s||x._l)return;x._l=1;var im=new Image();im.width=22;im.height=22;im.alt='';im.referrerPolicy='no-referrer';im.onload=function(){if(x.parentNode)x.parentNode.replaceChild(im,x)};im.src=s}
 function logos(li,m){badge(li.querySelector('.th i'),m.hl);badge(li.querySelector('.ta i'),m.al);lgh(li,m.ll)}
 var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var li=e.target;li._s=1;io.unobserve(li);if(li._m)logos(li,li._m)}})},{rootMargin:'300px'}):null;
 function flag(){var e=document.querySelector('.lvd');if(e)e.hidden=!document.querySelector('.mm li[data-st="in"]')}
@@ -946,6 +946,42 @@ def hub_row(m, lang, today, t):
             f'<span class="ta">{team_badge(m["away"], m.get("al"))}<b>{esc(ar_name(m["away"], lang))}</b></span></a></li>')
 
 
+# Drapeau + logo devant chaque titre de compétition (mêmes règles que la page d'accueil)
+COUNTRY_ISO = {'england': 'gb-eng', 'scotland': 'gb-sct', 'wales': 'gb-wls', 'northern ireland': 'gb-nir', 'south africa': 'za', 'india': 'in', 'italy': 'it', 'mexico': 'mx', 'saudi arabia': 'sa', 'australia': 'au', 'guatemala': 'gt', 'norway': 'no', 'spain': 'es', 'france': 'fr', 'germany': 'de', 'portugal': 'pt', 'netherlands': 'nl', 'belgium': 'be', 'turkey': 'tr', 'morocco': 'ma', 'egypt': 'eg', 'algeria': 'dz', 'tunisia': 'tn', 'brazil': 'br', 'argentina': 'ar', 'colombia': 'co', 'chile': 'cl', 'uruguay': 'uy', 'paraguay': 'py', 'peru': 'pe', 'ecuador': 'ec', 'venezuela': 've', 'bolivia': 'bo', 'costa rica': 'cr', 'honduras': 'hn', 'el salvador': 'sv', 'united states': 'us', 'usa': 'us', 'canada': 'ca', 'japan': 'jp', 'china': 'cn', 'indonesia': 'id', 'thailand': 'th', 'malaysia': 'my', 'singapore': 'sg', 'israel': 'il', 'cyprus': 'cy', 'greece': 'gr', 'austria': 'at', 'switzerland': 'ch', 'denmark': 'dk', 'sweden': 'se', 'russia': 'ru', 'ukraine': 'ua', 'poland': 'pl', 'czech republic': 'cz', 'croatia': 'hr', 'serbia': 'rs', 'romania': 'ro', 'ireland': 'ie', 'ghana': 'gh', 'nigeria': 'ng', 'kenya': 'ke', 'uganda': 'ug'}
+ISO_RULES = [('bra[sz]il|campeonato brasileiro|copa do brasil|paulist|carioca|libertadores.*bra', 'br'), ('argentin|liga profesional|copa argentina', 'ar'), ('colombia|dimayor|categor[ií]a primera a', 'co'), ('chile|primera divisi[oó]n de chile', 'cl'), ('uruguay', 'uy'), ('paraguay', 'py'), ('peru|per[uú]', 'pe'), ('ecuador|liga pro', 'ec'), ('venezuela', 've'), ('bolivia', 'bo'), ('mexic|liga mx|liga de expansi', 'mx'), ('major league soccer|\\bmls\\b|\\busl\\b|us open cup', 'us'), ('canad', 'ca'), ('moroccan|botola|maroc|morocc', 'ma'), ('egypt', 'eg'), ('alger|ligue 1 mobilis', 'dz'), ('tunis', 'tn'), ('south africa|betway|psl\\b', 'za'), ('nigeria', 'ng'), ('saudi|roshn', 'sa'), ('qatar|stars league', 'qa'), ('emirat|uae|adnoc|pro league uae', 'ae'), ('j\\.? ?league|japan', 'jp'), ('k ?league|korea', 'kr'), ('chinese|china|super league china', 'cn'), ('a-league|austral', 'au'), ('india|isl\\b', 'in'), ('indonesia|liga 1 indonesia', 'id'), ('thai', 'th'), ('israel|ligat', 'il'), ('scottish|scotland', 'gb-sct'), ('welsh|wales', 'gb-wls'), ('irish|ireland|league of ireland', 'ie'), ('premier league|english|efl|league one|league two|fa cup|carabao|community shield|england', 'gb-eng'), ('\\bchampionship\\b', 'gb-eng'), ('la ?liga|spanish|spain|copa del rey|segunda divisi|supercopa de espa', 'es'), ('bundesliga|german|dfb|germany', 'de'), ('austria', 'at'), ('swiss|switzerland|super league suisse', 'ch'), ('ligue 1|ligue 2|french|france|coupe de france|trophée des champions', 'fr'), ('serie a|serie b|italian|italy|coppa italia|supercoppa italiana', 'it'), ('portug|primeira liga|ta[cç]a de portugal|liga portugal', 'pt'), ('eredivisie|dutch|netherlands|knvb', 'nl'), ('belgi|pro league|jupiler', 'be'), ('turk|s[uü]per lig|t[uü]rkiye', 'tr'), ('greek|greece|super league 1', 'gr'), ('russia', 'ru'), ('ukrain', 'ua'), ('poland|polish|ekstraklasa', 'pl'), ('denmark|danish|superliga', 'dk'), ('norw|eliteserien', 'no'), ('swed|allsvenskan', 'se'), ('croatia|hnl', 'hr'), ('serbia', 'rs'), ('romania', 'ro'), ('czech|fortuna', 'cz'), ('champions league|europa league|conference league|uefa|nations league|euro\\b|european', 'eu')]
+
+def flag_html(lg):
+    name = (lg or "").strip()
+    low = name.lower()
+    code = emo = ""
+    if low.startswith("football · "):
+        code = COUNTRY_ISO.get(low[len("football · "):], "")
+    if not code:
+        if re.search(r"caf\b|africa cup|afcon", low) and "south africa" not in low:
+            emo = "🌍"
+        elif re.search(r"fifa|world cup|international|friendl|amical", low):
+            emo = "🌐"
+        elif re.search(r"libertadores|sudamericana|conmebol|copa am", low):
+            emo = "🌎"
+        elif "côte d'ivoire" in low:
+            code = "ci"
+        elif "sénégal" in low or "senegal" in low:
+            code = "sn"
+        else:
+            code = next((c for p, c in ISO_RULES if re.search(p, name, re.I)), "")
+    if code:
+        return (f'<img class="fl" src="https://flagcdn.com/w40/{code}.png" alt="" width="22" height="15" loading="lazy" '
+                'style="width:22px;height:15px;object-fit:cover;border-radius:2px" onerror="this.remove()">')
+    return f'<span aria-hidden="true">{emo}</span>' if emo else ""
+
+BALL = '<span class="lgx" aria-hidden="true">⚽</span>'
+
+def lg_heading(lg, logo, title):
+    img = (f'<img src="{logo}" alt="" width="22" height="22" loading="lazy" decoding="async" '
+           'referrerpolicy="no-referrer" onerror="this.remove()">') if logo else BALL
+    return f'<h2 class="lgh">{flag_html(lg)}{img}{title}</h2>'
+
+
 def lg_sections(ms, lang, today, t):
     """Blocs « compétition » : titre (avec logo si connu) + cartes de match, dans l'ordre reçu."""
     by = {}
@@ -955,11 +991,7 @@ def lg_sections(ms, lang, today, t):
     for (lgfr, _lid), g in by.items():
         li = "".join(hub_row(m, lang, today, t) for m in g)
         lgl = logo_url(next((x.get("ll") for x in g if x.get("ll")), ""), 52) if lgfr != OTHER_LG else ""
-        if lgl:
-            out += (f'<h2 class="lgh"><img src="{lgl}" alt="" width="22" height="22" loading="lazy" decoding="async" '
-                    f'referrerpolicy="no-referrer" onerror="this.remove()">{esc(lg_name(lgfr, t))}</h2><ul class=\"mm\">{li}</ul>')
-        else:
-            out += f"<h2>{esc(lg_name(lgfr, t))}</h2><ul class=\"mm\">{li}</ul>"
+        out += lg_heading(lgfr, lgl, esc(lg_name(lgfr, t))) + f'<ul class="mm">{li}</ul>'
     return out
 
 
