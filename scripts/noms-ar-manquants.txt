@@ -16,7 +16,6 @@ Auckland FC
 Banfield
 Beijing Guoan
 Botafogo-SP
-Brisbane Roar FC
 Bromley
 CRB
 Cambridge United
@@ -164,7 +163,6 @@ Abdelrahman Magdy
 Abdiel Ayarza
 Aboubakary Kanté
 Aboubakary Koita
-Abraham Marcus
 Adam Armstrong
 Adam Daghim
 Adam Hlozek
@@ -296,7 +294,6 @@ Cameron Archer
 Cameron Harry Wilson
 Cameron McGeehan
 Carlo Boukhalfa
-Carlos Domínguez
 Carlos Garcés
 Carlos González
 Carlos Manuel Dos Santos Fortes
@@ -470,7 +467,6 @@ Hacène Benali
 Haris Tabakovic
 Harry Leonard
 Harumi Minamino
-Hector Hernández
 Heine Larsen
 Helinho
 Henrik Heggheim
@@ -551,6 +547,7 @@ John Yeboah
 Jon Dagur Thorsteinsson
 Jon Guruzeta
 Jonathan Asp Jensen
+Jonathan Aspropotamitis
 Jonathan Calleri
 Jonathan Clauss
 Jonathan Ikoné
@@ -747,7 +744,6 @@ Myron Bostdorp
 Myron van Brederode
 Nahki Wells
 Nahuel Bustos
-Nam Tae-Hee
 Nathan Saliba
 Nelson da Silva
 Neri Bandiera
@@ -843,6 +839,7 @@ Ro-Zangelo Daal
 Robbie Ure
 Robert Glatzel
 Roberto Fernández
+Roberto López
 Roberto Piccoli
 Robson
 Rodrigo Aguirre
@@ -902,6 +899,7 @@ Sydie Peck
 Sören Tengstedt
 Tai Baribo
 Taisei Miyashiro
+Tamble
 Tashreeq Matthews
 Tasos Douvikas
 Taxiarchis Fountas
@@ -976,4 +974,5 @@ Zini
 Zoran Mitrov
 Ángelo Sagal
 Ísak Jóhannesson
+Óscar Aranda
 Óscar Estupiñán
