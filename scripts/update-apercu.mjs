@@ -190,6 +190,28 @@ async function main() {
   }
   const yesterday = [...ydayMap.values()].sort((a, b) => a.id.localeCompare(b.id));
   const stat = await resolveLeagueNames([...seen.values()].filter(m => !m.known));
+  // Compétitions restées sans nom (« Football · pays ») : même source que la page d'accueil (365Scores) pour le vrai nom et le logo.
+  // On ne renseigne que « comp » et « ll » : ces matchs restent dans « autres matchs », l'aperçu de l'accueil ne change pas.
+  try {
+    const dd = today.replace(/-/g, "").replace(/(\d{4})(\d\d)(\d\d)/, "$3/$2/$1");
+    const url = "https://webws.365scores.com/web/games/allscores/?appTypeId=5&langId=1&timezoneName=Europe%2FParis&userCountryId=-1&startDate=" + dd + "&endDate=" + dd + "&sports=1&showOdds=false";
+    const j = await firstOf(["https://footlive2.hgtrerza.workers.dev/365?url=" + encodeURIComponent(url), url], 15000);
+    const comps = new Map((j.competitions || []).map(c => [c.id, c])), ctry = new Map((j.countries || []).map(c => [c.id, c]));
+    const nk = v => String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\b(fc|cf|afc|sc|ac|as|ud|cd|sd|club|de|the)\b/g, "").replace(/[^a-z0-9]/g, "");
+    const same = (x, y) => { x = nk(x); y = nk(y); return !!x && !!y && (x === y || x.includes(y) || y.includes(x)); };
+    let found = 0;
+    for (const m of seen.values()) {
+      if (m.lg !== OTHER) continue;
+      const g = (j.games || []).find(g => Math.abs(new Date(g.startTime) - new Date(m.start)) < 4 * 36e5 && same(m.home, (g.homeCompetitor || {}).name) && same(m.away, (g.awayCompetitor || {}).name));
+      if (!g) continue;
+      const c = comps.get(g.competitionId) || {}, name = g.competitionDisplayName || c.name, country = (ctry.get(c.countryId) || {}).name;
+      if (!name) continue;
+      m.comp = country ? country + " · " + name : name;
+      m.ll = "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/" + g.competitionId;
+      found++;
+    }
+    console.log("365Scores : " + found + " compétition(s) retrouvée(s).");
+  } catch (e) { console.log("365Scores indisponible : " + e.message); }
   const kept0 = [...seen.values()].filter(m => !BLOCK.test(m.lg) && !BLOCK.test(m.raw));
   const named = kept0.filter(m => m.lg !== OTHER)
     .sort((a, b) => rank(a.lg) - rank(b.lg) || a.lg.localeCompare(b.lg) || a.start.localeCompare(b.start));
@@ -210,6 +232,7 @@ async function main() {
   const USELESS = /^(?:football|soccer|regular season|league|cup|group|stage|round|matchday)?\s*$/i;
   const nameFor = m => {
     if (m.lg && m.lg !== OTHER) return m.lg;
+    if (m.comp) return m.comp;
     if (m.raw && !GENERIC.test(m.raw) && !USELESS.test(m.raw)) return frName(m.raw);
     const country = (m.place || "").split(",").pop().trim();
     return country ? "Football · " + country : OTHER;

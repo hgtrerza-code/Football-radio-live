@@ -262,6 +262,10 @@ LG_AR_EXTRA = {"Süper Lig": "الدوري التركي", "Liga MX": "الدور
 def lg_name(lg, t):
     if lg and lg.startswith("Football · "):          # compétition sans nom connu : « Football · pays », pays traduit
         return country_lg(lg, next((l for l in LANG_ORDER if T[l] is t), "fr"))
+    pre, sep, comp = (lg or "").partition(" · ")
+    if sep and pre.lower() in COUNTRY_ISO:          # « South Africa · Premier League » : pays traduit
+        full = country_lg("Football · " + pre, next((l for l in LANG_ORDER if T[l] is t), "fr"))
+        return full.partition(" · ")[2] + " · " + comp
     if t is T["ar"] and lg in LG_AR_EXTRA:
         return LG_AR_EXTRA[lg]
     return t["lg"].get(lg, lg)
@@ -954,6 +958,7 @@ def flag_html(lg):
     name = (lg or "").strip()
     low = name.lower()
     code = emo = ""
+    code = COUNTRY_ISO.get(low.partition(" · ")[0], "") if " · " in low else ""
     if low.startswith("football · "):
         code = COUNTRY_ISO.get(low[len("football · "):], "")
     if not code:
