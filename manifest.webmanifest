@@ -1,7 +1,7 @@
 {
   "name": "FootLive Pro : scores foot en direct, classements et radios",
   "short_name": "FootLive Pro",
-  "description": "Scores de football en direct, classements, actualités, programme TV et radios sport du monde entier.",
+  "description": "Scores de football en direct, classements, actualités, programme TV et radios foot internationales du monde entier.",
   "id": "/",
   "start_url": "/?source=pwa",
   "scope": "/",
