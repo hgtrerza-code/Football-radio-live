@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "generated": "2026-12-23T10:52:34.171Z",
+ "generated": "2026-12-23T17:46:03.249Z",
  "extra": 15,
  "matches": [],
  "others": [
@@ -36,6 +36,24 @@
    "a": 0,
    "venue": "Centro de Treinamento 2 Retrô futebol clube Brasil",
    "place": "Camaragibe, Brazil",
+   "comp": "International · Club Friendlies",
+   "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/321"
+  },
+  {
+   "id": "401944366",
+   "lid": "19834",
+   "lg": "International · Club Friendlies",
+   "start": "2026-12-23T20:00Z",
+   "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/225.png",
+   "al": "https://a.espncdn.com/i/teamlogos/soccer/500/9371.png",
+   "state": "pre",
+   "label": "0'",
+   "home": "Santos",
+   "away": "Cruz Azul Hidalgo",
+   "h": 0,
+   "a": 0,
+   "venue": "Estadio Corona",
+   "place": "Torreón, Mexico",
    "comp": "International · Club Friendlies",
    "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/321"
   },
@@ -76,27 +94,9 @@
    "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/321"
   },
   {
-   "id": "401942555",
-   "lid": "19834",
-   "lg": "International · Club Friendlies",
-   "start": "2026-12-23T21:30Z",
-   "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/231.png",
-   "al": "https://a.espncdn.com/i/teamlogos/soccer/500/229.png",
-   "state": "pre",
-   "label": "0'",
-   "home": "Puebla",
-   "away": "Necaxa",
-   "h": 0,
-   "a": 0,
-   "venue": "CAR (Centro de Alto Rendimiento)",
-   "place": "Mexico City, Mexico",
-   "comp": "International · Club Friendlies",
-   "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/321"
-  },
-  {
    "id": "401944636",
    "lid": "23541",
-   "lg": "Mexico · Liga MX Femenil",
+   "lg": "Mexico · Liga MX Femenil - Final",
    "start": "2026-12-23T02:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/22415.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/21537.png",
@@ -108,7 +108,7 @@
    "a": 3,
    "venue": "Estadio Banorte",
    "place": "Mexico City, Mexico",
-   "comp": "Mexico · Liga MX Femenil",
+   "comp": "Mexico · Liga MX Femenil - Final",
    "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/7143"
   },
   {
@@ -150,11 +150,11 @@
    "lid": "19834",
    "lg": "Football · Brazil",
    "start": "2026-12-23T13:00Z",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'",
    "home": "Maringá",
    "away": "Gremio Prudente",
-   "h": 0,
+   "h": 2,
    "a": 0,
    "venue": "Centro de Treinamento do Maringá",
    "place": "Maringá, Brazil"
@@ -189,20 +189,20 @@
    "place": "Goiatubanm, Brazil"
   },
   {
-   "id": "401944366",
+   "id": "401942555",
    "lid": "19834",
    "lg": "Football · Mexico",
-   "start": "2026-12-23T20:00Z",
-   "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/225.png",
-   "al": "https://a.espncdn.com/i/teamlogos/soccer/500/9371.png",
+   "start": "2026-12-23T21:30Z",
+   "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/231.png",
+   "al": "https://a.espncdn.com/i/teamlogos/soccer/500/229.png",
    "state": "pre",
    "label": "0'",
-   "home": "Santos",
-   "away": "Cruz Azul Hidalgo",
+   "home": "Puebla",
+   "away": "Necaxa",
    "h": 0,
    "a": 0,
-   "venue": "Estadio Corona",
-   "place": "Torreón, Mexico"
+   "venue": "CAR (Centro de Alto Rendimiento)",
+   "place": "Mexico City, Mexico"
   },
   {
    "id": "401878501",
