@@ -83,7 +83,46 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
   function toggleFav(n) { var f = favs(), i = f.indexOf(n); if (i >= 0) f.splice(i, 1); else f.push(n); try { localStorage.setItem("fl_favs", JSON.stringify(f)); } catch (e) { } paintHero(); }
 
   function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  /* Matchs 365Scores (Botola Pro) : identifiant « n123 ». On convertit la réponse au format attendu par la page. */
+  var N365 = /^n\d+$/.test(Q.get("id") || "");
+  function get365(path) { return getJSON("https://footlive2.hgtrerza.workers.dev/365?url=" + encodeURIComponent("https://webws.365scores.com/web/" + path)); }
+  function load365() {
+    var q = "appTypeId=5&langId=1&timezoneName=Europe%2FParis&userCountryId=-1";
+    return Promise.all([get365("game/?" + q + "&gameId=" + ID), get365("game/stats/?" + q + "&games=" + ID).catch(function () { return {}; })]).then(function (r) {
+      var g = r[0] && r[0].game; if (!g) throw new Error("365");
+      var H = g.homeCompetitor || {}, A = g.awayCompetitor || {}, P = {};
+      (g.members || []).forEach(function (m) { P[m.id] = m; });
+      var state = g.statusGroup === 4 ? "post" : g.statusGroup === 3 ? "in" : "pre";
+      var team = function (c) { return { id: c.id, displayName: c.name, logo: "https://imagecache.365scores.com/image/upload/f_png,w_96,h_96,c_limit,q_auto:eco/v2/Competitors/" + c.id }; };
+      var cp = function (c, side) { return { homeAway: side, team: team(c), score: state === "pre" || !(c.score >= 0) ? "" : String(c.score) }; };
+      var athlete = function (id) { return { athlete: { displayName: (P[id] || {}).name || "" } }; };
+      var events = (g.events || []).map(function (e) {
+        var t = e.eventType || {}, type = ((t.subTypeName || "") + " " + (t.name || "")).trim();
+        if (/own goal/i.test(type)) type = "Own Goal"; else if (/goal/i.test(t.name || "") && !/disallow|cancel|no goal/i.test(type)) type = "Goal"; else type = t.name || "";
+        return { type: { text: type }, scoringPlay: /^(own )?goal$/i.test(type), clock: { displayValue: e.gameTimeDisplay || (e.gameTime != null ? e.gameTime + "'" : "") },
+          team: { id: e.competitorId }, participants: e.playerId ? [athlete(e.playerId)] : [] };
+      });
+      var rosters = [H, A].map(function (c) {
+        var l = c.lineups || {};
+        return { team: team(c), formation: l.formation || "", roster: (l.members || []).filter(function (m) { return (m.status === 1 || m.status === 2) && (P[m.id] || {}).name; }).map(function (m) {
+          return { starter: m.status === 1, jersey: P[m.id].jerseyNumber, athlete: { displayName: P[m.id].name } };
+        }) };
+      }).filter(function (t) { return t.roster.length; });
+      var MAP = [["possessionPct", /^possession/i], ["totalShots", /^(total )?shots$/i], ["shotsOnTarget", /shots on (target|goal)/i], ["wonCorners", /corner/i], ["foulsCommitted", /^fouls/i],
+        ["yellowCards", /yellow/i], ["redCards", /red card/i], ["offsides", /offside/i], ["saves", /saves/i], ["totalPasses", /^(total )?passes$/i]];
+      var list = (r[1] || {}).statistics || [];
+      var stats = [H, A].map(function (c, i) {
+        var out = [];
+        MAP.forEach(function (m) { var x = list.filter(function (v) { return v.competitorId === c.id && m[1].test(v.name || ""); })[0]; if (x) out.push({ name: m[0], displayValue: String(x.value) }); });
+        return { homeAway: i ? "away" : "home", statistics: out };
+      });
+      return { header: { league: { name: "Botola Pro" }, competitions: [{ competitors: [cp(H, "home"), cp(A, "away")], date: g.startTime, venue: { fullName: (g.venue || {}).name },
+          status: { type: { state: state }, displayClock: g.gameTimeDisplay || "" } }] },
+        keyEvents: events, rosters: rosters, boxscore: { teams: stats[0].statistics.length ? stats : [] }, gameInfo: { venue: { fullName: (g.venue || {}).name } }, commentary: [] };
+    });
+  }
   function load() {
+    if (N365) return load365();
     var q = "?event=" + ID, tries = [PROXY + "soccer/" + SLUG + "/summary" + q, ESPN + SLUG + "/summary" + q];
     return getJSON(tries[0]).catch(function () { return getJSON(tries[1]); });
   }
@@ -264,14 +303,14 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
     getScore().then(function (ev) { if (ev) { var c = (ev.competitions || [])[0] || {}; applyS(build(c, ev, "")); } }).catch(function () { })
       .then(function () { if (S && S.state === "post") return; qTimer = setTimeout(quick, S && S.state === "in" ? 4000 : S && S.state === "pre" ? 45000 : 15000); });
   }
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && !(S && S.state === "post")) quick(); });
+  document.addEventListener("visibilitychange", function () { if (!N365 && !document.hidden && !(S && S.state === "post")) quick(); });
   function tick() {
     clearTimeout(sTimer);
     load().then(function (j) {
       data = j; var h = j.header || {}, c = (h.competitions || [])[0] || {};
       applyS(build(c, null, (h.league && h.league.name) || "")); paintBody();
       var st = (c.status && c.status.type) || {};
-      if (st.state !== "post") sTimer = setTimeout(tick, st.state === "in" ? 20000 : 60000);
+      if (st.state !== "post") sTimer = setTimeout(tick, st.state === "in" ? (N365 ? 10000 : 20000) : 60000);
     }).catch(function () { if (!data && !S) $("#app").innerHTML = '<div class="err">' + esc(D.err) + "</div>"; sTimer = setTimeout(tick, 30000); });
   }
   if (!ID) $("#app").innerHTML = '<div class="err">' + esc(D.err) + "</div>";
@@ -280,7 +319,8 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple
     var u = fromURL(), c0 = fromCache();
     S = u && c0 ? ((rank(c0.state) > rank(u.state) || (rank(c0.state) === rank(u.state) && tot(c0) > tot(u))) ? c0 : u) : (u || c0);
     paintHero(); paintBody();
-    quickAll(); quick(); tick();
+    if (!N365) { quickAll(); quick(); }
+    tick();
   }
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) navigator.serviceWorker.register("/sw.js").catch(function () { });
 })();
