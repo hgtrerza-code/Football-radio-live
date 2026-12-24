@@ -120,7 +120,6 @@ html.emb header,html.emb footer,html.emb #tabbar,html.emb .more-sheet{display:no
 <div class="st" id="st">afgelopen</div>
 <a class="cta" href="/match.html?id=n4922878&amp;lang=nl&amp;lg=Botola%20Pro">▶ Volg de wedstrijd live (statistieken, opstellingen, goals)</a><a class="cta alt" href="/nl/radio.html">📻 Luister naar voetbalradio</a>
 </section>
-<div id="d365"></div>
 
 <h2>Aanvangstijd Raja Casablanca – Wydad AC in jouw land</h2>
 <table><thead><tr><th>Stad</th><th>Aftrap</th></tr></thead><tbody><tr><td>Parijs / Brussel</td><td dir="ltr">19:00</td></tr><tr><td>Londen</td><td dir="ltr">18:00</td></tr><tr><td>Casablanca</td><td dir="ltr">18:00</td></tr><tr><td>Algiers / Tunis</td><td dir="ltr">19:00</td></tr><tr><td>Dakar / Abidjan</td><td dir="ltr">18:00</td></tr><tr><td>Montreal</td><td dir="ltr">13:00</td></tr></tbody></table>
@@ -168,26 +167,6 @@ r[2].forEach(function(m){evs[m.id]={competitions:[{competitors:[{homeAway:'home'
 function active(){return near(ISO,6)||sib.some(function(li){return near(li.dataset.iso,4)})}
 tick();setInterval(function(){if(active())tick()},ID.charAt(0)==='n'?15000:60000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()})})();
-</script><style>#d365 h2{margin:18px 0 8px}#d365 .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}#d365 ul{list-style:none;margin:0;padding:0}#d365 li{padding:4px 0}#d365 .s{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}</style>
-<script>
-(function(){var GID="4922878",ISO="2026-12-24T18:00:00.000Z",L={"ev": "Doelpunten en gebeurtenissen", "xi": "Basiself", "sub": "Wisselspelers", "st": "Statistieken"},box=document.getElementById('d365');if(!box||!window.fetch)return;
-var Q='appTypeId=5&langId=1&timezoneName=Europe%2FParis&userCountryId=-1';
-function get(path){return fetch('https://footlive2.hgtrerza.workers.dev/365?url='+encodeURIComponent('https://webws.365scores.com/web/'+path),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
-function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function draw(r){var g=(r[0]||{}).game;if(!g)return;var H=g.homeCompetitor||{},A=g.awayCompetitor||{},P={};
-(g.members||[]).forEach(function(m){P[m.id]=m});
-function name(id){return(P[id]||{}).name||''}
-var html='';
-var ev=(g.events||[]).map(function(e){var side=e.competitorId===H.id?H:A;return'<li><bdi dir="ltr">'+esc(e.gameTimeDisplay||(e.gameTime!=null?e.gameTime+"'":''))+'</bdi> · '+esc((e.eventType||{}).name)+' · '+esc(name(e.playerId))+' ('+esc(side.name)+')</li>'}).join('');
-if(ev)html+='<h2>'+esc(L.ev)+'</h2><ul>'+ev+'</ul>';
-function team(c,status){return((c.lineups||{}).members||[]).filter(function(m){return m.status===status&&name(m.id)}).map(function(m){return'<li><bdi dir="ltr">'+esc((P[m.id]||{}).jerseyNumber)+'</bdi> '+esc(name(m.id))+'</li>'}).join('')}
-[[1,L.xi],[2,L.sub]].forEach(function(k){var h=team(H,k[0]),a=team(A,k[0]);if(h||a)html+='<h2>'+esc(k[1])+'</h2><div class="g"><div><b>'+esc(H.name)+'</b><ul>'+h+'</ul></div><div><b>'+esc(A.name)+'</b><ul>'+a+'</ul></div></div>'});
-var S={},order=[];((r[1]||{}).statistics||[]).forEach(function(x){if(!S[x.name]){S[x.name]={};order.push(x.name)}S[x.name][x.competitorId]=x.value});
-if(order.length)html+='<h2>'+esc(L.st)+'</h2>'+order.map(function(n){return'<div class="s"><b>'+esc(S[n][H.id]==null?'–':S[n][H.id])+'</b><span>'+esc(n)+'</span><b>'+esc(S[n][A.id]==null?'–':S[n][A.id])+'</b></div>'}).join('');
-if(html)box.innerHTML=html}
-function tick(){if(document.hidden)return;Promise.all([get('game/?'+Q+'&gameId='+GID),get('game/stats/?'+Q+'&games='+GID)]).then(draw)}
-tick();setInterval(function(){if(Math.abs(Date.now()-new Date(ISO).getTime())<=4*36e5)tick()},30000);
-})();
 </script><footer><div class="c"><nav class="lang-links" aria-label="Taal"><a href="/matchs/raja-casablanca-wydad-ac-n4922878.html" hreflang="fr" lang="fr">Français</a><a href="/en/matchs/raja-casablanca-wydad-ac-n4922878.html" hreflang="en" lang="en">English</a><a href="/es/matchs/raja-casablanca-wydad-ac-n4922878.html" hreflang="es" lang="es">Español</a><a href="/it/matchs/raja-casablanca-wydad-ac-n4922878.html" hreflang="it" lang="it">Italiano</a><a href="/nl/matchs/raja-casablanca-wydad-ac-n4922878.html" hreflang="nl" lang="nl" aria-current="true">Nederlands</a><a href="/de/matchs/raja-casablanca-wydad-ac-n4922878.html" hreflang="de" lang="de">Deutsch</a><a href="/ar/matchs/raja-casablanca-wydad-ac-n4922878.html" hreflang="ar" lang="ar">العربية</a></nav><nav class="legal-links" aria-label="Juridische informatie"><a href="/mentions-legales.html">Juridische informatie</a><a href="/confidentialite.html">Privacy</a><a href="/contact.html">Contact</a><a href="/a-propos.html">Over ons</a></nav><p>FootLive Pro © 2026</p></div></footer>
 <script>
 (function(){var bar=document.getElementById('tabbar');if(!bar)return;var box=bar.querySelector('.container');if(!box)return;
