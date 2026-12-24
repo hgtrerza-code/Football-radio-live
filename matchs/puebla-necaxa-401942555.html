@@ -114,6 +114,7 @@ html.emb header,html.emb footer,html.emb #tabbar,html.emb .more-sheet{display:no
 <div class="st" id="st">terminé</div>
 <a class="cta" href="/match.html?id=401942555&amp;lang=fr&amp;lg=Football%20%C2%B7%20Mexique">▶ Suivre le match en direct (stats, compos, buts)</a><a class="cta alt" href="/radio.html">📻 Écouter une radio foot</a>
 </section>
+
 <p>Lieu : CAR (Centro de Alto Rendimiento), Mexico City, Mexico.</p>
 <h2>Heure du match Puebla – Necaxa selon votre pays</h2>
 <table><thead><tr><th>Ville</th><th>Coup d&#x27;envoi</th></tr></thead><tbody><tr><td>Paris / Bruxelles</td><td dir="ltr">22:30</td></tr><tr><td>Londres</td><td dir="ltr">21:30</td></tr><tr><td>Casablanca</td><td dir="ltr">21:30</td></tr><tr><td>Alger / Tunis</td><td dir="ltr">22:30</td></tr><tr><td>Dakar / Abidjan</td><td dir="ltr">21:30</td></tr><tr><td>Montréal</td><td dir="ltr">16:30</td></tr></tbody></table>
@@ -148,9 +149,18 @@ sib.forEach(function(li){var ev=evs[li.dataset.id];if(!ev)return;var m=info(ev),
 var sc2=(m.state==="in"||m.state==="post")&&m.h!=null&&m.a!=null?'<bdi dir="ltr">'+esc(m.h)+"\u2013"+esc(m.a)+"</bdi>":"";
 sm.innerHTML=m.state==="in"?esc(ST.live)+(m.clock?" \u00b7 "+esc(m.clock):"")+(sc2?" \u00b7 "+sc2:""):m.state==="post"?(sc2?sc2+" \u00b7 ":"")+esc(ST.post):m.state==="off"?esc(ST.off):esc(ST.pre);
 li.dataset.st=m.state;li.className=m.state==="in"?"lv":""})}
-function tick(){if(document.hidden)return;Promise.all([get(0),get(-1)]).then(function(r){var evs={};r.forEach(function(j){((j&&j.events)||[]).forEach(function(e){evs[String(e.id)]=e})});paint(evs)})}
+var f365c=null,f365t=0;
+function f365(iso){if(f365c&&Date.now()-f365t<15000)return f365c;f365t=Date.now();
+var dd=new Date(iso).toLocaleDateString('en-GB',{timeZone:'Europe/Paris'});
+var u='https://webws.365scores.com/web/games/allscores/?appTypeId=5&langId=1&timezoneName=Europe%2FParis&userCountryId=-1&startDate='+dd+'&endDate='+dd+'&sports=1&showOdds=false';
+return f365c=fetch('https://footlive2.hgtrerza.workers.dev/365?url='+encodeURIComponent(u),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return(j.games||[]).map(function(g){
+var h=(g.homeCompetitor||{}).score,a=(g.awayCompetitor||{}).score,off=/postpon|cancel|suspend|abandon/i.test(g.statusText||''),st=off?'off':g.statusGroup===4?'post':g.statusGroup===3?'in':'pre';
+return{id:'n'+g.id,state:st,label:g.gameTimeDisplay||'',h:st!=='pre'&&h>=0?Number(h):null,a:st!=='pre'&&a>=0?Number(a):null}})}).catch(function(){return[]})}
+var N=ID.charAt(0)==='n'||sib.some(function(li){return li.dataset.id.charAt(0)==='n'});
+function tick(){if(document.hidden)return;Promise.all([get(0),get(-1),N?f365(ISO):[]]).then(function(r){var evs={};r.slice(0,2).forEach(function(j){((j&&j.events)||[]).forEach(function(e){evs[String(e.id)]=e})});
+r[2].forEach(function(m){evs[m.id]={competitions:[{competitors:[{homeAway:'home',score:m.h},{homeAway:'away',score:m.a}]}],status:{type:{state:m.state==='off'?'pre':m.state,name:m.state==='off'?'postponed':''},displayClock:m.label}}});paint(evs)})}
 function active(){return near(ISO,6)||sib.some(function(li){return near(li.dataset.iso,4)})}
-tick();setInterval(function(){if(active())tick()},60000);
+tick();setInterval(function(){if(active())tick()},ID.charAt(0)==='n'?15000:60000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()})})();
 </script><footer><div class="c"><nav class="lang-links" aria-label="Langue"><a href="/matchs/puebla-necaxa-401942555.html" hreflang="fr" lang="fr" aria-current="true">Français</a><a href="/en/matchs-du-jour.html" hreflang="en" lang="en">English</a><a href="/es/matchs-du-jour.html" hreflang="es" lang="es">Español</a><a href="/it/matchs-du-jour.html" hreflang="it" lang="it">Italiano</a><a href="/nl/matchs-du-jour.html" hreflang="nl" lang="nl">Nederlands</a><a href="/de/matchs-du-jour.html" hreflang="de" lang="de">Deutsch</a><a href="/ar/matchs-du-jour.html" hreflang="ar" lang="ar">العربية</a></nav><nav class="legal-links" aria-label="Informations légales"><a href="/mentions-legales.html">Mentions légales</a><a href="/confidentialite.html">Confidentialité</a><a href="/contact.html">Contact</a><a href="/a-propos.html">À propos</a></nav><p>FootLive Pro © 2026</p></div></footer>
 <script>

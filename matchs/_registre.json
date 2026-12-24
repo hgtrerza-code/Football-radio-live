@@ -14495,5 +14495,22 @@
 "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/321",
 "mn": 1,
 "seen": "2026-12-24"
+},
+"n4922878": {
+"id": "n4922878",
+"lg": "Botola Pro",
+"start": "2026-12-24T18:00:00.000Z",
+"hl": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v2/Competitors/8204",
+"al": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v2/Competitors/8326",
+"ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/557",
+"state": "post",
+"label": "Ended",
+"home": "Raja Casablanca",
+"away": "Wydad AC",
+"h": 3,
+"a": 2,
+"venue": "",
+"place": "Maroc",
+"seen": "2026-12-24"
 }
 }

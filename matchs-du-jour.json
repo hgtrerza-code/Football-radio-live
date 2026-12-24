@@ -1,8 +1,25 @@
 {
  "date": "2026-12-24",
- "generated": "2026-12-24T09:31:29.247Z",
+ "generated": "2026-12-24T20:42:41.273Z",
  "extra": 2,
- "matches": [],
+ "matches": [
+  {
+   "id": "n4922878",
+   "lg": "Botola Pro",
+   "start": "2026-12-24T18:00:00.000Z",
+   "hl": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v2/Competitors/8204",
+   "al": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v2/Competitors/8326",
+   "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/557",
+   "state": "post",
+   "label": "Ended",
+   "home": "Raja Casablanca",
+   "away": "Wydad AC",
+   "h": 3,
+   "a": 2,
+   "venue": "",
+   "place": "Maroc"
+  }
+ ],
  "others": [
   {
    "id": "401915250",
@@ -125,6 +142,24 @@
    "id": "401946427",
    "state": "off",
    "h": 0,
+   "a": 0
+  },
+  {
+   "id": "n4922875",
+   "state": "post",
+   "h": 1,
+   "a": 1
+  },
+  {
+   "id": "n4922876",
+   "state": "post",
+   "h": 1,
+   "a": 0
+  },
+  {
+   "id": "n4922877",
+   "state": "post",
+   "h": 2,
    "a": 0
   }
  ]

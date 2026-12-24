@@ -121,6 +121,7 @@ html.emb header,html.emb footer,html.emb #tabbar,html.emb .more-sheet{display:no
 <div class="st" id="st">انتهت</div>
 <a class="cta" href="/match.html?id=401879202&amp;lang=ar&amp;lg=%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%20%D8%A7%D9%84%D9%85%D9%85%D8%AA%D8%A7%D8%B2">▶ تابع المباراة مباشرة (إحصائيات، تشكيلات، أهداف)</a><a class="cta alt" href="/ar/radio.html">📻 استمع إلى راديو كرة القدم</a>
 </section>
+
 <p>الملعب: Stamford Bridge, London, England.</p>
 <h2>موعد مباراة ⁦Chelsea⁩ – ⁦Aston Villa⁩ حسب بلدك</h2>
 <table><thead><tr><th>المدينة</th><th>صافرة البداية</th></tr></thead><tbody><tr><td>باريس / بروكسل</td><td dir="ltr">21:00</td></tr><tr><td>لندن</td><td dir="ltr">20:00</td></tr><tr><td>الدار البيضاء</td><td dir="ltr">20:00</td></tr><tr><td>الجزائر / تونس</td><td dir="ltr">21:00</td></tr><tr><td>داكار / أبيدجان</td><td dir="ltr">20:00</td></tr><tr><td>مونتريال</td><td dir="ltr">15:00</td></tr></tbody></table>
@@ -155,9 +156,18 @@ sib.forEach(function(li){var ev=evs[li.dataset.id];if(!ev)return;var m=info(ev),
 var sc2=(m.state==="in"||m.state==="post")&&m.h!=null&&m.a!=null?'<bdi dir="ltr">'+esc(m.h)+"\u2013"+esc(m.a)+"</bdi>":"";
 sm.innerHTML=m.state==="in"?esc(ST.live)+(m.clock?" \u00b7 "+esc(m.clock):"")+(sc2?" \u00b7 "+sc2:""):m.state==="post"?(sc2?sc2+" \u00b7 ":"")+esc(ST.post):m.state==="off"?esc(ST.off):esc(ST.pre);
 li.dataset.st=m.state;li.className=m.state==="in"?"lv":""})}
-function tick(){if(document.hidden)return;Promise.all([get(0),get(-1)]).then(function(r){var evs={};r.forEach(function(j){((j&&j.events)||[]).forEach(function(e){evs[String(e.id)]=e})});paint(evs)})}
+var f365c=null,f365t=0;
+function f365(iso){if(f365c&&Date.now()-f365t<15000)return f365c;f365t=Date.now();
+var dd=new Date(iso).toLocaleDateString('en-GB',{timeZone:'Europe/Paris'});
+var u='https://webws.365scores.com/web/games/allscores/?appTypeId=5&langId=1&timezoneName=Europe%2FParis&userCountryId=-1&startDate='+dd+'&endDate='+dd+'&sports=1&showOdds=false';
+return f365c=fetch('https://footlive2.hgtrerza.workers.dev/365?url='+encodeURIComponent(u),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return(j.games||[]).map(function(g){
+var h=(g.homeCompetitor||{}).score,a=(g.awayCompetitor||{}).score,off=/postpon|cancel|suspend|abandon/i.test(g.statusText||''),st=off?'off':g.statusGroup===4?'post':g.statusGroup===3?'in':'pre';
+return{id:'n'+g.id,state:st,label:g.gameTimeDisplay||'',h:st!=='pre'&&h>=0?Number(h):null,a:st!=='pre'&&a>=0?Number(a):null}})}).catch(function(){return[]})}
+var N=ID.charAt(0)==='n'||sib.some(function(li){return li.dataset.id.charAt(0)==='n'});
+function tick(){if(document.hidden)return;Promise.all([get(0),get(-1),N?f365(ISO):[]]).then(function(r){var evs={};r.slice(0,2).forEach(function(j){((j&&j.events)||[]).forEach(function(e){evs[String(e.id)]=e})});
+r[2].forEach(function(m){evs[m.id]={competitions:[{competitors:[{homeAway:'home',score:m.h},{homeAway:'away',score:m.a}]}],status:{type:{state:m.state==='off'?'pre':m.state,name:m.state==='off'?'postponed':''},displayClock:m.label}}});paint(evs)})}
 function active(){return near(ISO,6)||sib.some(function(li){return near(li.dataset.iso,4)})}
-tick();setInterval(function(){if(active())tick()},60000);
+tick();setInterval(function(){if(active())tick()},ID.charAt(0)==='n'?15000:60000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()})})();
 </script><footer><div class="c"><nav class="lang-links" aria-label="اللغة"><a href="/matchs/chelsea-aston-villa-401879202.html" hreflang="fr" lang="fr">Français</a><a href="/en/matchs/chelsea-aston-villa-401879202.html" hreflang="en" lang="en">English</a><a href="/es/matchs/chelsea-aston-villa-401879202.html" hreflang="es" lang="es">Español</a><a href="/it/matchs/chelsea-aston-villa-401879202.html" hreflang="it" lang="it">Italiano</a><a href="/nl/matchs/chelsea-aston-villa-401879202.html" hreflang="nl" lang="nl">Nederlands</a><a href="/de/matchs/chelsea-aston-villa-401879202.html" hreflang="de" lang="de">Deutsch</a><a href="/ar/matchs/chelsea-aston-villa-401879202.html" hreflang="ar" lang="ar" aria-current="true">العربية</a></nav><nav class="legal-links" aria-label="معلومات قانونية"><a href="/mentions-legales.html">إشعار قانوني</a><a href="/confidentialite.html">الخصوصية</a><a href="/contact.html">اتصل بنا</a><a href="/a-propos.html">من نحن</a></nav><p>FootLive Pro © 2026</p></div></footer>
 <script>
