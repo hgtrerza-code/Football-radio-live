@@ -1,6 +1,6 @@
 {
  "date": "2026-12-24",
- "generated": "2026-12-24T02:47:08.416Z",
+ "generated": "2026-12-24T09:31:29.247Z",
  "extra": 2,
  "matches": [],
  "others": [
@@ -11,11 +11,11 @@
    "start": "2026-12-24T02:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/2057.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/7239.png",
-   "state": "in",
-   "label": "45'+1'",
+   "state": "post",
+   "label": "90'+6'",
    "home": "Alajuelense",
    "away": "Cartaginés",
-   "h": 0,
+   "h": 1,
    "a": 0,
    "venue": "Alejandro Morera Soto",
    "place": "Alajuela, Costa Rica",
@@ -29,12 +29,12 @@
    "start": "2026-12-24T01:00Z",
    "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/10124.png",
    "al": "https://a.espncdn.com/i/teamlogos/soccer/500/227.png",
-   "state": "pre",
-   "label": "0'",
+   "state": "post",
+   "label": "90'",
    "home": "Venados FC",
    "away": "América",
-   "h": 0,
-   "a": 0,
+   "h": 1,
+   "a": 2,
    "venue": "Estadio Carlos Iturralde Rivero",
    "place": "Mérida, Mexico",
    "comp": "International · Club Friendlies",
@@ -99,7 +99,7 @@
   },
   {
    "id": "401942562",
-   "state": "pre",
+   "state": "off",
    "h": 0,
    "a": 0
   },
@@ -123,7 +123,7 @@
   },
   {
    "id": "401946427",
-   "state": "pre",
+   "state": "off",
    "h": 0,
    "a": 0
   }
