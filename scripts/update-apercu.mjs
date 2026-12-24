@@ -135,6 +135,34 @@ function line(m) {
   return '<li><time datetime="' + esc(m.start) + '">' + hhmm(m.start) + "</time> — <a href=\"" + matchUrl(m) + "\">" + tl(m.hl, 16) + esc(m.home) + score + tl(m.al, 16) + esc(m.away) + "</a> <small>(" + esc(statusText(m)) + ")</small></li>";
 }
 
+// Botola Pro : ESPN ne fournit pas ces matchs ; on les prend sur 365Scores (comme la page d'accueil).
+async function botola365(day) {
+  const dd = day.split("-").reverse().join("/");
+  const url = "https://webws.365scores.com/web/games/allscores/?appTypeId=5&langId=1&timezoneName=Europe%2FParis&userCountryId=-1&startDate=" + dd + "&endDate=" + dd + "&sports=1&showOdds=false";
+  try {
+    const j = await firstOf(["https://footlive2.hgtrerza.workers.dev/365?url=" + encodeURIComponent(url), url], 15000);
+    const comps = new Map((j.competitions || []).map(c => [c.id, c])), ctry = new Map((j.countries || []).map(c => [c.id, c]));
+    const img = "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2";
+    const num = v => (v === undefined || v === null || v < 0) ? null : Number(v);
+    return (j.games || []).filter(g => {
+      const c = comps.get(g.competitionId) || {};
+      return /botola(?!.*(2|ii)\b)/i.test(g.competitionDisplayName || c.name || "") && /morocco/i.test((ctry.get(c.countryId) || {}).name || "")
+        && g.startTime && dayOf(g.startTime) === day && g.homeCompetitor && g.awayCompetitor;
+    }).map(g => {
+      const h = g.homeCompetitor, a = g.awayCompetitor;
+      const off = /postpon|cancel|suspend|abandon/i.test(g.statusText || "");
+      const state = off ? "off" : g.statusGroup === 4 ? "post" : g.statusGroup === 3 ? "in" : "pre";
+      return {
+        id: "n" + g.id, lg: "Botola Pro", start: new Date(g.startTime).toISOString(),
+        hl: img + "/v2/Competitors/" + h.id, al: img + "/v2/Competitors/" + a.id,
+        ll: img + "/v5/Competitions/light/" + g.competitionId,
+        state, label: g.gameTimeDisplay || g.statusText || "",
+        home: h.name, away: a.name, h: state === "pre" ? null : num(h.score), a: state === "pre" ? null : num(a.score),
+        venue: (g.venue && g.venue.name) || "", place: "Maroc", raw: "", lid: "", known: true
+      };
+    });
+  } catch (e) { console.log("365Scores (Botola) indisponible : " + e.message); return []; }
+}
 async function main() {
   const now = new Date(), today = dayOf(now);
   const base = new Date(today + "T12:00:00Z");
@@ -160,6 +188,11 @@ async function main() {
   for (const r of topRes) if (r.status === "fulfilled") for (const ev of (r.value.j.events || [])) {
     const m = normalize(ev, r.value.j);
     if (m && dayOf(m.start) === today) { m.lg = r.value.name; m.known = true; seen.set(m.id, m); }
+  }
+  for (const m of await botola365(today)) {
+    const nk = v => v.toLowerCase().normalize("NFD").replace(/[^a-z]/g, "").slice(0, 4);
+    const dup = [...seen.values()].some(x => Math.abs(new Date(x.start) - new Date(m.start)) < 4 * 36e5 && nk(x.home) === nk(m.home) && nk(x.away) === nk(m.away));
+    if (!dup) seen.set(m.id, m);
   }
   // Matchs des prochains jours (J+1 à J+SOON_DAYS) : alimentent les pages /matchs/ en avance.
   const soonDays = new Set(soonIdx.map(n => dayOf(new Date(base.getTime() + n * 864e5))));
@@ -188,6 +221,7 @@ async function main() {
       if (m && dayOf(m.start) === yday && m.h !== null && m.a !== null) ydayMap.set(m.id, { id: m.id, state: m.state, h: m.h, a: m.a });
     }
   }
+  for (const m of await botola365(yday)) if (m.h !== null && m.a !== null) ydayMap.set(m.id, { id: m.id, state: m.state, h: m.h, a: m.a });
   const yesterday = [...ydayMap.values()].sort((a, b) => a.id.localeCompare(b.id));
   const stat = await resolveLeagueNames([...seen.values()].filter(m => !m.known));
   // Compétitions restées sans nom (« Football · pays ») : même source que la page d'accueil (365Scores) pour le vrai nom et le logo.

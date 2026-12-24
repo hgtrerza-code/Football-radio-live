@@ -735,6 +735,10 @@ def build_match(m, siblings, lang, today):
     match_js = (MATCH_JS.replace("__ID__", str(m["id"])).replace("__ISO__", m["start"]).replace("__W__", WORKER)
                 .replace("__ST__", json.dumps({"live": t["s_in"], "post": t["s_post"], "pre": t["s_pre"], "off": t["s_off"]}, ensure_ascii=False)))
 
+    if str(m["id"]).startswith("n"):   # match 365Scores (Botola) : compositions, événements, statistiques
+        match_js += (DETAIL365_JS.replace("__GID__", str(m["id"])[1:]).replace("__ISO__", m["start"])
+                     .replace("__L__", json.dumps(dict(zip(("ev", "xi", "sub", "st"), D365_L[lang])), ensure_ascii=False)))
+    d365 = '<div id="d365"></div>' if str(m["id"]).startswith("n") else ""
     body = f"""<main class="c">
 <p class="crumbs"><a href="{pre}/">{esc(t['home'])}</a> {crumb_sep} <a href="{pre}/matchs-du-jour.html">{esc(t['mj'])}</a> {crumb_sep} {esc(iso(home))} – {esc(iso(away))}</p>
 <h1>{esc(t['m_h1'].format(**kwb))}</h1>
@@ -745,6 +749,7 @@ def build_match(m, siblings, lang, today):
 <div class="{stc}" id="st">{status_label(m, t)}</div>
 <a class="cta" href="{live_q}">{esc(t['cta1'])}</a><a class="cta alt" href="{pre}/radio.html">{esc(t['cta2'])}</a>
 </section>
+{d365}
 {venue}
 <h2>{esc(t['h2_time'].format(**kwb))}</h2>
 <table><thead><tr><th>{esc(t['th_city'])}</th><th>{esc(t['th_ko'])}</th></tr></thead><tbody>{rows}</tbody></table>
@@ -784,11 +789,48 @@ sib.forEach(function(li){var ev=evs[li.dataset.id];if(!ev)return;var m=info(ev),
 var sc2=(m.state==="in"||m.state==="post")&&m.h!=null&&m.a!=null?'<bdi dir="ltr">'+esc(m.h)+"\u2013"+esc(m.a)+"</bdi>":"";
 sm.innerHTML=m.state==="in"?esc(ST.live)+(m.clock?" \u00b7 "+esc(m.clock):"")+(sc2?" \u00b7 "+sc2:""):m.state==="post"?(sc2?sc2+" \u00b7 ":"")+esc(ST.post):m.state==="off"?esc(ST.off):esc(ST.pre);
 li.dataset.st=m.state;li.className=m.state==="in"?"lv":""})}
-function tick(){if(document.hidden)return;Promise.all([get(0),get(-1)]).then(function(r){var evs={};r.forEach(function(j){((j&&j.events)||[]).forEach(function(e){evs[String(e.id)]=e})});paint(evs)})}
+var f365c=null,f365t=0;
+function f365(iso){if(f365c&&Date.now()-f365t<15000)return f365c;f365t=Date.now();
+var dd=new Date(iso).toLocaleDateString('en-GB',{timeZone:'Europe/Paris'});
+var u='https://webws.365scores.com/web/games/allscores/?appTypeId=5&langId=1&timezoneName=Europe%2FParis&userCountryId=-1&startDate='+dd+'&endDate='+dd+'&sports=1&showOdds=false';
+return f365c=fetch('https://footlive2.hgtrerza.workers.dev/365?url='+encodeURIComponent(u),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return(j.games||[]).map(function(g){
+var h=(g.homeCompetitor||{}).score,a=(g.awayCompetitor||{}).score,off=/postpon|cancel|suspend|abandon/i.test(g.statusText||''),st=off?'off':g.statusGroup===4?'post':g.statusGroup===3?'in':'pre';
+return{id:'n'+g.id,state:st,label:g.gameTimeDisplay||'',h:st!=='pre'&&h>=0?Number(h):null,a:st!=='pre'&&a>=0?Number(a):null}})}).catch(function(){return[]})}
+var N=ID.charAt(0)==='n'||sib.some(function(li){return li.dataset.id.charAt(0)==='n'});
+function tick(){if(document.hidden)return;Promise.all([get(0),get(-1),N?f365(ISO):[]]).then(function(r){var evs={};r.slice(0,2).forEach(function(j){((j&&j.events)||[]).forEach(function(e){evs[String(e.id)]=e})});
+r[2].forEach(function(m){evs[m.id]={competitions:[{competitors:[{homeAway:'home',score:m.h},{homeAway:'away',score:m.a}]}],status:{type:{state:m.state==='off'?'pre':m.state,name:m.state==='off'?'postponed':''},displayClock:m.label}}});paint(evs)})}
 function active(){return near(ISO,6)||sib.some(function(li){return near(li.dataset.iso,4)})}
-tick();setInterval(function(){if(active())tick()},60000);
+tick();setInterval(function(){if(active())tick()},ID.charAt(0)==='n'?15000:60000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()})})();
 </script>"""
+
+
+DETAIL365_JS = r"""<style>#d365 h2{margin:18px 0 8px}#d365 .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}#d365 ul{list-style:none;margin:0;padding:0}#d365 li{padding:4px 0}#d365 .s{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}</style>
+<script>
+(function(){var GID="__GID__",ISO="__ISO__",L=__L__,box=document.getElementById('d365');if(!box||!window.fetch)return;
+var Q='appTypeId=5&langId=1&timezoneName=Europe%2FParis&userCountryId=-1';
+function get(path){return fetch('https://footlive2.hgtrerza.workers.dev/365?url='+encodeURIComponent('https://webws.365scores.com/web/'+path),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(r){var g=(r[0]||{}).game;if(!g)return;var H=g.homeCompetitor||{},A=g.awayCompetitor||{},P={};
+(g.members||[]).forEach(function(m){P[m.id]=m});
+function name(id){return(P[id]||{}).name||''}
+var html='';
+var ev=(g.events||[]).map(function(e){var side=e.competitorId===H.id?H:A;return'<li><bdi dir="ltr">'+esc(e.gameTimeDisplay||(e.gameTime!=null?e.gameTime+"'":''))+'</bdi> · '+esc((e.eventType||{}).name)+' · '+esc(name(e.playerId))+' ('+esc(side.name)+')</li>'}).join('');
+if(ev)html+='<h2>'+esc(L.ev)+'</h2><ul>'+ev+'</ul>';
+function team(c,status){return((c.lineups||{}).members||[]).filter(function(m){return m.status===status&&name(m.id)}).map(function(m){return'<li><bdi dir="ltr">'+esc((P[m.id]||{}).jerseyNumber)+'</bdi> '+esc(name(m.id))+'</li>'}).join('')}
+[[1,L.xi],[2,L.sub]].forEach(function(k){var h=team(H,k[0]),a=team(A,k[0]);if(h||a)html+='<h2>'+esc(k[1])+'</h2><div class="g"><div><b>'+esc(H.name)+'</b><ul>'+h+'</ul></div><div><b>'+esc(A.name)+'</b><ul>'+a+'</ul></div></div>'});
+var S={},order=[];((r[1]||{}).statistics||[]).forEach(function(x){if(!S[x.name]){S[x.name]={};order.push(x.name)}S[x.name][x.competitorId]=x.value});
+if(order.length)html+='<h2>'+esc(L.st)+'</h2>'+order.map(function(n){return'<div class="s"><b>'+esc(S[n][H.id]==null?'–':S[n][H.id])+'</b><span>'+esc(n)+'</span><b>'+esc(S[n][A.id]==null?'–':S[n][A.id])+'</b></div>'}).join('');
+if(html)box.innerHTML=html}
+function tick(){if(document.hidden)return;Promise.all([get('game/?'+Q+'&gameId='+GID),get('game/stats/?'+Q+'&games='+GID)]).then(draw)}
+tick();setInterval(function(){if(Math.abs(Date.now()-new Date(ISO).getTime())<=4*36e5)tick()},30000);
+})();
+</script>"""
+
+D365_L = {"fr": ("Buts et événements", "Titulaires", "Remplaçants", "Statistiques"), "en": ("Goals and events", "Starting XI", "Substitutes", "Statistics"),
+          "es": ("Goles e incidencias", "Titulares", "Suplentes", "Estadísticas"), "it": ("Gol ed eventi", "Titolari", "Panchina", "Statistiche"),
+          "nl": ("Doelpunten en gebeurtenissen", "Basiself", "Wisselspelers", "Statistieken"), "de": ("Tore und Ereignisse", "Startelf", "Ersatzbank", "Statistiken"),
+          "ar": ("الأهداف والأحداث", "التشكيلة الأساسية", "البدلاء", "الإحصائيات")}
 
 
 def upcoming_html(upcoming, today, lang):
@@ -844,7 +886,16 @@ function flag(){var e=document.querySelector('.lvd');if(e)e.hidden=!document.que
 function apply(by){var ch={};list.forEach(function(li){var m=by[li.dataset.id];if(m&&paint(li,m))ch[li.parentNode.dataset.k||(li.parentNode.dataset.k=Math.random())]=li.parentNode});for(var k in ch)sortUl(ch[k]);flag()}
 function save(ms){try{var o={};ms.forEach(function(m){if(m.state==='in'||m.state==='post')o[m.id]={id:m.id,state:m.state,label:m.label,h:m.h,a:m.a}});localStorage.setItem(CK,JSON.stringify({d:DAY,t:Date.now(),m:o}))}catch(e){}}
 function cached(){try{var c=JSON.parse(localStorage.getItem(CK)||'null');return c&&c.d===DAY&&c.t>GEN&&Date.now()-c.t<6*36e5?c.m:null}catch(e){return null}}
-function run(){if(document.hidden)return;live().catch(stat).then(function(ms){var by={};ms.forEach(function(m){by[m.id]=m});
+var f365c=null,f365t=0;
+function f365(iso){if(f365c&&Date.now()-f365t<15000)return f365c;f365t=Date.now();
+var dd=new Date(iso).toLocaleDateString('en-GB',{timeZone:'Europe/Paris'});
+var u='https://webws.365scores.com/web/games/allscores/?appTypeId=5&langId=1&timezoneName=Europe%2FParis&userCountryId=-1&startDate='+dd+'&endDate='+dd+'&sports=1&showOdds=false';
+return f365c=fetch('https://footlive2.hgtrerza.workers.dev/365?url='+encodeURIComponent(u),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return(j.games||[]).map(function(g){
+var h=(g.homeCompetitor||{}).score,a=(g.awayCompetitor||{}).score,off=/postpon|cancel|suspend|abandon/i.test(g.statusText||''),st=off?'off':g.statusGroup===4?'post':g.statusGroup===3?'in':'pre';
+return{id:'n'+g.id,state:st,label:g.gameTimeDisplay||'',h:st!=='pre'&&h>=0?Number(h):null,a:st!=='pre'&&a>=0?Number(a):null}})}).catch(function(){return[]})}
+function both(){var n=[].some.call(list,function(li){return li.dataset.id.charAt(0)==='n'});
+return Promise.all([live().catch(stat),n?stat().catch(function(){return[]}):[],n?f365(DAY+'T12:00:00Z'):[]]).then(function(r){var k=function(m){return String(m.id).charAt(0)==='n'};return r[0].concat(r[1].filter(k),r[2].map(function(m){var old=r[1].filter(function(x){return x.id===m.id})[0];if(old){m.hl=old.hl;m.al=old.al;m.ll=old.ll}return m}))})}
+function run(){if(document.hidden)return;both().then(function(ms){var by={};ms.forEach(function(m){by[m.id]=m});
 list.forEach(function(li){var m=by[li.dataset.id];if(!m)return;li._m=m;if(li._s||!io)logos(li,m);else if(!li._o){li._o=1;io.observe(li)}});
 apply(by);save(ms);if(window.__hubAfter)window.__hubAfter()}).catch(function(){})}
 var c0=cached();if(c0){apply(c0);if(window.__hubAfter)window.__hubAfter()}
