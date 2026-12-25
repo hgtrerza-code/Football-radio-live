@@ -1,166 +1,33 @@
 {
- "date": "2026-12-24",
- "generated": "2026-12-24T20:42:41.273Z",
- "extra": 2,
+ "date": "2026-12-25",
+ "generated": "2026-12-25T01:16:38.547Z",
+ "extra": 0,
  "matches": [
   {
-   "id": "n4922878",
+   "id": "n4922879",
    "lg": "Botola Pro",
-   "start": "2026-12-24T18:00:00.000Z",
-   "hl": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v2/Competitors/8204",
-   "al": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v2/Competitors/8326",
+   "start": "2026-12-25T20:00:00.000Z",
+   "hl": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v2/Competitors/8209",
+   "al": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v2/Competitors/8206",
    "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/557",
-   "state": "post",
-   "label": "Ended",
-   "home": "Raja Casablanca",
-   "away": "Wydad AC",
-   "h": 3,
-   "a": 2,
+   "state": "pre",
+   "label": "Scheduled",
+   "home": "Kawkab Marrakech",
+   "away": "FUS Rabat",
+   "h": null,
+   "a": null,
    "venue": "",
    "place": "Maroc"
   }
  ],
- "others": [
-  {
-   "id": "401915250",
-   "lid": "4005",
-   "lg": "Costa Rica · liga FPD - Final",
-   "start": "2026-12-24T02:00Z",
-   "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/2057.png",
-   "al": "https://a.espncdn.com/i/teamlogos/soccer/500/7239.png",
-   "state": "post",
-   "label": "90'+6'",
-   "home": "Alajuelense",
-   "away": "Cartaginés",
-   "h": 1,
-   "a": 0,
-   "venue": "Alejandro Morera Soto",
-   "place": "Alajuela, Costa Rica",
-   "comp": "Costa Rica · liga FPD - Final",
-   "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/5056"
-  },
-  {
-   "id": "401942563",
-   "lid": "19834",
-   "lg": "International · Club Friendlies",
-   "start": "2026-12-24T01:00Z",
-   "hl": "https://a.espncdn.com/i/teamlogos/soccer/500/10124.png",
-   "al": "https://a.espncdn.com/i/teamlogos/soccer/500/227.png",
-   "state": "post",
-   "label": "90'",
-   "home": "Venados FC",
-   "away": "América",
-   "h": 1,
-   "a": 2,
-   "venue": "Estadio Carlos Iturralde Rivero",
-   "place": "Mérida, Mexico",
-   "comp": "International · Club Friendlies",
-   "ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/321"
-  }
- ],
+ "others": [],
  "soon": [],
  "yesterday": [
   {
-   "id": "401878500",
+   "id": "n4922878",
    "state": "post",
-   "h": 1,
-   "a": 0
-  },
-  {
-   "id": "401878501",
-   "state": "post",
-   "h": 0,
-   "a": 1
-  },
-  {
-   "id": "401896717",
-   "state": "post",
-   "h": 1,
-   "a": 1
-  },
-  {
-   "id": "401901977",
-   "state": "off",
-   "h": 0,
-   "a": 0
-  },
-  {
-   "id": "401939313",
-   "state": "off",
-   "h": 0,
-   "a": 0
-  },
-  {
-   "id": "401939380",
-   "state": "post",
-   "h": 1,
+   "h": 3,
    "a": 2
-  },
-  {
-   "id": "401939382",
-   "state": "post",
-   "h": 1,
-   "a": 1
-  },
-  {
-   "id": "401942555",
-   "state": "post",
-   "h": 4,
-   "a": 5
-  },
-  {
-   "id": "401942560",
-   "state": "post",
-   "h": 1,
-   "a": 1
-  },
-  {
-   "id": "401942562",
-   "state": "off",
-   "h": 0,
-   "a": 0
-  },
-  {
-   "id": "401943277",
-   "state": "off",
-   "h": 0,
-   "a": 0
-  },
-  {
-   "id": "401944366",
-   "state": "post",
-   "h": 2,
-   "a": 2
-  },
-  {
-   "id": "401945375",
-   "state": "post",
-   "h": 2,
-   "a": 0
-  },
-  {
-   "id": "401946427",
-   "state": "off",
-   "h": 0,
-   "a": 0
-  },
-  {
-   "id": "n4922875",
-   "state": "post",
-   "h": 1,
-   "a": 1
-  },
-  {
-   "id": "n4922876",
-   "state": "post",
-   "h": 1,
-   "a": 0
-  },
-  {
-   "id": "n4922877",
-   "state": "post",
-   "h": 2,
-   "a": 0
   }
  ]
 }

@@ -14512,5 +14512,22 @@
 "venue": "",
 "place": "Maroc",
 "seen": "2026-12-24"
+},
+"n4922879": {
+"id": "n4922879",
+"lg": "Botola Pro",
+"start": "2026-12-25T20:00:00.000Z",
+"hl": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v2/Competitors/8209",
+"al": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v2/Competitors/8206",
+"ll": "https://imagecache.365scores.com/image/upload/f_png,w_48,h_48,c_limit,q_auto:eco,dpr_2/v5/Competitions/light/557",
+"state": "pre",
+"label": "Scheduled",
+"home": "Kawkab Marrakech",
+"away": "FUS Rabat",
+"h": null,
+"a": null,
+"venue": "",
+"place": "Maroc",
+"seen": "2026-12-25"
 }
 }
