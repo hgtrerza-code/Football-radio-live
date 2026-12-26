@@ -26,6 +26,7 @@ Cercle Brugge KSV
 Chengdu Rongcheng
 Cienciano del Cusco
 Comerciantes Unidos
+Concarneau
 Cong An Ha Noi
 Cusco FC
 Dalian Yingbo
@@ -41,7 +42,6 @@ Excelsior '31
 FC Arges
 FC Botosani
 FC Cajamarca
-FC Cartagena
 FC Farul Constanta
 FC Juárez
 FC Lugano
@@ -104,6 +104,7 @@ Qingdao West Coast
 Querétaro
 Quick Boys
 RAAL La Louvière
+Racing Besancon
 Rapid Bucuresti
 Ratchaburi FC
 Rayo Majadahonda
@@ -149,7 +150,6 @@ Västerås SK
 Waasland-Beveren
 Wuhan Three Towns
 Yunnan Yukun
-Zamora CF
 Zhejiang Professional FC
 Zulte-Waregem
 Águilas Doradas
