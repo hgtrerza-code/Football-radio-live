@@ -15,10 +15,8 @@ Banfield
 Bayonne
 Beijing Guoan
 Botafogo-SP
-Bromley
 CE Europa
 CRB
-Cambridge United
 Castanet
 Ceará
 Central Coast Mariners FC
@@ -74,7 +72,6 @@ Jaguares de Córdoba
 Jeonbuk Hyundai Motors
 Johor Darul Ta'zim
 Juventude
-KV Mechelen
 KVC Westerlo
 Kauno Zalgiris
 Lausanne Sports
@@ -263,7 +260,6 @@ Barnabás Varga
 Bartosz Mazurek
 Batxi
 Ben Bobzien
-Ben Knight
 Berkan Kutlu
 Bernard
 Bernardo Cuesta
@@ -303,6 +299,7 @@ Carlos Orejela
 Carlos Vinícius
 Casper Tengstedt
 Chadrac Akolo
+Charalambos Kostoulas
 Charlie Caton
 Charlie Cummins
 Charlie Lakin
@@ -421,6 +418,7 @@ Feras Al-Brikan
 Fernando López
 Fernando Zampedri
 Filippo Pittarello
+Finn Azaz
 Florian Purece
 Florian Thauvin
 Florin Tanase
@@ -432,6 +430,7 @@ Franco Fagúndez
 Franco Posse
 Franco Torres
 Frank Acheampong
+Fred Onyedinma
 Freddy Mbemba
 Friday Etim
 Fuentes
@@ -489,6 +488,7 @@ Ibrahima Baldé
 Idan Toklomati
 Ignacio Russo
 Igor Matanovic
+Iker Bravo
 Ilias Sebaoui
 Ilyes Hamache
 Imad Faraj
@@ -512,6 +512,7 @@ Jack Marriott
 Jack Moylan
 Jack Simpson
 Jacob Bergstrom
+Jacob Brown
 Jacob Trenskow
 Jaiden Kucharski
 Jajá
@@ -536,7 +537,6 @@ Jesús Ramírez
 Jesús Rodriguez
 Jhonder Cádiz
 Jhonny Vidales
-Jimmy Morgan
 Joaquim
 Joaquin Larrivey
 Jochem Ritmeester Van De Kamp
@@ -554,7 +554,6 @@ Jonathan Calleri
 Jonathan Clauss
 Jonathan Ikoné
 Jonathan Toro
-Jordan Gibson
 Jordan Guivin
 Jordi Valadon
 Jordy Caicedo
@@ -638,6 +637,7 @@ Leandro Díaz
 Leandro Hernández
 Lebohang Maboe
 Lechii Sadulaev
+Lee Bonis
 Lee Harry Erwin
 Leo Walta
 Leo Östman
@@ -743,7 +743,6 @@ Muhammed Nemil
 Mustapha Ubandoma
 Mvelo Zikakayo
 Myron Bostdorp
-Myron van Brederode
 Nahki Wells
 Nahuel Bustos
 Nathan Saliba
@@ -829,6 +828,7 @@ Raul Florucz
 Razvan Tanasa
 Raí
 Recco Hackett-Fairchild
+Relebohile Mofokeng
 Renzo Garcés
 Renê
 Reuven Niemeijer
@@ -897,7 +897,6 @@ Steve Ngoura
 Steven Rodríguez
 Steven Zuber
 Sven Mijnans
-Sydie Peck
 Sören Tengstedt
 Tai Baribo
 Taisei Miyashiro
@@ -935,7 +934,6 @@ Valentín Dávila
 Valeri Qazaishvili
 Vicente Besuijen
 Vicente Taborda
-Victor Adeboyejo
 Victor Froholdt
 Victor Letsoalo
 Victor Lind
