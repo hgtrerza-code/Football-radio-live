@@ -6,13 +6,13 @@ Academia Puerto Cabello
 Accrington Stanley
 Al-Shamal
 Antequera CF
-Arosa
 Athletic
 Atlético Goianiense
 Atlético Junior
 Atlético Tucumán
 Auckland FC
 Banfield
+Bayonne
 Beijing Guoan
 Botafogo-SP
 Bromley
@@ -36,12 +36,14 @@ Deportivo Moquegua
 Deportivo Pasto
 Dinamo Bucuresti
 Djurgården
+ES Thaon
 Egnatia
 Esteghlal FC
 Excelsior '31
 FC Arges
 FC Botosani
 FC Cajamarca
+FC Chambly
 FC Farul Constanta
 FC Juárez
 FC Lugano
@@ -111,14 +113,12 @@ Rayo Majadahonda
 Real Ávila
 Reipertswiller
 Remo
-Reus FC Reddis
 Riviera
 Rodez Aveyron
 Royal Charleroi SC
 SC Genemuiden
 Sablé FC
 Saint-Pierre Milizac
-Sant Andreu
 Sarmiento (Junín)
 Shandong Taishan
 Shanghai Port FC
@@ -135,6 +135,7 @@ Sønderjyske Fodbold
 Talleres (Córdoba)
 Tianjin Jinmen Tiger
 Tigre
+Tijuana
 US Marseille Endoume
 UTA Arad
 Unirea Slobozia
@@ -876,7 +877,7 @@ Sander Egbers
 Santiago Hidalgo
 Sebastian Gronning
 Sebastian Mailat
-Sebastián Gutierrez
+Sebastián Gutiérrez
 Sebastián Sáez
 Sergi Solans
 Sergio Arribas
