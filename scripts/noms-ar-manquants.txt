@@ -71,6 +71,7 @@ Jaguares de Córdoba
 Jeonbuk Hyundai Motors
 Johor Darul Ta'zim
 Juventude
+KV Mechelen
 KVC Westerlo
 Lausanne Sports
 Leones
@@ -236,7 +237,6 @@ Antonio Di Nardo
 Antonio Moyano Carrasquilla
 Antonio Raimondo
 Antonio Van Wyk
-Antonis Siatounis
 Apostolos Stamatelopoulos
 Aribim Pepple
 Arnaldo Castillo
@@ -413,7 +413,6 @@ Fer Niño
 Feras Al-Brikan
 Fernando López
 Fernando Zampedri
-Filippo Pittarello
 Finn Azaz
 Florian Purece
 Florian Thauvin
@@ -435,6 +434,7 @@ Gabriel Boschilia
 Gabriel Fernandez
 Gabriel Popovic
 Gabriel Ávalos
+Gabriele Parlanti
 Gamid Agalarov
 Gaspar Gentile
 Gatlin O'Donkor
@@ -473,7 +473,6 @@ Hjalte Boe Rasmussen
 Houssine Rahimi
 Hugo López
 Hugo Rodallega
-Hugo Vetlesen
 Hygor
 Ian Luccas
 Ianis Stoica
@@ -716,6 +715,7 @@ Miguel Di Pizio
 Miguel Merentiel
 Miguel de la Fuente
 Mihailo Perovic
+Mihajlo Cvetkovic
 Mika Biereth
 Mikael
 Mike Themsen
@@ -739,6 +739,7 @@ Muhammed Nemil
 Mustapha Ubandoma
 Mvelo Zikakayo
 Myron Bostdorp
+Myron van Brederode
 Nahki Wells
 Nahuel Bustos
 Nathan Saliba
@@ -824,7 +825,6 @@ Raul Florucz
 Razvan Tanasa
 Raí
 Recco Hackett-Fairchild
-Relebohile Mofokeng
 Renzo Garcés
 Renê
 Reuven Niemeijer
@@ -920,6 +920,7 @@ Todd Cantwell
 Tolu Arokodare
 Tom Barlow
 Tom Bradshaw
+Tommaso Rubino
 Tomás Rodríguez
 Toni Martínez
 Tonni Adamsen
