@@ -35,7 +35,6 @@ Deportivo Pasto
 Dinamo Bucuresti
 Djurgården
 ES Thaon
-Egnatia
 Esteghlal FC
 Excelsior '31
 FC Arges
@@ -73,13 +72,11 @@ Jeonbuk Hyundai Motors
 Johor Darul Ta'zim
 Juventude
 KVC Westerlo
-Kauno Zalgiris
 Lausanne Sports
 Leones
 León
 Liaoning Tieren
 Libertad (Ecuador)
-Lincoln Red Imps
 Lommel SK
 Londrina
 Los Chankas
@@ -107,7 +104,6 @@ Racing Besancon
 Rapid Bucuresti
 Ratchaburi FC
 Rayo Majadahonda
-Real Ávila
 Reipertswiller
 Remo
 Riviera
