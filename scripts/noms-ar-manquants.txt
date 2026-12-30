@@ -17,6 +17,7 @@ Beijing Guoan
 Botafogo-SP
 CE Europa
 CRB
+Cambridge United
 Castanet
 Ceará
 Central Coast Mariners FC
@@ -185,7 +186,6 @@ Alessandro Vogt
 Alessio Romagnoli
 Alex Fores
 Alex Luna
-Alex Newby
 Alex Valera
 Alexander Bernabei
 Alexander Hofleitner
@@ -228,6 +228,7 @@ Andrés Gómez
 Andrés Rentería
 Andrés Sarmiento
 Andy Diouf
+Anthony Musaba
 Anto Grgic
 Antonio Cordero
 Antonio Di Nardo
@@ -235,7 +236,6 @@ Antonio Moyano Carrasquilla
 Antonio Raimondo
 Antonio Van Wyk
 Apostolos Stamatelopoulos
-Aribim Pepple
 Arnaldo Castillo
 Artem Maksimenko
 Artem Stepanov
@@ -253,6 +253,7 @@ Barnabás Varga
 Bartosz Mazurek
 Batxi
 Ben Bobzien
+Ben Knight
 Berkan Kutlu
 Bernard
 Bernardo Cuesta
@@ -381,6 +382,7 @@ Emmanuel Imanishimwe
 Emmanuel Iyoha
 Enmerson Batalla
 Enric Gallego
+Eom Ji-Sung
 Ercan Kara
 Erick
 Erick Castillo
@@ -480,7 +482,6 @@ Ibrahima Baldé
 Idan Toklomati
 Ignacio Russo
 Igor Matanovic
-Iker Bravo
 Ilias Sebaoui
 Ilyes Hamache
 Imad Faraj
@@ -552,6 +553,7 @@ Jordy Caicedo
 Jorge Pascual Medina
 Jorge Pombo
 Jorge Rivaldo
+Joseph Opoku
 Joseph Taylor
 Josh Koroma
 Josh Maja
@@ -607,7 +609,6 @@ Kevin Serna
 Kevin Viveros
 Khalil Ayari
 Khetukuthula Ndlovu
-Kieffer Moore
 Kion Etete
 Kirill Glebov
 Konstantin Tyukavin
@@ -822,6 +823,7 @@ Raul Florucz
 Razvan Tanasa
 Raí
 Recco Hackett-Fairchild
+Reece Smith
 Renzo Garcés
 Renê
 Reuven Niemeijer
@@ -912,7 +914,6 @@ Timothy Tillman
 Tino Kadewere
 Tobias Hedl
 Tobias Sana
-Todd Cantwell
 Tolu Arokodare
 Tom Barlow
 Tom Bradshaw
