@@ -18,7 +18,6 @@ Botafogo-SP
 CE Europa
 CRB
 Cambridge United
-Castanet
 Ceará
 Central Coast Mariners FC
 Cercle Brugge KSV
@@ -95,7 +94,6 @@ Náutico
 Once Caldas
 Operário PR
 Otelul Galati
-Panetolikos
 Port FC
 Qingdao West Coast
 Querétaro
@@ -105,13 +103,10 @@ Racing Besancon
 Rapid Bucuresti
 Ratchaburi FC
 Rayo Majadahonda
-Reipertswiller
 Remo
-Riviera
 Rodez Aveyron
 Royal Charleroi SC
 SC Genemuiden
-Sablé FC
 Sarmiento (Junín)
 Shandong Taishan
 Shanghai Port FC
@@ -136,7 +131,6 @@ Universitatea Cluj
 Universitatea Craiova
 Unión (Santa Fe)
 Unión Española
-Valenciennes
 Viborg FF
 Vila Nova
 Västerås SK
