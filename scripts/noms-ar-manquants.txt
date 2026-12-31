@@ -217,7 +217,6 @@ Andrija Zivkovic
 André Clóvis
 André Henrique
 André Luis
-André Silva
 Andrés Gómez
 Andrés Rentería
 Andrés Sarmiento
@@ -941,6 +940,7 @@ William Gillion
 Woobens Pacius
 Xherdan Shaqiri
 Yanela Mbuthuma
+Yanis Begraoui
 Yann Gboho
 Yann Litawumba
 Yann Sturm
