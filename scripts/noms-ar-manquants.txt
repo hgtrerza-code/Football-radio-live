@@ -2,7 +2,6 @@
 ADT
 AFC Wimbledon
 AIK
-Academia Puerto Cabello
 Accrington Stanley
 Al-Shamal
 Antequera CF
@@ -32,28 +31,18 @@ Deportes Tolima
 Deportivo Garcilaso
 Deportivo Moquegua
 Deportivo Pasto
-Dinamo Bucuresti
 Djurgården
 ES Thaon
 Esteghlal FC
 Excelsior '31
-FC Arges
-FC Botosani
 FC Cajamarca
 FC Chambly
-FC Farul Constanta
 FC Juárez
-FC Lugano
-FC Luzern
-FC Sion
-FC Thun
-FCSB
 Fleetwood Town
 GVVV
 Gillingham
 Gimnasia La Plata
 Goiás
-Grasshoppers
 Guayaquil City FC
 Guiseley
 HSV Hoek
@@ -73,7 +62,6 @@ Johor Darul Ta'zim
 Juventude
 KV Mechelen
 KVC Westerlo
-Lausanne Sports
 Leones
 León
 Liaoning Tieren
@@ -83,24 +71,20 @@ Londrina
 Los Chankas
 Macarthur FC
 Melgar
-Metaloglobus
 Minnesota United FC
 Mjällby AIF
-Nacional Potosí
 Necaxa
 Newcastle Jets
 Novorizontino
 Náutico
 Once Caldas
 Operário PR
-Otelul Galati
 Port FC
 Qingdao West Coast
 Querétaro
 Quick Boys
 RAAL La Louvière
 Racing Besancon
-Rapid Bucuresti
 Ratchaburi FC
 Rayo Majadahonda
 Remo
@@ -116,7 +100,6 @@ Siwelele
 Sport
 Sport Boys
 Sporting Club Delhi
-St. Gallen
 Stellenbosch
 Swindon Town
 Sønderjyske Fodbold
@@ -125,12 +108,7 @@ Tianjin Jinmen Tiger
 Tigre
 Tijuana
 US Marseille Endoume
-UTA Arad
-Unirea Slobozia
-Universitatea Cluj
-Universitatea Craiova
 Unión (Santa Fe)
-Unión Española
 Viborg FF
 Vila Nova
 Västerås SK
@@ -165,9 +143,7 @@ Afonso Moreira
 Agustín Campana
 Ahmed Samy
 Ahmed Sherif
-Aimé Nsimba
 Akito Suzuki
-Akor Adams
 Aké Arnaud Loba
 Al Hassan Toure
 Alaeddine Ajaray
@@ -176,27 +152,19 @@ Alberto Quiles Piosa
 Alejandro Hohberg
 Aleksandar Cavric
 Aleksandr Sobolev
-Alessandro Vogt
-Alessio Romagnoli
 Alex Fores
 Alex Luna
 Alex Valera
 Alexander Bernabei
 Alexander Hofleitner
 Alexander Lind
-Alexandre Mendy
 Alexandros Kyziridis
-Alexandru Dobre
-Alexandru Mihai Isfan
 Alexandru Mitrita
-Alexandru Musi
 Alexey Batrakov
 Alexis Cuello
 Alfredo Morelos
 Ali Avila
 Ali Sowe
-Alin Roman
-Alonso Martínez
 Alphadjo Cissè
 Alvaro Marin
 Alysson
@@ -220,9 +188,7 @@ André Luis
 Andrés Gómez
 Andrés Rentería
 Andrés Sarmiento
-Andy Diouf
 Anthony Musaba
-Anto Grgic
 Antonio Cordero
 Antonio Di Nardo
 Antonio Moyano Carrasquilla
@@ -238,7 +204,6 @@ Augustine Boakye
 Aune Heggebo
 Aurelien Scheidler
 Axel Taonsa
-Azarias Londoño
 Babacar Leye
 Bagner Delgado
 Barbero
@@ -248,7 +213,6 @@ Batxi
 Ben Bobzien
 Ben Knight
 Berkan Kutlu
-Bernard
 Bernardo Cuesta
 Bilal Njie
 Birger Meling
@@ -269,20 +233,16 @@ Brison Fernandes
 Bruno Nazario
 Bruno Rodrigues
 Bruno Santos
-Bryan Carrasco
 Brynjólfur Willumsson
 Budu Zivzivadze
-Caio Martins
 Callum Stewart
 Calum Kavanagh
 Cameron Archer
 Cameron Harry Wilson
 Cameron McGeehan
-Carlo Boukhalfa
 Carlos Garcés
 Carlos González
 Carlos Manuel Dos Santos Fortes
-Carlos Orejela
 Carlos Vinícius
 Casper Tengstedt
 Chadrac Akolo
@@ -295,22 +255,15 @@ Charly Horneman
 Cherif Ndiaye
 Chico Banza
 Chiheb Jbeli
-Chris Bedia
 Chris Lokesa
-Chris Richards
-Christ Afalna
 Christian Borrego
-Christian Fassnacht
-Christian Kofane
 Christian Rasmussen
 Christoph Lang
-Christopher Ibayi
 Christopher Olivares
 Chrystian
 Claudio Spinelli
 Cleber
 Corban Piper
-Cristian Penilla
 Cristian Shpendi
 Cristian Tarragona
 Crysan
@@ -328,7 +281,6 @@ Daniel Mosquera
 Daniele Montevago
 Danijel Sturm
 Danilo Santos
-Danny Armstrong
 Darío Benedetto
 David Martínez
 David Okereke
@@ -343,9 +295,7 @@ Dennis Dargahi
 Dennis Johnsen
 Dia Saba
 Diber Cambindo
-Diego Diellos
 Diego Dorregaray
-Diego Luna
 Diego Rossi
 Dilan Kumar Markanday
 Dion Moise Sahi
@@ -354,7 +304,6 @@ Dominic Vavassori
 Dominik Weixelbraun
 Don-Angelo Konadu
 Dorian Hanza
-Dragos Huiban
 Dylan Aquino
 Dylan Jones
 Dylan Vente
@@ -366,7 +315,6 @@ Edoardo Saporiti
 Eduardo Vargas
 Edwin Cardona
 Eldor Shomurodov
-Elvir Koljic
 Emerson Pata
 Emil Breivik
 Emil Konradsen Ceïde
@@ -406,14 +354,12 @@ Feras Al-Brikan
 Fernando López
 Fernando Zampedri
 Finn Azaz
-Florian Purece
 Florian Thauvin
-Florin Tanase
 Florián Monzón
 Francesco Salvemini
 Francis Amuzu
 Franco Ayunta
-Franco Fagúndez
+Franco Fagundez
 Franco Posse
 Franco Torres
 Frank Acheampong
@@ -428,9 +374,7 @@ Gabriel Popovic
 Gabriel Ávalos
 Gabriele Parlanti
 Gamid Agalarov
-Gaspar Gentile
 Gatlin O'Donkor
-Geny Catamo
 George Byers
 George Melkadze
 Georgios Koutsias
@@ -478,7 +422,6 @@ Igor Matanovic
 Ilias Sebaoui
 Ilyes Hamache
 Imad Faraj
-Ioan Andrei Vasile Dumiter
 Iqraam Rayners
 Irakli Yegoian
 Irfan Yadwad
@@ -486,9 +429,7 @@ Irvin Cardona
 Isaac Kiese Thelin
 Isaac Price
 Isak Bjerkebo
-Ismael Díaz
 Israel Suero
-Issa Doumbia
 Ivan Jordan Nana
 Ivan Oblyakov
 Iwan Morgan
@@ -520,7 +461,6 @@ Jessy Deminguet
 Jesús Angulo
 Jesús Castillo
 Jesús Ramírez
-Jesús Rodriguez
 Jhonder Cádiz
 Jhonny Vidales
 Joaquim
@@ -531,14 +471,11 @@ Joel Pohjanpalo
 Johan Hove
 Johannes Eggestein
 John Kennedy
-John Yeboah
 Jon Dagur Thorsteinsson
 Jon Guruzeta
-Jonathan Asp Jensen
 Jonathan Aspropotamitis
 Jonathan Calleri
 Jonathan Clauss
-Jonathan Ikoné
 Jonathan Toro
 Jordan Guivin
 Jordi Valadon
@@ -551,8 +488,6 @@ Joseph Taylor
 Josh Koroma
 Josh Maja
 Josh Woods
-Josias Lukembila
-Josimar Alcócer
 Josip Brekalo
 Josué Yamir Vergara Ortega
 José Alvarado
@@ -561,11 +496,9 @@ José Fajardo
 José Luis Rodríguez
 José Manuel López
 José Paradela
-José Pinto
 José Romero
 Jovanny Bolívar
 Jovany Ikanga
-Jovo Lukic
 João Guilherme
 Juan
 Juan Brunetta
@@ -576,7 +509,6 @@ Juan Sebastián Peña Bermúdez
 Jude Soonsup-Bell
 Julian Anaya
 Julien Boyer
-Julio Enciso
 Julius Lindberg
 Julián Brea
 Julián Carranza
@@ -586,7 +518,6 @@ Junior Marabel
 Justin Butler
 Justo Giani
 Júlio Tavares
-Júnior Paredes
 Kabongo Tshimanga
 Kadu
 Kaina Tanimura
@@ -598,7 +529,6 @@ Kein Sato
 Kelvin Ehibhatiomhan
 Kelvin Yeboah
 Keny Arroyo
-Kevin Serna
 Kevin Viveros
 Khalil Ayari
 Khetukuthula Ndlovu
@@ -628,16 +558,12 @@ Lee Harry Erwin
 Leo Walta
 Leo Östman
 Leonardo
-Leonardo Bertone
 Leonardo Castro
 Libasse Gueye
 Lionel Altamirano
 Louie Marsh
 Louis Mafouta
-Lucas Assadi
 Lucas Boyé
-Lucas Da Cunha
-Lucas Ferreira
 Lucas Haren
 Lucas Ribeiro
 Luciano
@@ -652,18 +578,14 @@ Luiz Da Silva
 Luka Romero
 Luka Sucic
 Luke Hannant
-Luke Plange
-Lyle Foster
 Léo Pereira
 Macaulay Langstaff
 Mads Frökjaer
 Mads Hansen
 Mads Søndergaard
 Maksim Glushenkov
-Mamadou Kaly Sene
 Manfred Ugalde
 Marcao
-Marcelino Moreno
 Marcelo Correa
 Marcelo Estigarribia
 Marcelo Ryan
@@ -671,10 +593,7 @@ Marcelo Torres
 Marco Hoffman
 Marcus Haagensen Reed
 Mark Harris
-Martial Godo
-Martin Baturina
 Martin Braithwaite
-Martín Cauteruccio
 Martín Ojeda
 Mateo Pellegrino
 Mateusz Zukowski
@@ -683,8 +602,6 @@ Mathias Christensen
 Mathias Kvistgaarden
 Mathys Houdayer
 Matteo Brunori Sandri
-Matteo Di Giusto
-Matthieu Udol
 Matthis Abline
 Matías Abaldo
 Matías Perello
@@ -697,7 +614,6 @@ Maxi Romero
 Maílton dos Santos
 Melk
 Mexx Meerdink
-Michael Barrios
 Michael Estrada
 Michael Gregoritsch
 Michael Santos
@@ -707,7 +623,6 @@ Miguel Merentiel
 Miguel de la Fuente
 Mihailo Perovic
 Mihajlo Cvetkovic
-Mika Biereth
 Mikael
 Mike Themsen
 Mikkel Ladefoged
@@ -715,7 +630,6 @@ Milan Iloski
 Milan Smit
 Milan Zonneveld
 Milutin Osmajic
-Miroslav Stevanovic
 Mohamed Alì Zoma
 Mohamed Elyounoussi
 Mohamed Haidara
@@ -733,7 +647,6 @@ Myron Bostdorp
 Myron van Brederode
 Nahki Wells
 Nahuel Bustos
-Nathan Saliba
 Nelson da Silva
 Neri Bandiera
 Nick Broekhuizen
@@ -761,26 +674,20 @@ Oh Hyeon-Gyu
 Oh Se-Hun
 Olakunle Olusegun
 Ole Didrik Blomberg
-Olger Escobar
 Oliver Lavale
 Oliver McBurnie
 Oliver Ross
 Ollie Pearce
 Oluwaseun Adewumi
 Oscar Taty Maritu
-Oswin Appollis
 Oumar Diakité
 Ousmane Camara
 Ousmane Diawara
 Oussama Lamlaoui
 Ozziel Herrera
-Pablo Aránguiz
 Pablo Solari
-Pablo Vegetti
 Papagaio
 Pape Fall
-Patrick
-Patrick Agyemang
 Patrick Bamford
 Patrick Wood
 Pau Víctor
@@ -796,7 +703,6 @@ Petar Musa
 Peter Christiansen
 Petter Dahl
 Phil Harres
-Philip Otele
 Philipp Hofmann
 Phillip Tietz
 Piet Scobel
@@ -813,7 +719,6 @@ Rafiu Durosinmi
 Ramón Sosa
 Raphaël Éric Messi Bouli
 Raul Florucz
-Razvan Tanasa
 Raí
 Recco Hackett-Fairchild
 Reece Smith
@@ -822,26 +727,21 @@ Renê
 Reuven Niemeijer
 Rey Manaj
 Ricardo Marín
-Ricardo Matos
 Riley Bidois
-Rilind Nivokazi
 Ro-Zangelo Daal
 Robbie Ure
 Robert Glatzel
 Roberto Fernández
 Roberto López
-Roberto Piccoli
 Robson
 Rodrigo Aguirre
 Rodrigo Contreras
 Rodrigo Zalazar
 Rodriguinho
-Romell Quioto
 Ronan Coughlan
 Ronan Hale
 Ronie Carrillo
 Ruben Van Bommel
-Rubio Rubín
 Ryan Fraser
 Ryunosuke Sato
 Rômulo
@@ -859,12 +759,9 @@ Sami Bouhoudane
 Samuel Adeniran
 Samuel Ballet
 Samuel Lino
-Samuel Mráz
 Sanches Fernandes
 Sander Egbers
-Santiago Hidalgo
 Sebastian Gronning
-Sebastian Mailat
 Sebastián Gutiérrez
 Sebastián Sáez
 Sergi Solans
@@ -883,7 +780,6 @@ Stefano Marino
 Stephane Aziz Ki
 Steve Ngoura
 Steven Rodríguez
-Steven Zuber
 Sven Mijnans
 Sören Tengstedt
 Tai Baribo
@@ -893,7 +789,6 @@ Tasos Douvikas
 Taxiarchis Fountas
 Teboho Mokoena
 Thandolwenkosi Ngwenya
-Theo Leoni
 Thiago
 Thiago Santana
 Thibault Rambaud
@@ -911,12 +806,10 @@ Tolu Arokodare
 Tom Barlow
 Tom Bradshaw
 Tommaso Rubino
-Tomás Rodríguez
 Toni Martínez
 Tonni Adamsen
 Troy Parrott
 Tshepang Moremi
-Valentin Costache
 Valentín Dávila
 Valeri Qazaishvili
 Vicente Besuijen
@@ -935,13 +828,10 @@ Wandile Duba
 Wesley
 Will Evans
 Will Lankshear
-Willem Geubbels
 William Gillion
 Woobens Pacius
-Xherdan Shaqiri
 Yanela Mbuthuma
 Yanis Begraoui
-Yann Gboho
 Yann Litawumba
 Yann Sturm
 Yassir Zabiri
@@ -959,7 +849,6 @@ Yuya Yamagishi
 Yáser Asprilla
 Zhang Yuning
 Zini
-Zoran Mitrov
 Ángelo Sagal
 Ísak Jóhannesson
 Óscar Aranda
